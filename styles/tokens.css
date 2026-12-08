@@ -1,0 +1,262 @@
+/* ==========================================================================
+   MAX Glass Business · Aurora Glass Edition
+   Радикальная переработка палитры: чернильное космическое стекло, аврора
+   в холодных тонах, молочные поверхности с высокой прозрачностью, яркие
+   световые кромки, крупные радиусы и глубокая многослойная тень.
+   Переопределяем дизайн-токены MAX, не трогая разметку и компоненты.
+   ========================================================================== */
+
+html[data-mg="on"] {
+  --mg-accent: #5b9dff;
+  /* Прозрачность стекла в процентах (40 = панели на 40% непрозрачны) */
+  --mg-glass: 40;
+
+  /* ---- примитивы Aurora: используются в glass.css и motion.css ---- */
+  --mg-ink: #04060a;
+  --mg-edge: rgba(255, 255, 255, 0.16);
+  --mg-edge-strong: rgba(255, 255, 255, 0.26);
+  --mg-edge-soft: rgba(255, 255, 255, 0.08);
+  --mg-glow: color-mix(in srgb, var(--mg-accent) 38%, transparent);
+  --mg-glow-soft: color-mix(in srgb, var(--mg-accent) 16%, transparent);
+  --mg-blur: 34px;
+  --mg-saturate: 175%;
+  --mg-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02) 28%, transparent 60%);
+}
+
+/* --------------------------------------------------------------------------
+   Поверхности
+   -------------------------------------------------------------------------- */
+
+html[data-mg="on"],
+html[data-mg="on"] body,
+html[data-mg="on"] [data-color-theme],
+html[data-mg="on"] [data-color-scheme] {
+  --background-surface: color-mix(in srgb, rgb(7 9 14) calc(var(--mg-glass) * 1%), transparent) !important;
+  --background-primary: color-mix(in srgb, rgb(13 16 24) calc(var(--mg-glass) * 1%), transparent) !important;
+  --background-secondary: rgba(255, 255, 255, 0.055) !important;
+  --background-card: rgba(255, 255, 255, 0.05) !important;
+  --background-tertiary: rgba(255, 255, 255, 0.085) !important;
+  --background-overlay: rgba(3, 5, 9, 0.52) !important;
+  --background-overlay-secondary: rgba(3, 5, 9, 0.64) !important;
+  --background-overlay-hard: rgba(3, 5, 9, 0.82) !important;
+  --background-themed-fade: color-mix(in srgb, var(--mg-accent) 16%, transparent) !important;
+
+  /* ------------------------------------------------------------------------
+     Текст и иконки
+     ------------------------------------------------------------------------ */
+  --text-primary: #f7f9fd !important;
+  --text-secondary: rgba(247, 249, 253, 0.70) !important;
+  --text-tertiary: rgba(247, 249, 253, 0.50) !important;
+  --text-mute: rgba(247, 249, 253, 0.34) !important;
+
+  --icon-primary: #f2f5fa !important;
+  --icon-secondary: rgba(242, 245, 250, 0.70) !important;
+  --icon-tertiary: rgba(242, 245, 250, 0.50) !important;
+  --icon-mute: rgba(242, 245, 250, 0.34) !important;
+  --icon-themed: var(--mg-accent) !important;
+  --icon-themed-contrast: color-mix(in srgb, var(--mg-accent) 68%, white) !important;
+
+  --text-themed: var(--mg-accent) !important;
+  --text-themed-contrast: color-mix(in srgb, var(--mg-accent) 68%, white) !important;
+
+  /* ------------------------------------------------------------------------
+     Обводки и разделители
+     ------------------------------------------------------------------------ */
+  --stroke-themed: var(--mg-accent) !important;
+  --stroke-secondary: rgba(255, 255, 255, 0.24) !important;
+  --stroke-tertiary: rgba(255, 255, 255, 0.13) !important;
+  --stroke-glass: rgba(255, 255, 255, 0.18) !important;
+
+  --divider-primary: rgba(255, 255, 255, 0.07) !important;
+  --divider-secondary: rgba(255, 255, 255, 0.045) !important;
+
+  /* ------------------------------------------------------------------------
+     Акцент, кнопки и состояния
+     ------------------------------------------------------------------------ */
+  --button-primary: var(--mg-accent) !important;
+  --button-primary-contrast: #06101d !important;
+  --button-secondary: rgba(255, 255, 255, 0.08) !important;
+  --button-secondary-surface: rgba(255, 255, 255, 0.12) !important;
+  --button-secondary-contrast: rgba(255, 255, 255, 0.28) !important;
+
+  --controls-active: var(--mg-accent) !important;
+  --controls-inactive: rgba(255, 255, 255, 0.10) !important;
+  --controls-segment: rgba(255, 255, 255, 0.26) !important;
+
+  --states-button-primary-hover: color-mix(in srgb, var(--mg-accent) 84%, white) !important;
+  --states-button-primary-pressed: color-mix(in srgb, var(--mg-accent) 80%, black) !important;
+  --states-button-secondary-hover: rgba(255, 255, 255, 0.13) !important;
+  --states-button-secondary-pressed: rgba(255, 255, 255, 0.17) !important;
+  --states-button-secondary-surface-hover: rgba(255, 255, 255, 0.16) !important;
+  --states-button-secondary-surface-pressed: rgba(255, 255, 255, 0.20) !important;
+  --states-button-ghost-hover: rgba(255, 255, 255, 0.06) !important;
+  --states-button-ghost-pressed: rgba(255, 255, 255, 0.10) !important;
+  --states-button-fab-hover: rgba(42, 48, 60, 0.92) !important;
+  --states-button-fab-pressed: rgba(52, 58, 72, 0.94) !important;
+
+  --states-background-card-hover: rgba(255, 255, 255, 0.075) !important;
+  --states-background-card-pressed: rgba(255, 255, 255, 0.105) !important;
+  --states-background-card-selected: color-mix(in srgb, var(--mg-accent) 15%, transparent) !important;
+  --states-background-card-selected-hover: color-mix(in srgb, var(--mg-accent) 19%, transparent) !important;
+  --states-background-card-selected-pressed: color-mix(in srgb, var(--mg-accent) 22%, transparent) !important;
+  --states-background-highlighted: color-mix(in srgb, var(--mg-accent) 20%, transparent) !important;
+
+  --states-icon-themed-hover: color-mix(in srgb, var(--mg-accent) 84%, white) !important;
+  --states-text-themed-hover: color-mix(in srgb, var(--mg-accent) 84%, white) !important;
+
+  /* ------------------------------------------------------------------------
+     Плавающие поверхности, стекло, модалки
+     ------------------------------------------------------------------------ */
+  --float-primary-blur: rgba(18, 22, 32, 0.50) !important;
+  --float-primary-flat: rgba(18, 22, 32, 0.62) !important;
+  --float-surface-blur: rgba(10, 13, 20, 0.52) !important;
+  --float-surface-flat: rgba(10, 13, 20, 0.66) !important;
+
+  --float-glass-primary: rgba(28, 33, 45, 0.42) !important;
+  --float-glass-surface: rgba(14, 18, 27, 0.38) !important;
+  --float-glass-primary-flat: rgba(28, 33, 45, 0.80) !important;
+  --float-glass-surface-flat: rgba(14, 18, 27, 0.84) !important;
+  --float-glass-stroke-bar-step-1: rgba(255, 255, 255, 0.16) !important;
+  --float-glass-stroke-bar-step-2: transparent !important;
+  --float-glass-stroke-button-step-1: rgba(255, 255, 255, 0.18) !important;
+  --float-glass-stroke-button-step-2: transparent !important;
+
+  --float-modal: rgba(10, 13, 20, 0.72) !important;
+  --float-popup-blur: rgba(34, 39, 52, 0.72) !important;
+  --float-popup-flat: rgba(34, 39, 52, 0.86) !important;
+  --float-fab-blur: rgba(30, 35, 46, 0.72) !important;
+  --float-fab-flat: rgba(30, 35, 46, 0.86) !important;
+  --float-stroke: rgba(255, 255, 255, 0.14) !important;
+  --float-scroll-bar: rgba(255, 255, 255, 0.24) !important;
+
+  /* ------------------------------------------------------------------------
+     Чат и пузыри
+     ------------------------------------------------------------------------ */
+  --chat-ground: color-mix(in srgb, rgb(4 6 10) 22%, transparent) !important;
+  --chat-background-background-step-1: rgba(4, 6, 10, 0.18) !important;
+  --chat-background-background-step-2: rgba(4, 6, 10, 0.18) !important;
+  --chat-background-pattern-color: rgba(160, 175, 200, 0.06) !important;
+  --chat-background-pattern-gradient-step-1: rgba(160, 175, 200, 0.06) !important;
+  --chat-background-pattern-gradient-step-2: rgba(160, 175, 200, 0.06) !important;
+  --chat-search-highlight: var(--mg-accent) !important;
+  --chat-action-outside: color-mix(in srgb, var(--mg-accent) 60%, transparent) !important;
+  --chat-sticker-blank: rgba(255, 255, 255, 0.05) !important;
+
+  --bubbles-system-step-1: rgba(40, 45, 58, 0.42) !important;
+  --bubbles-system-step-2: rgba(40, 45, 58, 0.58) !important;
+  --bubbles-system-step-3: rgba(40, 45, 58, 0.72) !important;
+  --bubbles-system-stroke-step-1: rgba(255, 255, 255, 0.12) !important;
+  --bubbles-system-stroke-step-2: rgba(255, 255, 255, 0.06) !important;
+  --bubbles-system-button-themed: var(--mg-accent) !important;
+
+  --capsule-background: rgba(44, 50, 64, 0.46) !important;
+  --capsule-secondary: rgba(62, 68, 84, 0.62) !important;
+
+  /* ------------------------------------------------------------------------
+     Поле ввода (writebar / composer)
+     ------------------------------------------------------------------------ */
+  --writebar-input-flat: rgba(255, 255, 255, 0.055) !important;
+  --writebar-input-blur: rgba(255, 255, 255, 0.045) !important;
+  --writebar-emoji-area: rgba(255, 255, 255, 0.045) !important;
+  --writebar-input-text: #f2f5fa !important;
+  --writebar-input-stroke: rgba(255, 255, 255, 0.11) !important;
+  --writebar-divider: rgba(255, 255, 255, 0.06) !important;
+  --input-background: rgba(255, 255, 255, 0.06) !important;
+
+  /* ------------------------------------------------------------------------
+     Геометрия и глубина: крупнее радиусы, глубже тени
+     ------------------------------------------------------------------------ */
+  --border-radius-common-2xs: 5px !important;
+  --border-radius-common-xs: 8px !important;
+  --border-radius-common-s: 12px !important;
+  --border-radius-common-m: 16px !important;
+  --border-radius-common-l: 22px !important;
+  --border-radius-common-xl: 28px !important;
+  --border-radius-common-4xl: 36px !important;
+  --border-radius-local-bubble-regular: 20px !important;
+  --border-radius-local-writebar-input: 18px !important;
+  --border-radius-local-cell-chat: 16px !important;
+
+  --shadow-glass-bar-blur: 40px !important;
+  --shadow-glass-bar-color: rgba(0, 0, 0, 0.52) !important;
+
+  /* ------------------------------------------------------------------------
+     Прочее
+     ------------------------------------------------------------------------ */
+  --chips-default: rgba(255, 255, 255, 0.06) !important;
+  --chips-active: var(--mg-accent) !important;
+  --chips-select-off: rgba(255, 255, 255, 0.10) !important;
+  --chips-primary: #eef2f8 !important;
+
+  --counter-attention: #ff5f7e !important;
+  --counter-themed: var(--mg-accent) !important;
+  --counter-mute: rgba(255, 255, 255, 0.26) !important;
+  --counter-contrast: #06101d !important;
+
+  --tabbar-active: var(--mg-accent) !important;
+  --tabbar-inactive: rgba(255, 255, 255, 0.42) !important;
+
+  --swipe-actions-unread: var(--mg-accent) !important;
+
+  --avatar-themed: var(--mg-accent) !important;
+
+  --verification-themed: var(--mg-accent) !important;
+
+  --sferum-card: rgba(30, 35, 46, 0.78) !important;
+  --states-sferum-card-hover: rgba(38, 44, 58, 0.84) !important;
+  --states-sferum-card-pressed: rgba(46, 53, 70, 0.88) !important;
+
+  --skeleton-cell-static-background: rgba(255, 255, 255, 0.055) !important;
+  --skeleton-grid-static-background: rgba(255, 255, 255, 0.045) !important;
+  --skeleton-bubble-primary-static-background: rgba(255, 255, 255, 0.075) !important;
+  --skeleton-bubble-secondary-static-background: rgba(255, 255, 255, 0.055) !important;
+
+  --empty-block-shape: rgba(175, 185, 205, 0.11) !important;
+  --empty-block-icon: rgba(175, 185, 205, 0.45) !important;
+  --empty-block-icon-wrapper-shape-step-1: rgba(255, 255, 255, 0.055) !important;
+  --empty-block-icon-wrapper-stroke-step-1: rgba(255, 255, 255, 0.10) !important;
+
+  --seekbar-track: rgba(255, 255, 255, 0.22) !important;
+  --seekbar-buffer: rgba(255, 255, 255, 0.36) !important;
+  --seekbar-progress: var(--mg-accent) !important;
+  --seekbar-handle: #fff !important;
+}
+
+/* Чистый фон чата: убираем «обои»-паттерн, оставляем стекло.
+   Отключается тумблером «Чистый фон чата» в попапе. */
+html[data-mg="on"][data-mg-wallpaper="clean"],
+html[data-mg="on"][data-mg-wallpaper="clean"] [data-color-theme],
+html[data-mg="on"][data-mg-wallpaper="clean"] [data-color-scheme] {
+  --chat-ground: transparent !important;
+  --chat-background-background-step-1: transparent !important;
+  --chat-background-background-step-2: transparent !important;
+  --chat-background-pattern-color: rgba(165, 175, 192, 0.035) !important;
+  --chat-background-pattern-gradient-step-1: rgba(165, 175, 192, 0.035) !important;
+  --chat-background-pattern-gradient-step-2: rgba(165, 175, 192, 0.035) !important;
+  --chat-background-pattern-step-1: transparent !important;
+  --chat-background-pattern-step-2: transparent !important;
+  --chat-background-pattern-step-3: transparent !important;
+  --chat-background-pattern-step-4: transparent !important;
+  --chat-background-pattern-step-5: transparent !important;
+  --chat-background-pattern-step-6: transparent !important;
+  --chat-background-additional-step-1: transparent !important;
+  --chat-background-additional-step-2: transparent !important;
+  --chat-background-additional-step-3: transparent !important;
+  --chat-background-additional-step-4: transparent !important;
+  --chat-background-additional-step-5: transparent !important;
+  --chat-background-additional-step-6: transparent !important;
+}
+
+/* INTEGRATED · кастомные переменные специалистов */
+html[data-mg="on"] {
+  --mg-cell-surface: rgba(255, 255, 255, 0.032);
+  --mg-cell-surface-hover: rgba(255, 255, 255, 0.085);
+  --mg-cell-surface-pressed: rgba(255, 255, 255, 0.055);
+  --mg-cell-ring: rgba(255, 255, 255, 0.065);
+  --mg-cell-ring-hover: rgba(255, 255, 255, 0.15);
+  --mg-cell-glow: color-mix(in srgb, var(--mg-accent) 24%, transparent);
+  --mg-cell-glow-strong: color-mix(in srgb, var(--mg-accent) 40%, transparent);
+  --mg-search-surface: rgba(255, 255, 255, 0.05);
+  --mg-hairline: rgba(255, 255, 255, 0.10);
+  --mg-avatar-ring: rgba(255, 255, 255, 0.16);
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MAX Glass Business</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <span class="bg__orb bg__orb--1"></span>
+      <span class="bg__orb bg__orb--2"></span>
+      <span class="bg__orb bg__orb--3"></span>
+      <span class="bg__grain"></span>
+    </div>
+
+    <header class="head">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5b9dff" />
+              <stop offset="1" stop-color="#8b7bff" />
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="14" fill="url(#lg)" opacity="0.16" />
+          <rect x="1" y="1" width="46" height="46" rx="14" fill="none" stroke="url(#lg)" stroke-opacity="0.55" />
+          <path d="M13 33V16l11 10 11-10v17" fill="none" stroke="#f2f6fc" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="head-text">
+        <h1>MAX Glass</h1>
+        <p>бизнес-тема · web.max.ru</p>
+      </div>
+      <span class="chip" aria-hidden="true"><span class="chip-dot"></span>v3.0</span>
+    </header>
+
+    <main>
+      <section class="panel" aria-label="Основные настройки">
+        <label class="row">
+          <span class="row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M18.4 6.6a9 9 0 1 1-12.8 0" /><path d="M12 2v10" /></svg>
+          </span>
+          <span class="row-text"><b>Тема включена</b><small>Стеклянный интерфейс</small></span>
+          <input type="checkbox" id="mgEnabled" class="switch" />
+        </label>
+
+        <label class="row">
+          <span class="row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9L5.3 10.2l4.9-1.8L12 3.5Z" /><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" /></svg>
+          </span>
+          <span class="row-text"><b>Анимации</b><small>Новые микро-анимации</small></span>
+          <input type="checkbox" id="mgAnimations" class="switch" />
+        </label>
+
+        <label class="row">
+          <span class="row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H9l-4 3v-3.4A3 3 0 0 1 4 14V7Z" /><path d="M8 9h8M8 12h5" /></svg>
+          </span>
+          <span class="row-text"><b>Чистый фон чата</b><small>Без «обоев»-паттерна</small></span>
+          <input type="checkbox" id="mgCleanChat" class="switch" />
+        </label>
+
+        <label class="row">
+          <span class="row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
+          </span>
+          <span class="row-text"><b>Тёмная тема</b><small>Форсировать тёмную схему</small></span>
+          <input type="checkbox" id="mgForceDark" class="switch" />
+        </label>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Акцент</h2>
+          <span class="block-note" aria-hidden="true">палитра</span>
+        </div>
+        <div class="swatches" id="swatches">
+          <button type="button" class="swatch" data-color="#5b9dff" style="--c: #5b9dff" aria-label="Сапфир"></button>
+          <button type="button" class="swatch" data-color="#34c29e" style="--c: #34c29e" aria-label="Изумруд"></button>
+          <button type="button" class="swatch" data-color="#d9b56c" style="--c: #d9b56c" aria-label="Шампань"></button>
+          <button type="button" class="swatch" data-color="#8b7bff" style="--c: #8b7bff" aria-label="Фиолет"></button>
+          <label class="swatch swatch--custom" title="Свой цвет">
+            <input type="color" id="mgAccent" value="#5b9dff" aria-label="Свой цвет" />
+          </label>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Прозрачность стекла</h2>
+          <output id="glassOut">45%</output>
+        </div>
+        <input type="range" id="mgGlass" min="25" max="85" step="5" value="45" aria-label="Прозрачность стекла" />
+        <div class="scale" aria-hidden="true"><span>прозрачнее</span><span>плотнее</span></div>
+      </section>
+    </main>
+
+    <footer>
+      <button type="button" id="reset" class="ghost">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3.5 4.5V10H9" /></svg>
+        Сбросить
+      </button>
+      <a href="https://web.max.ru/" id="openMax" class="primary">
+        Открыть MAX
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </footer>
+
+    <p class="hint" id="hint">Применяется сразу на вкладках web.max.ru</p>
+
+    <script src="popup.js"></script>
+    <script src="popup-visual.js"></script>
+  </body>
+</html>

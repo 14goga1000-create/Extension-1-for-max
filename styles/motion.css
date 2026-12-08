@@ -1,0 +1,312 @@
+/* ==========================================================================
+   MAX Glass Business · движение v2.0
+   Премиальные микро-анимации: только compositor-friendly свойства
+   (opacity, translate, scale). Никаких анимаций box-shadow/filter/background,
+   никакого transition: all и никакого smooth scroll.
+
+   Гигиена движения:
+   • «горячие» элементы (.bubble, .chatList > *, счётчики, .messages) входят
+     через @starting-style: анимация запускается один раз при появлении узла
+     и НЕ перезапускается при обновлении текста, класса или пересортировке;
+   • на горячих списках нет каскадных задержек — никакой «волны»;
+   • амплитуда входа маленькая (2–6px, scale 0.72–0.985), поэтому даже
+     пересоздание узла не выглядит дёрганьем;
+   • бесконечных анимаций нет: дрейф фона (.mg-ambient) остаётся единственным
+     и выключается вместе с анимациями и по prefers-reduced-motion;
+   • анимируются только индивидуальные свойства translate/scale, а не
+     transform целиком, чтобы не конфликтовать с геометрией самого MAX;
+   • всё включается только под html[data-mg-anim="on"].
+   ========================================================================== */
+
+/* ---------- 0. кривые и длительности ---------- */
+
+html[data-mg-anim="on"] {
+  /* мягкий выход без перелёта: входы сообщений, строк и оверлеев */
+  --mg-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* короткая пружина с лёгким перелётом: иконки, аватарки, счётчики */
+  --mg-ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --mg-dur-fast: 140ms;
+  --mg-dur-base: 180ms;
+  --mg-dur-slow: 240ms;
+}
+
+/* ---------- 1. фон: дрейф только при включённых анимациях ---------- */
+
+html[data-mg-anim="off"] .mg-ambient::before {
+  animation: none !important;
+}
+
+/* ---------- 2. список чатов: вход один раз, без «волны» ---------- */
+
+/* @starting-style срабатывает только при первом появлении узла.
+   Обновление сниппета, счётчика или пересортировка список не перезапускают. */
+html[data-mg-anim="on"] .chatList > * {
+  transition:
+    opacity var(--mg-dur-fast) var(--mg-ease-out),
+    translate var(--mg-dur-fast) var(--mg-ease-out);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+/* Аватарка: единственный hover-эффект строки — масштаб картинки.
+   Без теней и фонов: они требуют перерисовки на каждый кадр. */
+html[data-mg-anim="on"] .avatarImage {
+  transition: scale var(--mg-dur-base) var(--mg-ease-spring);
+}
+
+html[data-mg-anim="on"] .cell:hover .avatarImage {
+  scale: 1.05;
+}
+
+html[data-mg-anim="on"] .cell:active .avatarImage {
+  scale: 0.94;
+}
+
+/* ---------- 3. сообщения ---------- */
+
+html[data-mg-anim="on"] .bubble {
+  transition:
+    opacity var(--mg-dur-base) var(--mg-ease-out),
+    translate var(--mg-dur-base) var(--mg-ease-out);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+/* Контейнер переписки пересоздаётся при смене диалога: мягкое проявление
+   без сдвига, чтобы не дёргать скроллбар. */
+html[data-mg-anim="on"] .messages {
+  transition: opacity var(--mg-dur-base) var(--mg-ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* ---------- 4. счётчики непрочитанного ---------- */
+
+html[data-mg-anim="on"] :is(.badge, .counter) {
+  transition:
+    opacity var(--mg-dur-fast) ease-out,
+    scale var(--mg-dur-fast) var(--mg-ease-spring);
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.72;
+  }
+}
+
+/* ---------- 5. меню ---------- */
+
+@keyframes mg-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+    scale: 0.985;
+  }
+}
+
+@keyframes mg-menu-item-in {
+  from {
+    opacity: 0;
+    translate: 0 -2px;
+  }
+}
+
+html[data-mg-anim="on"] .menu {
+  animation: mg-menu-in var(--mg-dur-fast) var(--mg-ease-out) backwards;
+}
+
+/* Каскад пунктов короткий и ограничен сверху: даже большое меню
+   заканчивает появление за 60 мс. */
+html[data-mg-anim="on"] .menu > * {
+  animation: mg-menu-item-in var(--mg-dur-fast) var(--mg-ease-out) backwards;
+}
+
+html[data-mg-anim="on"] .menu > :nth-child(2) {
+  animation-delay: 12ms;
+}
+
+html[data-mg-anim="on"] .menu > :nth-child(3) {
+  animation-delay: 24ms;
+}
+
+html[data-mg-anim="on"] .menu > :nth-child(4) {
+  animation-delay: 36ms;
+}
+
+html[data-mg-anim="on"] .menu > :nth-child(5) {
+  animation-delay: 48ms;
+}
+
+html[data-mg-anim="on"] .menu > :nth-child(n + 6) {
+  animation-delay: 60ms;
+}
+
+/* ---------- 6. модальные окна ---------- */
+
+@keyframes mg-modal-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+html[data-mg-anim="on"] .modal {
+  animation: mg-modal-in var(--mg-dur-slow) var(--mg-ease-out) backwards;
+}
+
+/* ---------- 7. тактильность: иконки внутри кнопок ---------- */
+
+/* Масштабируем саму иконку, а не кнопку: так не перетираются собственные
+   transition'ы MAX на фоне и цвете кнопок. */
+html[data-mg-anim="on"] button :is(svg, img) {
+  transition: scale var(--mg-dur-base) var(--mg-ease-spring);
+}
+
+html[data-mg-anim="on"] button:active :is(svg, img) {
+  scale: 0.9;
+}
+
+/* ---------- 8. навигация и поиск ---------- */
+
+html[data-mg-anim="on"] .navigation button:hover :is(svg, img) {
+  scale: 1.08;
+}
+
+html[data-mg-anim="on"] .search :is(svg, img) {
+  transition: scale var(--mg-dur-base) var(--mg-ease-spring);
+}
+
+html[data-mg-anim="on"] .search:focus-within :is(svg, img) {
+  scale: 1.12;
+}
+
+/* ---------- 9. уважение к «уменьшить движение» ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-ambient::before {
+    animation: none !important;
+  }
+
+  html[data-mg-anim="on"] *,
+  html[data-mg-anim="on"] *::before,
+  html[data-mg-anim="on"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* INTEGRATED · недостающие keyframes специалистов */
+
+/* из agent-01/motion.css */
+@keyframes mg-msg-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    scale: 0.985;
+  }
+}
+
+/* из agent-01/motion.css */
+@keyframes mg-list-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+/* из agent-01/motion.css */
+@keyframes mg-badge-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* из agent-01/glass.css */
+@keyframes mg-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0);
+  }
+  to {
+    transform: translate3d(1.5%, 1.5%, 0);
+  }
+}
+
+/* из agent-09/motion.css */
+@keyframes mg-skeleton-breathe {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* из agent-10/motion.css */
+@keyframes mg-aurora-drift {
+  0% {
+    transform: translate3d(-2.5%, -1.5%, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(2.5%, 2%, 0) scale(1.08);
+    opacity: 0.86;
+  }
+}
+
+/* из agent-10/motion.css */
+@keyframes mg-veil-breathe {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* из agent-10/motion.css */
+@keyframes mg-cell-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+/* из agent-10/motion.css */
+@keyframes mg-badge-pop {
+  from {
+    opacity: 0;
+    scale: 0.55;
+  }
+  70% {
+    scale: 1.06;
+  }
+}
+
+/* INTEGRATED · дрейф фона включается только вместе с анимациями */
+html[data-mg-anim="on"] .mg-ambient::before {
+  animation: mg-drift 72s ease-in-out infinite alternate;
+}
+
+html[data-mg-anim="off"] .mg-ambient::before {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-ambient::before {
+    animation: none !important;
+  }
+}

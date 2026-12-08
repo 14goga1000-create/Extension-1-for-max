@@ -1,0 +1,649 @@
+﻿<!doctype html>
+<html
+  lang="ru"
+  data-mg="on"
+  data-mg-anim="on"
+  data-mg-wallpaper="clean"
+  data-color-theme="space"
+  data-color-scheme="dark"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MAX Glass Business · превью</title>
+
+    <!-- стили расширения -->
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/glass.css" />
+    <link rel="stylesheet" href="styles/motion.css" />
+
+    <style>
+      /* ------------------------------------------------------------------
+         Базовые токены MAX (тёмная тема) — чтобы макет вёл себя как реальное
+         приложение: расширение переопределяет их сверху.
+         ------------------------------------------------------------------ */
+      :root {
+        --background-surface: #0f0f12;
+        --background-primary: #17181c;
+        --background-secondary: #25262d;
+        --background-card: #25262d;
+        --background-tertiary: #ffffff17;
+        --text-primary: #fff;
+        --text-secondary: #fffc;
+        --text-tertiary: #ffffffa3;
+        --text-mute: #fff6;
+        --icon-primary: #fff;
+        --icon-secondary: #ffffffad;
+        --icon-tertiary: #ffffff85;
+        --icon-themed: #007aff;
+        --button-primary: #007aff;
+        --button-primary-contrast: #fff;
+        --divider-primary: #ffffff1f;
+        --stroke-secondary: #ffffff70;
+        --stroke-tertiary: #ffffff29;
+        --counter-attention: #ce4257;
+        --counter-themed: #007aff;
+        --counter-contrast: #fff;
+        --float-primary-flat: #17181c;
+        --float-primary-blur: #17181cd6;
+        --input-background: #ffffff17;
+        --chat-ground: #141414;
+        --chat-background-background-step-1: #141414;
+        --chat-background-background-step-2: #141414;
+        --chat-background-pattern-color: #505bc74d;
+        --chat-background-pattern-gradient-step-1: #505bc74d;
+        --chat-background-pattern-gradient-step-2: #505bc74d;
+        --states-background-card-hover: #32343d;
+        --states-background-card-pressed: #1f2026;
+        --states-background-card-selected: #2c2d37;
+        --tabbar-active: #007aff;
+        --tabbar-inactive: #7d7d7f;
+        --border-radius-common-l: 16px;
+        --border-radius-common-m: 12px;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body { height: 100%; }
+
+      body {
+        margin: 0;
+        overflow: hidden;
+        color: var(--text-primary);
+        font: 14px/1.4 "Segoe UI", Roboto, system-ui, sans-serif;
+      }
+
+      .app {
+        display: grid;
+        grid-template-columns: 76px 340px 1fr;
+        height: 100vh;
+      }
+
+      /* ---------- сайдбар ---------- */
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--background-surface);
+      }
+
+      .navigation {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 14px 6px;
+        height: 100%;
+      }
+
+      .nav-item {
+        display: grid;
+        justify-items: center;
+        gap: 3px;
+        width: 60px;
+        padding: 8px 0 6px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--icon-secondary);
+        font: inherit;
+        font-size: 10px;
+        cursor: pointer;
+        transition: background-color 0.18s ease, color 0.18s ease;
+      }
+
+      .nav-item svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .nav-item:hover { background: var(--states-background-card-hover); color: var(--icon-primary); }
+
+      .nav-item--active {
+        color: var(--icon-primary);
+        background: color-mix(in srgb, var(--tabbar-active) 16%, transparent);
+      }
+
+      .nav-item--active svg { stroke: var(--tabbar-active); }
+
+      .nav-sep {
+        width: 44px;
+        height: 1px;
+        margin: 8px 0;
+        background: var(--divider-primary);
+      }
+
+      .nav-spacer { flex: 1; }
+
+      /* ---------- панель чатов ---------- */
+
+      .chats {
+        display: flex;
+        flex-direction: column;
+        background: var(--background-primary);
+        border-right: 1px solid var(--divider-primary);
+        min-width: 0;
+      }
+
+      .chats-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px 10px;
+      }
+
+      .chats-head h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+
+      .avatar-stack { display: flex; margin-left: 2px; }
+
+      .mini-ava {
+        width: 22px;
+        height: 22px;
+        margin-left: -6px;
+        border-radius: 50%;
+        border: 2px solid var(--background-primary);
+        background: linear-gradient(135deg, #ff48b6, #ff8a35);
+        font-size: 10px;
+        display: grid;
+        place-items: center;
+      }
+
+      .mini-ava:nth-child(2) { background: linear-gradient(135deg, #14e1d5, #03c722); }
+      .mini-ava:nth-child(3) { background: linear-gradient(135deg, #bf97ff, #526eff); }
+
+      .round-btn {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        margin-left: auto;
+        border: 0;
+        border-radius: 50%;
+        background: var(--button-primary);
+        color: var(--button-primary-contrast);
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        transition: transform 0.15s ease, filter 0.15s ease;
+      }
+
+      .round-btn:hover { filter: brightness(1.1); }
+      .round-btn:active { transform: scale(0.94); }
+
+      .search {
+        margin: 4px 16px 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 34px;
+        padding: 0 12px;
+        border-radius: 10px;
+        background: var(--input-background);
+        color: var(--text-tertiary);
+      }
+
+      .search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--text-primary);
+        font: inherit;
+        font-size: 13.5px;
+      }
+
+      .search input::placeholder { color: var(--text-tertiary); }
+
+      .chatList {
+        overflow-y: auto;
+        padding: 2px 8px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px;
+        border-radius: 12px;
+        background: var(--background-primary);
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .cell:hover { background: var(--states-background-card-hover); }
+      .cell--selected { background: var(--states-background-card-selected); }
+
+      .avatar {
+        flex: none;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        background: linear-gradient(135deg, #526eff, #bf97ff);
+      }
+
+      .avatarImage { width: 100%; height: 100%; display: grid; place-items: center; }
+
+      .ava-1 { background: linear-gradient(135deg, #ff48b6, #ff8a35); }
+      .ava-2 { background: linear-gradient(135deg, #14e1d5, #03c722); }
+      .ava-3 { background: linear-gradient(135deg, #08d7f3, #5398ff); }
+      .ava-4 { background: linear-gradient(135deg, #ffc93d, #ff832a); }
+      .ava-5 { background: linear-gradient(135deg, #9b90fe, #6746ec); }
+      .ava-6 { background: linear-gradient(135deg, #abb7cc, #6c8fb8); }
+
+      .cell-body { flex: 1; min-width: 0; }
+
+      .cell-name {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .cell-snippet {
+        margin-top: 1px;
+        color: var(--text-secondary);
+        font-size: 12.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .cell-meta {
+        display: grid;
+        justify-items: end;
+        gap: 4px;
+        flex: none;
+        color: var(--text-tertiary);
+        font-size: 11px;
+      }
+
+      .badge {
+        min-width: 20px;
+        height: 20px;
+        padding: 0 6px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: var(--counter-attention);
+        color: var(--counter-contrast);
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .badge--accent { background: var(--counter-themed); }
+
+      /* ---------- чат ---------- */
+
+      .chat {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        background: var(--chat-ground);
+      }
+
+      .chat-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 60px;
+        padding: 0 16px;
+        background: var(--background-primary);
+        border-bottom: 1px solid var(--divider-primary);
+      }
+
+      .chat-head .avatar { width: 36px; height: 36px; font-size: 14px; }
+
+      .dialogName { font-weight: 600; font-size: 15px; }
+      .dialogStatus { color: var(--text-tertiary); font-size: 11.5px; }
+
+      .chat-head-actions { margin-left: auto; display: flex; gap: 4px; }
+
+      .icon-btn {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--icon-secondary);
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .icon-btn:hover { background: var(--states-background-card-hover); }
+      .icon-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+      .messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 18px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .day { align-self: center; padding: 3px 10px; border-radius: 9px; background: var(--background-tertiary); color: var(--text-secondary); font-size: 11px; }
+
+      .bubble {
+        max-width: min(520px, 72%);
+        padding: 8px 12px 7px;
+        border-radius: var(--border-radius-local-bubble-regular, 16px);
+        background: var(--background-card);
+        color: var(--text-primary);
+        font-size: 14px;
+        line-height: 1.35;
+        align-self: flex-start;
+      }
+
+      .bubble--out {
+        align-self: flex-end;
+        background: color-mix(in srgb, var(--tabbar-active) 22%, var(--background-card));
+      }
+
+      .bubble-author { color: var(--text-themed); font-size: 12.5px; font-weight: 600; margin-bottom: 2px; }
+
+      .bubble-time { float: right; margin: 4px 0 -2px 10px; color: var(--text-mute); font-size: 10.5px; }
+
+      .composer {
+        margin: 10px 18px 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 6px 8px 6px 14px;
+        border-radius: var(--border-radius-common-l);
+        background: var(--float-primary-flat);
+      }
+
+      .composer input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--text-primary);
+        font: inherit;
+        font-size: 14px;
+      }
+
+      .composer input::placeholder { color: var(--text-tertiary); }
+
+      .composer .icon-btn { width: 30px; height: 30px; }
+    </style>
+  </head>
+
+  <body>
+    <div class="mg-ambient" aria-hidden="true"></div>
+
+    <div class="app">
+      <!-- сайдбар -->
+      <aside class="sidebar">
+        <nav class="navigation">
+          <button class="nav-item nav-item--active">
+            <svg viewBox="0 0 24 24"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H9l-4 3v-3.5A3 3 0 0 1 4 14V7Z" /></svg>
+            Все
+          </button>
+          <button class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M12 4a5 5 0 0 0-5 5v2.5L5 15h14l-2-3.5V9a5 5 0 0 0-5-5Z" /><path d="M10 18a2 2 0 0 0 4 0" /></svg>
+            Новые
+          </button>
+          <button class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6l-6 4H4Z" /><path d="M16 9a4 4 0 0 1 0 6" /></svg>
+            Каналы
+          </button>
+          <div class="nav-sep"></div>
+          <button class="nav-item">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M3 19a6 6 0 0 1 12 0" /><circle cx="17" cy="9" r="2.4" /><path d="M15.5 19a4.6 4.6 0 0 1 5.5-3.6" /></svg>
+            Контакты
+          </button>
+          <button class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M6 4.5 9 7l-1.8 2A12 12 0 0 0 15 17l2-1.8 2.5 2.5-1.7 2A2 2 0 0 1 16 20 16 16 0 0 1 4 8a2 2 0 0 1 1.4-1.9L6 4.5Z" /></svg>
+            Звонки
+          </button>
+          <div class="nav-spacer"></div>
+          <button class="nav-item">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" /></svg>
+            Настройки
+          </button>
+        </nav>
+      </aside>
+
+      <!-- список чатов -->
+      <section class="chats">
+        <header class="chats-head">
+          <h1>Чаты</h1>
+          <div class="avatar-stack">
+            <span class="mini-ava">🙂</span><span class="mini-ava">😎</span><span class="mini-ava">😺</span>
+          </div>
+          <button class="round-btn" aria-label="Новый чат">+</button>
+        </header>
+
+        <div class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input placeholder="Найти" />
+        </div>
+
+        <div class="chatList">
+          <div class="cell cell--selected">
+            <div class="avatar ava-1"><div class="avatarImage">6Б</div></div>
+            <div class="cell-body">
+              <div class="cell-name">6Б лучшие <span class="pin">📌</span></div>
+              <div class="cell-snippet">имба а: Ладно</div>
+            </div>
+            <div class="cell-meta"><span>7 дек.</span></div>
+          </div>
+
+          <div class="cell">
+            <div class="avatar ava-2"><div class="avatarImage">АС</div></div>
+            <div class="cell-body">
+              <div class="cell-name">Артур Слинкин</div>
+              <div class="cell-snippet">89963860117</div>
+            </div>
+            <div class="cell-meta"><span>21 нояб.</span></div>
+          </div>
+
+          <div class="cell">
+            <div class="avatar ava-3"><div class="avatarImage">GC</div></div>
+            <div class="cell-body">
+              <div class="cell-name">GigaChat ✔</div>
+              <div class="cell-snippet">Пикассо и кража века. Почему...</div>
+            </div>
+            <div class="cell-meta"><span>18 нояб.</span><span class="badge badge--accent">Открыть</span></div>
+          </div>
+
+          <div class="cell">
+            <div class="avatar ava-4"><div class="avatarImage">МР</div></div>
+            <div class="cell-body">
+              <div class="cell-name">Минобороны России</div>
+              <div class="cell-snippet">Сегодня ночью Вооружённые Силы...</div>
+            </div>
+            <div class="cell-meta"><span>13:59</span><span class="badge">19</span></div>
+          </div>
+
+          <div class="cell">
+            <div class="avatar ava-5"><div class="avatarImage">Б</div></div>
+            <div class="cell-body">
+              <div class="cell-name">Благовещенск</div>
+              <div class="cell-snippet">«Шикарный гараж «Мечта холостяка»...</div>
+            </div>
+            <div class="cell-meta"><span>13:12</span><span class="badge">34</span></div>
+          </div>
+
+          <div class="cell">
+            <div class="avatar ava-6"><div class="avatarImage">ВА</div></div>
+            <div class="cell-body">
+              <div class="cell-name">ВЛАД 4А</div>
+              <div class="cell-snippet">😎😎😎 — крутой</div>
+            </div>
+            <div class="cell-meta"><span>01:23</span><span class="badge">2</span></div>
+          </div>
+
+          <div class="cell">
+            <div class="avatar ava-2"><div class="avatarImage">ГЛ</div></div>
+            <div class="cell-body">
+              <div class="cell-name">ГЛЕНТ</div>
+              <div class="cell-snippet">🔥😀😀 — кайф</div>
+            </div>
+            <div class="cell-meta"><span>01:23</span><span class="badge">11</span></div>
+          </div>
+
+          <div class="cell">
+            <div class="avatar ava-3"><div class="avatarImage">КН</div></div>
+            <div class="cell-body">
+              <div class="cell-name">Кремль. Новости</div>
+              <div class="cell-snippet">Президент провёл совещание по...</div>
+            </div>
+            <div class="cell-meta"><span>01:15</span><span class="badge">34</span></div>
+          </div>
+
+          <div class="cell">
+            <div class="avatar ava-4"><div class="avatarImage">АЛ</div></div>
+            <div class="cell-body">
+              <div class="cell-name">Артемий Лебедев</div>
+              <div class="cell-snippet">Молочные и коренные зубы. Дети...</div>
+            </div>
+            <div class="cell-meta"><span>01:00</span><span class="badge">53</span></div>
+          </div>
+
+          <div class="cell">
+            <div class="avatar ava-5"><div class="avatarImage">РМ</div></div>
+            <div class="cell-body">
+              <div class="cell-name">Радар Москва БПЛА</div>
+              <div class="cell-snippet">По словам генерал-майора Владимира...</div>
+            </div>
+            <div class="cell-meta"><span>00:45</span><span class="badge">245</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- чат -->
+      <main class="chat">
+        <header class="chat-head">
+          <div class="avatar ava-1"><div class="avatarImage">6Б</div></div>
+          <div>
+            <div class="dialogName">6Б лучшие</div>
+            <div class="dialogStatus">1 из 28 в сети</div>
+          </div>
+          <div class="chat-head-actions">
+            <button class="icon-btn" aria-label="Звонок"><svg viewBox="0 0 24 24"><path d="M6 4.5 9 7l-1.8 2A12 12 0 0 0 15 17l2-1.8 2.5 2.5-1.7 2A2 2 0 0 1 16 20 16 16 0 0 1 4 8a2 2 0 0 1 1.4-1.9L6 4.5Z" /></svg></button>
+            <button class="icon-btn" aria-label="Видео"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3" /><path d="m15 10 5-3v10l-5-3" /></svg></button>
+            <button class="icon-btn" aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+          </div>
+        </header>
+
+        <div class="messages">
+          <div class="day">Вчера</div>
+
+          <div class="bubble">
+            <div class="bubble-author">саня будник</div>
+            Вы тоже поедете.
+            <span class="bubble-time">19:48</span>
+          </div>
+
+          <div class="bubble bubble--out">
+            Угу
+            <span class="bubble-time">19:48</span>
+          </div>
+
+          <div class="bubble">
+            <div class="bubble-author">Светлана Владимировна</div>
+            Я нет
+            <span class="bubble-time">20:04</span>
+          </div>
+
+          <div class="bubble">
+            <div class="bubble-author">Алиса</div>
+            (
+            <span class="bubble-time">20:04</span>
+          </div>
+
+          <div class="bubble bubble--out">
+            <div class="bubble-author">ромео</div>
+            А да нуууууууууууууууууууууууу нафиг
+            <span class="bubble-time">20:11</span>
+          </div>
+
+          <div class="bubble">
+            <div class="bubble-author">Полина</div>
+            А ну даааааааааааааааааааааааа нафиг
+            <span class="bubble-time">20:19</span>
+          </div>
+
+          <div class="bubble bubble--out">
+            <div class="bubble-author">имба ава</div>
+            Это для всех?
+            <span class="bubble-time">22:01</span>
+          </div>
+
+          <div class="bubble">
+            <div class="bubble-author">Настя</div>
+            Да
+            <span class="bubble-time">22:04</span>
+          </div>
+
+          <div class="bubble">
+            <div class="bubble-author">имба ава</div>
+            И что в школе до 7 урока сидеть?
+            <span class="bubble-time">22:04</span>
+          </div>
+
+          <div class="bubble bubble--out">
+            <div class="bubble-author">Настя</div>
+            Домой сходи потом к 13 придёшь
+            <span class="bubble-time">22:06</span>
+          </div>
+        </div>
+
+        <div class="composer">
+          <button class="icon-btn" aria-label="Прикрепить"><svg viewBox="0 0 24 24"><path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 6" /></svg></button>
+          <input placeholder="Сообщение" />
+          <button class="icon-btn" aria-label="Эмодзи"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M9 10h.01M15 10h.01M8.5 14.5a4.5 4.5 0 0 0 7 0" /></svg></button>
+          <button class="icon-btn" aria-label="Микрофон"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg></button>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

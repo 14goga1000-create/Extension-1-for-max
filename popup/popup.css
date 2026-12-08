@@ -1,0 +1,914 @@
+/* ==========================================================================
+   MAX Glass Business · попап v2.1
+   Премиальное многослойное стекло: глубина фона, световые кромки,
+   дорогие тумблеры, палитра, слайдер и аккуратные микро-анимации.
+   Логика настроек живёт в popup.js и не затрагивается.
+   ========================================================================== */
+
+:root {
+  --accent: #5b9dff;
+  --accent-ink: #06101f;
+  --text: #f2f6fc;
+  --muted: rgba(242, 246, 252, 0.56);
+  --muted-2: rgba(242, 246, 252, 0.36);
+  --stroke: rgba(255, 255, 255, 0.09);
+  --stroke-strong: rgba(255, 255, 255, 0.16);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+html {
+  background: #05070b;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  width: 324px;
+  padding: 14px 14px 12px;
+  overflow-x: hidden;
+  color: var(--text);
+  font: 13px/1.35 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  user-select: none;
+  background:
+    radial-gradient(130% 90% at 50% -25%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 62%),
+    radial-gradient(90% 60% at 110% 4%, rgba(139, 123, 255, 0.14), transparent 60%),
+    radial-gradient(100% 70% at -20% 100%, rgba(52, 194, 158, 0.08), transparent 60%),
+    linear-gradient(180deg, #0b0f18 0%, #070a10 55%, #05070b 100%);
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   Многослойный фон: цветные пятна, зерно и виньетка.
+   -------------------------------------------------------------------------- */
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 0%, transparent 42%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+.bg__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(34px);
+  opacity: 0.62;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.bg__orb--1 {
+  top: -80px;
+  left: -70px;
+  width: 210px;
+  height: 210px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%);
+}
+
+.bg__orb--2 {
+  top: 40px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(139, 123, 255, 0.4), transparent 70%);
+}
+
+.bg__orb--3 {
+  bottom: -90px;
+  left: 18%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(52, 194, 158, 0.25), transparent 70%);
+}
+
+.bg__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.55'/></svg>");
+}
+
+/* --------------------------------------------------------------------------
+   Шапка
+   -------------------------------------------------------------------------- */
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 2px 2px 13px;
+}
+
+.logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  filter: drop-shadow(0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent));
+}
+
+.logo::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  z-index: -1;
+  border-radius: 18px;
+  background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%);
+  filter: blur(8px);
+}
+
+.head-text {
+  min-width: 0;
+}
+
+.head h1 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  color: #fff;
+  background: linear-gradient(180deg, #fff, rgba(242, 246, 252, 0.72));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.chip-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   Основная колонка
+   -------------------------------------------------------------------------- */
+
+main {
+  display: grid;
+  gap: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Панель с тумблерами: одна большая стеклянная карточка
+   -------------------------------------------------------------------------- */
+
+.panel {
+  position: relative;
+  padding: 4px;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.012)),
+    rgba(15, 18, 25, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025),
+    0 14px 30px -14px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 16px;
+  left: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  pointer-events: none;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 9px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.row:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.row + .row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 10px;
+  left: 47px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.row-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 9px;
+  color: var(--muted);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.row-icon svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.row:hover .row-icon {
+  color: color-mix(in srgb, var(--accent) 80%, white);
+  background-color: color-mix(in srgb, var(--accent) 14%, rgba(255, 255, 255, 0.04));
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 14px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.row:has(.switch:checked) .row-icon {
+  color: color-mix(in srgb, var(--accent) 85%, white);
+}
+
+.row-text {
+  display: grid;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.row-text b {
+  font-size: 12.5px;
+  font-weight: 550;
+  letter-spacing: 0.1px;
+}
+
+.row-text small {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+/* --------------------------------------------------------------------------
+   Тумблер
+   -------------------------------------------------------------------------- */
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 23px;
+  margin: 0;
+  border-radius: 999px;
+  appearance: none;
+  -webkit-appearance: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #dbe3ee 62%, #c3ccd9);
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.5),
+    0 1px 1px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 #fff;
+  transition:
+    transform 0.26s cubic-bezier(0.34, 1.4, 0.64, 1),
+    width 0.18s ease,
+    background 0.25s ease;
+}
+
+.switch:checked {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent 55%),
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 88%, white), var(--accent));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent),
+    0 0 16px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.switch:checked::after {
+  transform: translateX(17px);
+}
+
+.switch:active::after {
+  width: 20px;
+}
+
+.switch:checked:active::after {
+  transform: translateX(14px);
+}
+
+.switch:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 32%, transparent),
+    inset 0 1px 3px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+.switch:checked:focus-visible {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 34%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 16px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Стеклянные блоки: акцент и слайдер
+   -------------------------------------------------------------------------- */
+
+.block {
+  position: relative;
+  padding: 11px 12px 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 55%, rgba(255, 255, 255, 0.01)),
+    rgba(15, 18, 25, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 12px 26px -15px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+
+.block::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 14px;
+  left: 14px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  pointer-events: none;
+}
+
+.block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.block-note {
+  color: var(--muted-2);
+  font-size: 9.5px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+output {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: color-mix(in srgb, var(--accent) 75%, white);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Палитра
+   -------------------------------------------------------------------------- */
+
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1px 0 1px 2px;
+}
+
+.swatch {
+  position: relative;
+  flex: none;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55), transparent 42%),
+    var(--c, #5b9dff);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.25),
+    0 3px 8px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow 0.2s ease;
+}
+
+.swatch:hover {
+  transform: scale(1.12);
+}
+
+.swatch:active {
+  transform: scale(0.96);
+}
+
+.swatch.active {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    0 0 0 2px #0a0d14,
+    0 0 0 4px var(--c, #5b9dff),
+    0 0 16px color-mix(in srgb, var(--c, #5b9dff) 55%, transparent);
+}
+
+.swatch:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #0a0d14,
+    0 0 0 4px color-mix(in srgb, var(--c, #5b9dff) 65%, white);
+}
+
+.swatch--custom {
+  display: grid;
+  place-items: center;
+  background: conic-gradient(from 220deg, #ff6b6b, #ffd93d, #6bff95, #5b9dff, #b46bff, #ff6b6b);
+}
+
+.swatch--custom::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #0c0f16;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.swatch--custom::after {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.swatch--custom:hover {
+  transform: scale(1.12) rotate(8deg);
+}
+
+.swatch--custom:focus-within {
+  box-shadow:
+    0 0 0 2px #0a0d14,
+    0 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+.swatch--custom input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Слайдер
+   -------------------------------------------------------------------------- */
+
+input[type="range"] {
+  --fill: 33%;
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 78%, white), var(--accent)) 0 0 / var(--fill) 100% no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin-top: -5px;
+  border: 2px solid color-mix(in srgb, var(--accent) 70%, white);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 35%, #dfe6ef 70%, #c6cfdc);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.5),
+    0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
+  -webkit-appearance: none;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.2s ease;
+}
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.55),
+    0 0 18px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+input[type="range"]:focus-visible {
+  outline: none;
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  padding: 0 2px;
+  color: var(--muted-2);
+  font-size: 9.5px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Подвал
+   -------------------------------------------------------------------------- */
+
+footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+footer .ghost,
+footer .primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  height: 38px;
+  overflow: hidden;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    filter 0.16s ease,
+    background-color 0.16s ease,
+    box-shadow 0.2s ease,
+    border-color 0.16s ease;
+}
+
+footer .ghost:active,
+footer .primary:active {
+  transform: scale(0.975);
+}
+
+footer .ghost {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 18px -12px rgba(0, 0, 0, 0.8);
+  color: var(--text);
+}
+
+footer .ghost:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+}
+
+footer .ghost svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+
+footer .primary {
+  border: 0;
+  color: var(--accent-ink);
+  font-weight: 650;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 82%, white), var(--accent) 55%, color-mix(in srgb, var(--accent) 78%, #7a5cff));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 10px 24px -8px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+footer .primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+footer .primary:hover::before {
+  left: 120%;
+}
+
+footer .primary:hover {
+  filter: brightness(1.05);
+}
+
+footer .primary .arrow {
+  transition: transform 0.2s ease;
+}
+
+footer .primary:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   Подсказка и скроллбар
+   -------------------------------------------------------------------------- */
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 2px 0;
+  color: var(--muted-2);
+  font-size: 9.5px;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.hint::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.7;
+  box-shadow: 0 0 6px var(--accent);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+  background-clip: content-box;
+}
+
+/* --------------------------------------------------------------------------
+   Микро-анимации
+   -------------------------------------------------------------------------- */
+
+@keyframes mg-rise {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+}
+
+@keyframes mg-swatch-pop {
+  0% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes mg-orb-a {
+  from {
+    transform: translate3d(-8px, -6px, 0) scale(1);
+  }
+  to {
+    transform: translate3d(14px, 10px, 0) scale(1.12);
+  }
+}
+
+@keyframes mg-orb-b {
+  from {
+    transform: translate3d(6px, -4px, 0) scale(1.05);
+  }
+  to {
+    transform: translate3d(-14px, 12px, 0) scale(0.95);
+  }
+}
+
+@keyframes mg-orb-c {
+  from {
+    transform: translate3d(-6px, 8px, 0) scale(0.98);
+  }
+  to {
+    transform: translate3d(10px, -10px, 0) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .head {
+    animation: mg-rise 0.32s ease backwards;
+  }
+
+  .panel {
+    animation: mg-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
+  }
+
+  .row {
+    animation: mg-rise 0.3s ease backwards;
+  }
+
+  .row:nth-child(1) {
+    animation-delay: 0.08s;
+  }
+
+  .row:nth-child(2) {
+    animation-delay: 0.11s;
+  }
+
+  .row:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+
+  .row:nth-child(4) {
+    animation-delay: 0.17s;
+  }
+
+  .block:nth-of-type(2) {
+    animation: mg-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.18s backwards;
+  }
+
+  .block:nth-of-type(3) {
+    animation: mg-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.24s backwards;
+  }
+
+  footer {
+    animation: mg-rise 0.32s ease 0.3s backwards;
+  }
+
+  .hint {
+    animation: mg-rise 0.3s ease 0.36s backwards;
+  }
+
+  .swatch.active {
+    animation: mg-swatch-pop 0.32s cubic-bezier(0.34, 1.5, 0.64, 1);
+  }
+
+  .bg__orb--1 {
+    animation: mg-orb-a 18s ease-in-out infinite alternate;
+  }
+
+  .bg__orb--2 {
+    animation: mg-orb-b 22s ease-in-out infinite alternate;
+  }
+
+  .bg__orb--3 {
+    animation: mg-orb-c 26s ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}
