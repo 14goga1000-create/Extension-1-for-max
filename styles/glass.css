@@ -1409,3 +1409,34 @@ html[data-mg-anim="on"] .chatList > .mg-indicator {
 html[data-mg-anim="off"] .mg-indicator {
   transition: none;
 }
+
+/* --------------------------------------------------------------------------
+   v3.2 · чистые поля ввода без рамок + более плавный индикатор
+   -------------------------------------------------------------------------- */
+
+/* Композер: только мягкая внешняя тень, никаких внутренних колец. */
+html[data-mg="on"] .composer.composer,
+html[data-mg="on"] .composer.composer:focus-within {
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* Поиск и текстовые поля: без акцентных колец в любом состоянии. */
+html[data-mg="on"] .search.search,
+html[data-mg="on"] .search.search:focus-within,
+html[data-mg="on"] .input.input,
+html[data-mg="on"] .input.input:focus-within {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Никаких default-outline у полей ввода. */
+html[data-mg="on"] :is(input, textarea, [contenteditable="true"], [contenteditable=""]):focus-visible {
+  outline: none !important;
+}
+
+/* Индикатор выбранного чата: длиннее и мягче переезд. */
+html[data-mg="on"][data-mg-anim="on"] .chatList > .mg-indicator {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease !important;
+}

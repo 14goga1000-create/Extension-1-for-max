@@ -53,53 +53,88 @@
     ensureIndicator();
   }
 
-  /* Плавный индикатор выбранного чата: полоска переезжает между пунктами списка. */
+  /* Плавный индикатор выбранного чата: полоска переезжает между пунктами.
+     Геометрия кэшируется между перерисовками списка, поэтому даже если
+     приложение пересоздаёт DOM, полоска стартует из прошлой позиции
+     и красиво доезжает до нового выбранного чата. */
   const SELECTED_CHAT =
     '[aria-selected="true"], [class*="selected"]:not([class*="unselected"])';
+  let barGeo = null;
 
-  function positionIndicator(list, bar) {
-    const selected = list.querySelector(SELECTED_CHAT);
-    if (!selected) {
+  function findChatItem(list, selected) {
+    const cell = selected.closest('.cell');
+    if (cell && cell.parentElement === list) return cell;
+    let item = selected;
+    while (item && item.parentElement !== list) item = item.parentElement;
+    return item;
+  }
+
+  function selectedItem(list) {
+    for (const el of list.querySelectorAll(SELECTED_CHAT)) {
+      const item = findChatItem(list, el);
+      if (item) return item;
+    }
+    return null;
+  }
+
+  function positionIndicator(list, bar, animate) {
+    const item = selectedItem(list);
+    if (!item) {
       bar.classList.remove('mg-indicator--visible');
       return;
     }
-    let item = selected.closest('.cell');
-    if (!item || item.parentElement !== list) {
-      item = selected;
-      while (item && item.parentElement !== list) item = item.parentElement;
-    }
-    if (!item) return;
     const listRect = list.getBoundingClientRect();
     const itemRect = item.getBoundingClientRect();
-    const y = itemRect.top - listRect.top + list.scrollTop + 8;
-    const h = Math.max(12, itemRect.height - 16);
+    const y = Math.round((itemRect.top - listRect.top + list.scrollTop + 8) * 100) / 100;
+    const h = Math.round(Math.max(12, itemRect.height - 16) * 100) / 100;
+
+    if (!animate) bar.style.setProperty('transition', 'none', 'important');
     bar.style.transform = `translate3d(0, ${y}px, 0)`;
     bar.style.height = `${h}px`;
     bar.classList.add('mg-indicator--visible');
+    barGeo = { y, h };
+    if (!animate) {
+      void bar.offsetHeight; // фиксируем стартовую точку до включения transition
+      bar.style.removeProperty('transition');
+    }
   }
 
   function ensureIndicator() {
     if (!settings.mgEnabled) {
+      barGeo = null;
       document.querySelectorAll('.mg-indicator').forEach((el) => el.remove());
       return;
     }
     const lists = document.querySelectorAll('.chatList');
     const list = Array.from(lists).find((el) => el.getBoundingClientRect().width > 0) || lists[0];
     if (!list) return;
+    document.querySelectorAll('.mg-indicator').forEach((el) => {
+      if (el.parentElement !== list) el.remove();
+    });
     if (getComputedStyle(list).position === 'static') list.style.position = 'relative';
     let bar = list.querySelector(':scope > .mg-indicator');
     if (!bar) {
       bar = document.createElement('div');
       bar.className = 'mg-indicator';
       bar.setAttribute('aria-hidden', 'true');
+      if (barGeo) {
+        bar.style.setProperty('transition', 'none', 'important');
+        bar.style.transform = `translate3d(0, ${barGeo.y}px, 0)`;
+        bar.style.height = `${barGeo.h}px`;
+      }
       list.appendChild(bar);
-      let frame = 0;
+      if (barGeo) void bar.offsetHeight;
+      requestAnimationFrame(() => {
+        bar.style.removeProperty('transition');
+        positionIndicator(list, bar, barGeo !== null);
+      });
+      let last = 0;
       const schedule = () => {
-        if (frame) return;
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          positionIndicator(list, bar);
-        });
+        if (document.hidden) return;
+        const now = performance.now();
+        if (now - last < 16) return; // не чаще одного кадра
+        last = now;
+        positionIndicator(list, bar, true);
       };
       new MutationObserver(schedule).observe(list, {
         subtree: true,
@@ -109,7 +144,7 @@
       });
       window.addEventListener('resize', schedule);
     }
-    positionIndicator(list, bar);
+    positionIndicator(list, bar, true);
   }
 
   chrome.storage.sync.get(DEFAULTS, (stored) => apply(stored || DEFAULTS));
