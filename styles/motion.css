@@ -2244,3 +2244,671 @@ html[data-mg-anim="on"] {
   --mg-enter-slow: 200ms;
 }
 /* === OPT-10 END === */
+
+/* ===== MERGED OPT2-30 ===== */
+
+/* === OPT2-30 START === */
+/* ==========================================================================
+   OPT2-30 · хвост движения.
+   Любая оставшаяся анимация ограничена одним быстрым проигрыванием:
+   бесконечных (infinite) циклов в теме больше нет, а входы оверлеев
+   успевают показаться. Переходы на массовых элементах дополнительно
+   укорочены, чтобы обновление списка и текста не тянуло анимацию.
+   Смысл и внешний вид состояний сохранены: меняется только длительность.
+   ========================================================================== */
+
+html[data-mg-anim="on"] * {
+  animation-iteration-count: 1 !important;
+  animation-duration: 200ms !important;
+}
+
+html[data-mg-anim="on"] :is(.bubble, .cell, .chatList > *, .messages > *) {
+  transition-duration: 120ms !important;
+}
+
+/* Системное «уменьшить движение» по-прежнему выключает всё полностью. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* === OPT2-30 END === */
+
+/* ===== MERGED OPT2-12 ===== */
+
+/* === OPT2-12 START === */
+/* ==========================================================================
+   OPT2-12 · Панель эмодзи и стикеров: одна короткая анимация вместо каскада.
+   translate+scale на большой панели заставляли её перерастрироваться;
+   остаётся только fade. У ячеек отключены переходы и @starting-style,
+   поэтому открытие панели не запускает анимацию на каждой ячейке.
+   ========================================================================== */
+
+@keyframes mg12-panel-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+html[data-mg-anim="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) {
+  animation: mg12-panel-fade 120ms ease-out backwards !important;
+}
+
+html[data-mg-anim="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  button,
+  [role="button"],
+  [role="option"],
+  [role="tab"],
+  [role="menuitem"],
+  [class*="emoji" i][class*="item" i],
+  [class*="sticker" i][class*="item" i],
+  .emoji,
+  .sticker
+) {
+  transition: none !important;
+
+  @starting-style {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* «Уменьшить движение»: панель появляется мгновенно. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] :is(
+    [class*="emoji" i][class*="panel" i],
+    [class*="emoji" i][class*="picker" i],
+    [class*="emoji" i][class*="popup" i],
+    [class*="sticker" i][class*="panel" i],
+    [class*="sticker" i][class*="picker" i],
+    [class*="sticker" i][class*="popup" i]
+  ):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) {
+    animation: none !important;
+  }
+}
+/* === OPT2-12 END === */
+
+/* ===== MERGED OPT2-21 ===== */
+
+/* === OPT2-21 START === */
+/* OPT2-21 · Контакты: строки списка и аватарки без переходов и анимаций.
+   Детали - в переписанном блоке AGENT-21 выше (motion.css). */
+html[data-mg-anim="on"] :is(
+    .contactList,
+    .contactsList,
+    .addressBook,
+    [class*="contact-list" i]:not([class*="item" i]),
+    [class*="contacts-list" i]:not([class*="item" i])
+  ) > *,
+html[data-mg-anim="on"] :is(
+    .contact,
+    .contactRow,
+    .contact-row,
+    .contactItem,
+    .contact-item,
+    [class*="contact-cell" i],
+    [class*="contactCell"]
+  ) :is(.avatarImage, .avatar img) {
+  transition: none !important;
+  animation: none !important;
+}
+/* === OPT2-21 END === */
+
+/* ===== MERGED OPT2-22 ===== */
+
+/* === OPT2-22 START === */
+/* Финальная гигиена движения звонков: бесконечное «дыхание» аватара
+   входящего вызова удалено в блоке AGENT-22 выше. Здесь страховка, чтобы
+   анимация не вернулась из соседних/будущих блоков. */
+html[data-mg="on"] :is(
+    [class*="incomingCall" i],
+    [class*="callIncoming" i],
+    [class*="callRinging" i],
+    [class*="ringing" i][class*="call" i]
+  ) .avatar {
+  animation: none !important;
+}
+/* === OPT2-22 END === */
+
+/* ===== MERGED OPT2-23 ===== */
+
+/* === OPT2-23 START === */
+/* Только одноразовое проявление прозрачности: без keyframes, scale и пружин. */
+html[data-mg-anim="on"] :is(
+    [class*="channel" i][class*="header" i],
+    [class*="forum" i][class*="header" i],
+    [class*="channelHeader" i]
+  ) {
+  transition: opacity var(--mg-dur-base, 180ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+html[data-mg-anim="on"] :is(
+    [class*="topic" i][class*="item" i],
+    [class*="topic" i][class*="row" i],
+    [class*="topic" i][class*="card" i]
+  ) {
+  transition: opacity var(--mg-dur-fast, 140ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] :is(
+      [class*="channel" i][class*="header" i],
+      [class*="forum" i][class*="header" i],
+      [class*="topic" i][class*="item" i],
+      [class*="topic" i][class*="row" i]
+    ) {
+    transition: none !important;
+    opacity: 1 !important;
+  }
+}
+/* === OPT2-23 END === */
+
+/* ===== MERGED OPT2-13 ===== */
+
+/* === OPT2-13 START === */
+/* --------------------------------------------------------------------------
+   OPT2-13 · Контекстные меню: без анимаций пунктов.
+   • у плиты остаётся один короткий фейд (120 мс) вместо translate/scale;
+   • пункты не каскадят, не сдвигаются и не пружинят: ховер и нажатие
+     меняют состояние мгновенно;
+   • иконки пунктов не масштабируются.
+   -------------------------------------------------------------------------- */
+
+/* 1 · Плита: фейд вместо mg-menu-in / mg-pop-in и переходов AGENT-26. */
+html[data-mg-anim="on"] .menu.menu,
+html[data-mg-anim="on"] [role="menu"][role="menu"]:not(.menu),
+html[data-mg-anim="on"] :is([class*="contextMenu" i], [class*="context-menu" i]):is([class*="contextMenu" i], [class*="context-menu" i]) {
+  animation: none !important;
+  transition: opacity 120ms ease !important;
+
+  @starting-style {
+    opacity: 0;
+    translate: none;
+    scale: none;
+  }
+}
+
+/* 2 · Пункты: без каскада появления и переходов цвета/тени/сдвига. */
+html[data-mg-anim="on"] .menu.menu > *,
+html[data-mg-anim="on"] .menu.menu :is(
+    button,
+    a,
+    [role="menuitem"],
+    [role="menuitemradio"],
+    [role="menuitemcheckbox"],
+    [role="option"],
+    [tabindex]:not([tabindex="-1"]):not([role="menu"]):not([role="listbox"]),
+    [class*="menu-item" i],
+    [class*="menuitem" i],
+    [class*="menu__item" i]
+  ):not(input, textarea, [class*="items" i]) {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* 3 · Ховер и нажатие: без translate/scale, подсветка меняется сразу. */
+html[data-mg-anim="on"] .menu.menu > *:hover,
+html[data-mg-anim="on"] .menu.menu > *:active,
+html[data-mg-anim="on"] .menu.menu :is(
+    button,
+    a,
+    [role="menuitem"],
+    [role="menuitemradio"],
+    [role="menuitemcheckbox"],
+    [role="option"],
+    [tabindex]
+  ):is(:hover, :active) {
+  translate: none !important;
+  scale: none !important;
+}
+
+/* 4 · Иконки внутри пунктов: без пружины. */
+html[data-mg-anim="on"] .menu.menu :is(
+    button,
+    a,
+    [role="menuitem"],
+    [role="menuitemradio"],
+    [role="menuitemcheckbox"],
+    [role="option"]
+  ) :is(svg, img) {
+  transition: none !important;
+  scale: none !important;
+}
+/* === OPT2-13 END === */
+
+/* ===== MERGED OPT2-17 ===== */
+
+/* === OPT2-17 START === */
+/* Зона 17: капли без переходов и входных @starting-style. */
+html[data-mg-anim="on"] :is([class*="counter"], [class*="badge"]) {
+  transition: none !important;
+}
+/* === OPT2-17 END === */
+
+/* ===== MERGED OPT2-24 ===== */
+
+/* === OPT2-24 START === */
+  /* text-shadow из переходов убран: анимация тени дорогая. */
+  /* === OPT2-24 END === */
+
+/* ===== MERGED OPT2-10 ===== */
+
+/* === OPT2-10 START === */
+/* Удалён переход box-shadow/background-color у .composer из AGENT-30:
+   смена фокуса меняет тень мгновенно, без перерисовки на каждом кадре.
+   Итоговый запрет переходов тени - в блоке OPT2-10 в конце файла. */
+/* === OPT2-10 END === */
+
+/* ===== MERGED OPT2-11 ===== */
+
+/* === OPT2-11 START === */
+/* --------------------------------------------------------------------------
+   OPT2-11 · Кнопки действий композера: без scale-переходов и пульсации.
+   Было: transition на scale у кнопки и глифа, active scale 0.92,
+   hover/active scale иконок 1.08/0.88, бесконечный пульс микрофона.
+   Стало: только короткое затухание прозрачности; масштаб не меняется.
+   -------------------------------------------------------------------------- */
+
+html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])) {
+  transition: opacity 140ms ease !important;
+}
+
+/* Кнопка не масштабируется ни на ховере, ни при нажатии. */
+html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])):is(:hover, :active) {
+  scale: none !important;
+}
+
+/* Глифы: без перехода и без масштаба. */
+html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label) :is(svg, img) {
+  transition: none !important;
+  scale: none !important;
+}
+
+/* Микрофон в записи: статичная кнопка, без пульса. */
+html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"]):is(
+  [class*="mic" i],
+  [class*="voice" i],
+  [aria-label*="микро" i],
+  [aria-label*="mic" i],
+  [aria-label*="голос" i]
+):is(
+  [class*="recording" i],
+  [data-recording="true"],
+  [data-state*="record" i],
+  [aria-pressed="true"]
+) {
+  animation: none !important;
+}
+
+/* Выключенные анимации: никаких переходов. */
+html[data-mg-anim="off"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])) {
+  animation: none;
+  transition: none;
+}
+
+/* Уважение к «уменьшить движение». */
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* === OPT2-11 END === */
+
+/* ===== MERGED OPT2-3 ===== */
+
+/* === OPT2-03 START === */
+/* --------------------------------------------------------------------------
+   OPT2-03 · остатки движения после первого раунда.
+   1) Потолок для любого перехода: только compositor-friendly свойства
+      (opacity, translate, scale, rotate, transform). Цвет, фон, тени,
+      filter, backdrop-filter, width/height/left/top больше не
+      анимируются нигде - ни в glass.css, ни в motion.css.
+   2) Массовые элементы (строки, пузыри, счётчики, пункты меню, вложения,
+      эмодзи, контакты, звонки, темы, скелетоны) не запускают переходы и
+      анимации вовсе: вход сотен узлов больше не создаёт работы.
+   3) Индикатор выбранного чата сохранён: только transform и opacity.
+   4) Оставшиеся бесконечные анимации фона выключены, will-change снят.
+   5) Тумблер анимаций и prefers-reduced-motion по-прежнему всё гасят.
+   -------------------------------------------------------------------------- */
+
+/* --- 1. Потолок движения ------------------------------------------------ */
+/* Меняем только список свойств: у элементов без переходов длительность
+   остаётся нулевой, поэтому новые переходы не появляются. Цвет, фон,
+   тени, filter и геометрические свойства из списка исключены. */
+html[data-mg-anim="on"] *,
+html[data-mg-anim="on"] *::before,
+html[data-mg-anim="on"] *::after {
+  transition-property: opacity, translate, scale, rotate, transform !important;
+  transition-delay: 0s !important;
+}
+
+/* --- 2. Массовые элементы: без входов и ховер-переходов ------------------ */
+html[data-mg-anim="on"] :is(
+    .chatList > *:not(.mg-indicator),
+    .bubble,
+    .messages,
+    .menu > *,
+    .chips > *,
+    .chip,
+    .badge,
+    .counter,
+    [class*="counter"],
+    [class*="badge"],
+    [class*="skeleton"]
+  ),
+html[data-mg-anim="on"] .messages :is(
+    .day, .date, .system-message, .systemMessage,
+    .bubble--system, .bubble-system, .capsule,
+    [class*="attach" i], [class*="media" i], [class*="sticker" i],
+    [class*="voice" i], [class*="file" i]
+  ),
+html[data-mg-anim="on"] .messages :is(
+    [class*="media" i], [class*="image" i], [class*="photo" i],
+    [class*="video" i], [class*="attach" i], [class*="sticker" i]
+  ) :is(img, video),
+html[data-mg-anim="on"] :is(
+    .contactList, .contactsList, .addressBook,
+    [class*="contact-list" i], [class*="contacts-list" i]
+  ) > *,
+html[data-mg-anim="on"] :is(
+    .contact, .contactRow, .contact-row, .contactItem, .contact-item,
+    [class*="contact-cell" i], [class*="contactCell"]
+  ),
+html[data-mg-anim="on"] :is(
+    [class*="callItem" i], [class*="callRow" i], [class*="callCell" i],
+    [class*="callCard" i], [class*="callEntry" i]
+  ),
+html[data-mg-anim="on"] :is(
+    [class*="topic" i][class*="item" i], [class*="topic" i][class*="row" i],
+    [class*="topic" i][class*="card" i],
+    [class*="channel" i][class*="card" i], [class*="channel" i][class*="item" i],
+    [class*="forum" i][class*="card" i], [class*="community" i][class*="card" i]
+  ),
+html[data-mg-anim="on"] :is(
+    [class*="emoji" i][class*="panel" i], [class*="emoji" i][class*="picker" i],
+    [class*="emoji" i][class*="popup" i], [class*="sticker" i][class*="panel" i],
+    [class*="sticker" i][class*="picker" i], [class*="sticker" i][class*="popup" i]
+  ) :is(
+    button, [role="button"], [role="option"], [role="tab"], [role="menuitem"],
+    [class*="item" i], .emoji, .sticker
+  ) {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* --- 2b. Меню: OPT-08 возвращал цвет/фон пунктам через !important -
+   гасим переходы пунктов полностью (специфичность та же, правило позже). */
+html[data-mg-anim="on"] .menu.menu :is(
+  button,
+  a,
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [role="menuitemcheckbox"],
+  [role="option"],
+  [tabindex]:not([tabindex="-1"]):not([role="menu"]):not([role="listbox"]),
+  [class*="menu-item" i],
+  [class*="menuitem" i],
+  [class*="menu__item" i]
+):not(input, textarea, [class*="items" i]) {
+  transition: none !important;
+}
+
+/* --- 3. Индикатор выбранного чата: сохранён ----------------------------- */
+html[data-mg-anim="on"] .chatList > .mg-indicator,
+html[data-mg="on"][data-mg-anim="on"] .chatList > .mg-indicator {
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 120ms ease !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+
+/* --- 4. Фон: статичная сцена без will-change ---------------------------- */
+html[data-mg-anim="on"] .mg-ambient::before,
+html[data-mg-anim="on"] .mg-ambient::after {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+/* --- 5. Уважение к настройкам движения --------------------------------- */
+html[data-mg="on"][data-mg-anim="off"] *,
+html[data-mg="on"][data-mg-anim="off"] *::before,
+html[data-mg="on"][data-mg-anim="off"] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] *,
+  html[data-mg-anim="on"] *::before,
+  html[data-mg-anim="on"] *::after {
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+/* === OPT2-03 END === */
+
+/* ===== MERGED OPT2-4 ===== */
+
+/* === OPT2-04 START === */
+/* Финальная страховка фона: ни одной анимации на слое сцены.
+   Базовое правило дрейфа лежит в немаркированном каркасе файла, поэтому
+   гасим его здесь каскадом, а не правкой каркаса. */
+html[data-mg-anim="on"] .mg-ambient::before,
+html[data-mg-anim="off"] .mg-ambient::before,
+.mg-ambient::before {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+/* И «уменьшить движение»: сцене больше нечего гасить. */
+@media (prefers-reduced-motion: reduce) {
+  .mg-ambient::before {
+    animation: none !important;
+  }
+}
+/* === OPT2-04 END === */
+
+/* ===== MERGED OPT2-6 ===== */
+
+/* === OPT2-06 START === */
+/* Строки списка чатов: без переходов, сдвигов и масштаба на hover/active.
+   Смена состояния - один кадр; вход строк тоже без transition, чтобы
+   прокрутка и обновление списка не запускали анимаций. */
+html[data-mg-anim="on"] .chatList > .cell {
+  transition: none !important;
+}
+
+html[data-mg-anim="on"] .chatList > .cell:hover,
+html[data-mg-anim="on"] .chatList > .cell:active {
+  translate: none !important;
+  scale: none !important;
+}
+/* === OPT2-06 END === */
+
+/* ===== MERGED OPT2-7 ===== */
+
+/* === OPT2-07 START === */
+/* Поиск и текстовые поля: переходы убраны полностью - иконка, плейсхолдер,
+   поле и его контейнер меняют состояние мгновенно, без анимаций. */
+html[data-mg-anim="on"] .search,
+html[data-mg-anim="on"] .search :is(svg, img, input, .input),
+html[data-mg-anim="on"] .search :is(input, .input)::placeholder,
+html[data-mg-anim="on"] :is(.composer, [class*="writebar" i], .input, input, textarea, [contenteditable]),
+html[data-mg-anim="on"] :is(.composer, [class*="writebar" i], .input, input, textarea, [contenteditable])::placeholder {
+  transition: none !important;
+  animation: none !important;
+}
+
+html[data-mg-anim="on"] .search:focus-within > :is(svg, img) {
+  rotate: 0deg !important;
+}
+/* === OPT2-07 END === */
+
+/* ===== MERGED OPT2-8 ===== */
+
+/* === OPT2-08 START === */
+/* --------------------------------------------------------------------------
+   08 · Сообщения: ни одного остаточного движения.
+   • вход вложений и «поп» стикера больше не проигрываются;
+   • реакции и медиа не масштабируются на hover/active;
+   • у пузыря и его содержимого нет переходов и анимаций.
+   Всё только под data-mg-anim="on"; выключенные анимации не затронуты.
+   -------------------------------------------------------------------------- */
+
+/* Пузырь: статичен в любом состоянии (вход, ховер, нажатие). */
+html[data-mg-anim="on"] .bubble,
+html[data-mg-anim="on"] .bubble:hover,
+html[data-mg-anim="on"] .bubble:active {
+  transition: none !important;
+  animation: none !important;
+  translate: none !important;
+  scale: none !important;
+}
+
+/* Вход вложений, «поп» стикера и «поп» реакции: без анимации. */
+html[data-mg-anim="on"] .messages :is(
+    [class*="attach" i], [class*="media" i], [class*="gallery" i],
+    [class*="file" i], [class*="document" i], [class*="reaction" i]
+  ),
+html[data-mg-anim="on"] .messages :is([class*="sticker" i]) :is(img, video),
+html[data-mg-anim="on"] .messages :is(img, video)[class*="sticker" i] {
+  animation: none !important;
+}
+
+/* Медиа и реакции: без transition и без масштаба в состояниях. */
+html[data-mg-anim="on"] .messages :is(
+    [class*="media" i], [class*="image" i], [class*="photo" i],
+    [class*="video" i], [class*="attach" i]
+  ) :is(img, video),
+html[data-mg-anim="on"] .messages :is([class*="sticker" i]) :is(img, video),
+html[data-mg-anim="on"] .bubble :is([class*="reaction" i]) {
+  transition: none !important;
+}
+
+html[data-mg-anim="on"] .messages :is(
+    [class*="media" i], [class*="image" i], [class*="photo" i],
+    [class*="video" i], [class*="attach" i]
+  ) :is(img, video):hover,
+html[data-mg-anim="on"] .messages :is(
+    [class*="media" i], [class*="image" i], [class*="photo" i],
+    [class*="video" i], [class*="attach" i]
+  ) :is(img, video):active,
+html[data-mg-anim="on"] .messages :is([class*="sticker" i]):hover :is(img, video),
+html[data-mg-anim="on"] .bubble :is([class*="reaction" i]):hover,
+html[data-mg-anim="on"] .bubble :is([class*="reaction" i]):active {
+  scale: 1 !important;
+}
+/* === OPT2-08 END === */
+
+/* ===== MERGED OPT2-9 ===== */
+
+/* === OPT2-09 START === */
+/* Вход панели и переходы ячеек убраны: панель появляется сразу, без
+   многослойной анимации на десятках элементов. */
+/* === OPT2-09 END === */
+
+/* ===== MERGED OPT2-26 ===== */
+
+/* === OPT2-26 START === */
+/* 26 · входные анимации: оставляем только оверлеи.
+   1) Массовые элементы больше не «въезжают» keyframe-анимацией: вложения,
+      медиа и стикеры в ленте появляются мгновенно (mg-attach-in,
+      mg-sticker-pop). Узел может пересоздаваться на каждое обновление
+      списка - анимация на сотнях узлов дороже, чем весь остальной вход.
+   2) Оставшиеся @starting-style вне оверлеев нейтрализованы: шапка канала
+      и заливка опроса получают конечные стартовые значения, поэтому
+      transition остаётся только для ховера и не проигрывает вход.
+   3) Оверлеи не тронуты: меню, модалки/диалоги, поповеры, тултипы, тосты,
+      подложки и панель эмодзи сохраняют свой одноразовый вход. */
+
+/* --- 1. массовые входы: без keyframe-анимации --- */
+
+html[data-mg-anim="on"] .messages :is(
+    [class*="attach" i],
+    [class*="media" i],
+    [class*="gallery" i],
+    [class*="file" i],
+    [class*="document" i]
+  ) {
+  animation: none !important;
+}
+
+html[data-mg-anim="on"] .messages :is([class*="sticker" i]) :is(img, video),
+html[data-mg-anim="on"] .messages :is(img, video)[class*="sticker" i] {
+  animation: none !important;
+}
+
+/* --- 2. @starting-style вне оверлеев: старт равен конечному состоянию --- */
+
+html[data-mg-anim="on"] :is(
+    [class*="channel" i][class*="header" i],
+    [class*="forum" i][class*="header" i],
+    [class*="channelHeader" i]
+  ) {
+  @starting-style {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+html[data-mg-anim="on"] :is([class*="poll" i]) :is(
+    [class*="bar" i],
+    [class*="progress" i],
+    [class*="fill" i]
+  ) {
+  @starting-style {
+    opacity: 1;
+    translate: none;
+  }
+}
+/* === OPT2-26 END === */
+
+/* ===== MERGED OPT2-27 ===== */
+
+/* === OPT2-27 START === */
+/* Ховеры и нажатия: только opacity/translate/scale.
+   У меню, таббара, рейла, композера, кнопок и реакций больше не
+   анимируются фон, цвет, тень и filter - состояния применяются сразу. */
+html[data-mg-anim="on"] :is(
+    .menu > *,
+    button,
+    a,
+    [role="tab"],
+    [role="button"],
+    [role="menuitem"],
+    [role="option"],
+    .chip,
+    [class*="reaction" i],
+    [class*="subscribe" i]
+  ):is(:hover, :active) {
+  transition-property: opacity, translate, scale !important;
+}
+/* === OPT2-27 END === */

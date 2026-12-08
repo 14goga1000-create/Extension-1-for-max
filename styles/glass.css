@@ -9053,3 +9053,1559 @@ html[data-mg="on"] .profileAvatar {
   }
 }
 /* === PROF-02 END === */
+
+/* ===== MERGED OPT2-30 ===== */
+
+/* === OPT2-30 START === */
+/* Дедуп: размытие ниже полностью перекрыто более поздними OPT-08 и OPT-10
+   (.menu.menu / .modal.modal, та же политика 12–14px) - мёртвое объявление удалено. */
+/* === OPT2-30 END === */
+
+/* ===== MERGED OPT2-12 ===== */
+
+/* === OPT2-12 START === */
+/* ==========================================================================
+   OPT2-12 · Панель эмодзи и стикеров: плоская сетка вместо стеклянной.
+   --------------------------------------------------------------------------
+   Что убрано и почему:
+   · backdrop-filter у панели - самый дорогой композитинг зоны: размытие
+     пересчитывается при каждом движении под панелью. Вместо него - плотная
+     подложка (читаемость текста сохраняется);
+   · многослойные box-shadow панели (до 96px размытия) - оставлены кромка
+     и одна короткая тень;
+   · у сетки ячеек - градиентные блики и вторые inset-тени на КАЖДОЙ ячейке
+     (тысячи слоёв). Осталась одна тонкая кромка;
+   · filter: drop-shadow + saturate у картинок стикеров - фильтр на каждом
+     изображении;
+   · акцентные ореолы, text-shadow и внешние тени у hover/active состояний
+     вкладок, поиска и скроллбара.
+   Только визуальные свойства: геометрия, отступы, border, display,
+   position не меняются. Поля ввода по-прежнему без border - кромка
+   рисуется inset-тенью.
+   ========================================================================== */
+
+/* ---- Корпус панели: без размытия, плотная подложка, одна кромка ---------- */
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: rgba(16, 20, 29, 0.94) !important;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 46%) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 14px 32px -20px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* ---- Скролл-сцена: без теней у кромок ----------------------------------- */
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  [class*="emoji" i][class*="list" i],
+  [class*="emoji" i][class*="grid" i],
+  [class*="emoji" i][class*="content" i],
+  [class*="sticker" i][class*="list" i],
+  [class*="sticker" i][class*="grid" i],
+  [class*="sticker" i][class*="content" i]
+) {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* ---- Ячейки сетки: один тонкий inset-контур, без градиента и второй тени -- */
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  button,
+  [role="button"],
+  [role="option"],
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [class*="emoji" i][class*="item" i],
+  [class*="sticker" i][class*="item" i],
+  .emoji,
+  .sticker
+) {
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+}
+
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  button,
+  [role="button"],
+  [role="option"],
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [class*="emoji" i][class*="item" i],
+  [class*="sticker" i][class*="item" i],
+  .emoji,
+  .sticker
+):hover {
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13) !important;
+  text-shadow: none !important;
+}
+
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  button,
+  [role="button"],
+  [role="option"],
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [class*="emoji" i][class*="item" i],
+  [class*="sticker" i][class*="item" i],
+  .emoji,
+  .sticker
+):active {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Выбранная ячейка: только акцентное кольцо, без нижнего ореола. */
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  [class*="emoji" i][class*="item" i],
+  [class*="sticker" i][class*="item" i],
+  .emoji,
+  .sticker
+):is([aria-selected="true"], [aria-pressed="true"], [data-selected="true"], .active) {
+  background-image: none !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 42%, transparent) !important;
+}
+
+/* ---- Плитки стикеров: без внешней тени -------------------------------- */
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  [class*="sticker" i][class*="item" i],
+  [class*="sticker" i][class*="cell" i],
+  [class*="sticker" i][class*="card" i],
+  [class*="sticker" i][class*="preview" i]
+) {
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+}
+
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  [class*="sticker" i][class*="item" i],
+  [class*="sticker" i][class*="cell" i],
+  [class*="sticker" i][class*="card" i],
+  [class*="sticker" i][class*="preview" i]
+):hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13) !important;
+}
+
+/* Картинки стикеров: без drop-shadow и saturate. */
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  [class*="sticker" i] img,
+  [class*="sticker" i] canvas,
+  [class*="sticker" i] video
+) {
+  filter: none !important;
+}
+
+/* ---- Полоса категорий и вкладки: плоско, без ореолов ------------------- */
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  [role="tablist"],
+  [class*="emoji" i][class*="tabs" i],
+  [class*="emoji" i][class*="categories" i],
+  [class*="sticker" i][class*="tabs" i]
+) {
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+}
+
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  [role="tab"],
+  [class*="emoji" i][class*="tab" i],
+  [class*="sticker" i][class*="tab" i],
+  [class*="categor" i][class*="button" i]
+) {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  [role="tab"],
+  [class*="emoji" i][class*="tab" i],
+  [class*="sticker" i][class*="tab" i],
+  [class*="categor" i][class*="button" i]
+):hover {
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  [role="tab"],
+  [class*="emoji" i][class*="tab" i],
+  [class*="sticker" i][class*="tab" i],
+  [class*="categor" i][class*="button" i]
+):is([aria-selected="true"], [aria-current="true"], .active, [class*="-active" i]) {
+  background-image: none !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 44%, transparent) !important;
+}
+
+/* ---- Поиск: без внешнего свечения, кромка остаётся inset-тенью ---------- */
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  input[type="search"],
+  [class*="search" i] input,
+  input[placeholder*="поиск" i],
+  input[placeholder*="search" i]
+) {
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07) !important;
+}
+
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  input[type="search"],
+  [class*="search" i] input,
+  input[placeholder*="поиск" i],
+  input[placeholder*="search" i]
+):focus {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 45%, transparent) !important;
+}
+
+/* ---- Скроллбар и пустое состояние --------------------------------------- */
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--mg-accent) 45%, rgba(255, 255, 255, 0.20));
+}
+
+html[data-mg="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) :is(
+  [class*="empty" i],
+  [class*="placeholder" i]
+) {
+  background-image: none !important;
+  text-shadow: none !important;
+}
+
+/* ---- Повышенный контраст: кромка вместо многослойной тени --------------- */
+@media (prefers-contrast: more) {
+  html[data-mg="on"] :is(
+    [class*="emoji" i][class*="panel" i],
+    [class*="emoji" i][class*="picker" i],
+    [class*="emoji" i][class*="popup" i],
+    [class*="sticker" i][class*="panel" i],
+    [class*="sticker" i][class*="picker" i],
+    [class*="sticker" i][class*="popup" i]
+  ):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)):not(#mg-opt2-12) {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.30),
+      0 14px 32px -20px rgba(0, 0, 0, 0.60) !important;
+  }
+}
+/* === OPT2-12 END === */
+
+/* ===== MERGED OPT2-19 ===== */
+
+/* === OPT2-19 START === */
+/* Таббар: без blur, без drop-shadow у иконок, плоский индикатор активного.
+   • пластина: backdrop-filter: none (страховка поверх более поздних правил);
+   • иконки: filter: none в любом состоянии, включая активное;
+   • активный пункт: одна внутренняя кромка вместо стопки свечений;
+   • индикатор: сплошная акцентная полоска без градиента и ореола.
+   Геометрия, отступы, размеры и позиционирование не меняются. */
+
+html[data-mg="on"] :is(.tabbar.tabbar, [role="tablist"][role="tablist"]) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Иконки таббара: без фильтров, в том числе у активного пункта. */
+html[data-mg="on"] :is(.tabbar.tabbar, [role="tablist"][role="tablist"]) :is(svg, img),
+html[data-mg="on"] :is(.tabbar.tabbar, [role="tablist"][role="tablist"]) :is(button, a, [role="tab"], [role="button"]):is([aria-selected="true"], [aria-current="page"], [aria-current="true"], .active, [class*="-active"], [class*="_active"]) :is(svg, img) {
+  filter: none !important;
+}
+
+/* Активный пункт: одна заливка и одно внутреннее кольцо, без внешнего свечения. */
+html[data-mg="on"] :is(.tabbar.tabbar, [role="tablist"][role="tablist"]) :is(button, a, [role="tab"], [role="button"]):is([aria-selected="true"], [aria-current="page"], [aria-current="true"], .active, [class*="-active"], [class*="_active"]),
+html[data-mg="on"] [role="tab"][role="tab"]:is([aria-selected="true"], [aria-current="page"], [aria-current="true"], .active, [class*="-active"], [class*="_active"]) {
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--mg-tabbar-item-ring, color-mix(in srgb, var(--mg-accent) 40%, transparent)) !important;
+  text-shadow: none !important;
+}
+
+/* Индикатор активного пункта: сплошной цвет, без градиента и теней. */
+html[data-mg="on"] :is(.tabbar.tabbar, [role="tablist"][role="tablist"]) :is([class*="indicator" i], [class*="Indicator"]),
+html[data-mg="on"] :is(.tabbar, [class~="tabbar"], [class~="tab-bar"], [class~="bottom-nav"]) :is([class*="indicator" i], [class*="Indicator"]) {
+  background-image: none !important;
+  background-color: var(--mg-accent) !important;
+  box-shadow: none !important;
+}
+/* === OPT2-19 END === */
+
+/* ===== MERGED OPT2-21 ===== */
+
+/* === OPT2-21 START === */
+/* OPT2-21 · Экран контактов: финальные ограничители поверх AGENT-21.
+   Детальные упрощения внесены внутри блока AGENT-21 (glass.css и motion.css).
+   Здесь только жёсткая гарантия: карточка профиля без backdrop blur,
+   аватар профиля без filter/drop-shadow. */
+html[data-mg="on"] :is(
+    [class*="profile-card" i],
+    [class*="profileCard"],
+    [class*="contact-profile" i],
+    [class*="contactProfile"],
+    [class*="user-card" i],
+    [class*="userCard"],
+    .profileModal,
+    .profilePanel,
+    .contactModal
+  ) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-mg="on"] :is(
+    [class*="profile-card" i],
+    [class*="profileCard"],
+    [class*="contact-profile" i],
+    [class*="contactProfile"],
+    [class*="profile-header" i],
+    [class*="profileHeader"]
+  ) .avatar {
+  filter: none !important;
+}
+/* === OPT2-21 END === */
+
+/* ===== MERGED OPT2-22 ===== */
+
+/* === OPT2-22 START === */
+/* Финальная гигиена экрана звонков.
+   Тяжёлые многослойные тени, большие blur-ореолы и drop-shadow-фильтры
+   иконок убраны в блоке AGENT-22 выше. Здесь страховка: ни фильтров,
+   ни принудительных композитных слоёв на элементах звонков. */
+html[data-mg="on"] :is(
+    [class*="callItem" i],
+    [class*="callRow" i],
+    [class*="callCell" i],
+    [class*="callCard" i],
+    [class*="callEntry" i]
+  ) :is(svg, img) {
+  filter: none !important;
+}
+
+html[data-mg="on"] :is(
+    [class*="callScreen" i],
+    [class*="callOverlay" i],
+    [class*="callModal" i],
+    [class*="incomingCall" i],
+    [class*="callIncoming" i],
+    [class*="callActive" i],
+    [class*="callStage" i],
+    [class*="callItem" i],
+    [class*="callRow" i],
+    [class*="callCell" i],
+    [class*="callCard" i],
+    [class*="callEntry" i],
+    [class*="callButton" i],
+    [class*="callAction" i],
+    [class*="callControl" i]
+  ) {
+  will-change: auto !important;
+}
+/* === OPT2-22 END === */
+
+/* ===== MERGED OPT2-23 ===== */
+
+/* === OPT2-23 START === */
+/* Эффекты каналов и форума упрощены: плоские полупрозрачные поверхности,
+   один внутренний контур вместо многослойных теней и градиентов, без
+   filter/drop-shadow и text-shadow. Размеры и раскладка не менялись. */
+
+/* 1 · Канал: шапка, обложка, аватар, подписи */
+html[data-mg="on"] :is(
+    [class*="channel" i][class*="header" i],
+    [class*="channel" i][class*="topbar" i],
+    [class*="channelHeader" i]
+  ) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: rgba(10, 13, 20, 0.46) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--mg-channel-ring, rgba(255, 255, 255, 0.10)) !important;
+}
+
+html[data-mg="on"] :is(
+    [class*="channel" i][class*="cover" i],
+    [class*="channel" i][class*="banner" i]
+  ) {
+  filter: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
+}
+
+html[data-mg="on"] [class*="channel" i] :is(.avatar, [class*="avatar" i]:not([class*="image" i])) {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22) !important;
+}
+
+html[data-mg="on"] :is([class*="channel" i], [class*="forum" i]) :is(
+    [class*="title" i],
+    [class*="name" i]:not([class*="username" i]),
+    .dialogName
+  ) {
+  color: #fff !important;
+  text-shadow: none !important;
+}
+
+html[data-mg="on"] :is(
+    [class*="channel" i][class*="subscriber" i],
+    [class*="channel" i][class*="member" i],
+    [class*="channel" i][class*="status" i]
+  ) {
+  color: rgba(247, 249, 253, 0.62) !important;
+  text-shadow: none !important;
+}
+
+html[data-mg="on"] [class*="verified" i] :is(svg, img) {
+  color: color-mix(in srgb, var(--mg-accent) 80%, white) !important;
+  filter: none !important;
+}
+
+/* 2 · Канал: подписка, звук, иконки шапки */
+html[data-mg="on"] :is(
+    [class*="subscribe" i]:not([class*="subscribed" i]):not([class*="unsubscrib" i]),
+    [class*="channel" i][class*="join" i]
+  ) {
+  border-radius: 999px !important;
+  background-color: var(--mg-accent) !important;
+  background-image: none !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 55%, white) !important;
+}
+
+html[data-mg="on"] :is(
+    [class*="subscribe" i]:not([class*="subscribed" i]):not([class*="unsubscrib" i]),
+    [class*="channel" i][class*="join" i]
+  ):hover {
+  background-color: color-mix(in srgb, var(--mg-accent) 86%, white) !important;
+}
+
+html[data-mg="on"] :is(
+    [class*="subscribed" i],
+    [class*="unsubscrib" i],
+    [class*="subscribe" i][aria-pressed="true"]
+  ) {
+  border-radius: 999px !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  background-image: none !important;
+  color: rgba(247, 249, 253, 0.78) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
+}
+
+html[data-mg="on"] :is([class*="channel" i][class*="header" i], [class*="channel" i][class*="topbar" i]) :is(
+    button,
+    [role="button"],
+    [class*="action" i]
+  ) {
+  border-radius: 12px !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+}
+
+html[data-mg="on"] :is([class*="channel" i][class*="header" i], [class*="channel" i][class*="topbar" i]) :is(
+    button,
+    [role="button"],
+    [class*="action" i]
+  ):hover {
+  background-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+html[data-mg="on"] :is([class*="mute" i], [class*="bell" i]):is(
+    [aria-pressed="true"],
+    [class*="active" i],
+    [class*="muted" i]
+  ) :is(svg, img) {
+  color: var(--mg-accent) !important;
+  filter: none !important;
+}
+/* === OPT2-23 END === */
+
+/* ===== MERGED OPT2-13 ===== */
+
+/* === OPT2-13 START === */
+/* --------------------------------------------------------------------------
+   OPT2-13 · Контекстные меню: размытие по минимуму, 2–3 слоя теней.
+   • плита .menu: blur 12–42px → 2px (поверхность почти непрозрачная, разница
+     не видна), стопка из пяти–десяти теней → две;
+   • вложенные подменю и меню в .popover-mount: то же;
+   • пункты: по одной–двум кромкам в ховере, фокусе, нажатии и выборе.
+   Геометрия не меняется: только размытие и тени.
+   -------------------------------------------------------------------------- */
+
+/* 1 · Плита меню. Четыре класса перекрывают все прежние !important-правила
+   базовых секций и оптимизаций OPT-01 / OPT-08 / OPT-10. */
+html[data-mg="on"] .menu.menu.menu.menu {
+  -webkit-backdrop-filter: blur(2px) saturate(1.15) !important;
+  backdrop-filter: blur(2px) saturate(1.15) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 12px 32px -10px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* 2 · Вложенные и подменю: та же дешёвая плита, кромка чуть ярче. */
+html[data-mg="on"] .menu.menu.menu.menu :is(.menu, [role="menu"], [class*="submenu" i], [class*="subMenu" i]) {
+  -webkit-backdrop-filter: blur(2px) saturate(1.15) !important;
+  backdrop-filter: blur(2px) saturate(1.15) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 14px 36px -12px rgba(0, 0, 0, 0.58) !important;
+}
+
+/* 3 · Контекстные меню вне .menu: [role="menu"], contextMenu / context-menu
+   (правила AGENT-15 и PROF-03). Двойной :is() держит специфичность выше. */
+html[data-mg="on"] body :is(
+    [role="menu"]:not(.menu),
+    [class*="contextMenu" i],
+    [class*="context-menu" i]
+  ):is(
+    [role="menu"],
+    [class*="contextMenu" i],
+    [class*="context-menu" i]
+  ) {
+  -webkit-backdrop-filter: blur(2px) saturate(1.15) !important;
+  backdrop-filter: blur(2px) saturate(1.15) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 12px 32px -10px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* 4 · Пункты: ховер и нажатие — две кромки вместо пяти. */
+html[data-mg="on"] .menu.menu.menu :is(
+    button,
+    a,
+    [role="menuitem"],
+    [role="menuitemradio"],
+    [role="menuitemcheckbox"],
+    [role="option"],
+    [tabindex]:not([tabindex="-1"]):not([role="menu"]):not([role="listbox"]),
+    [class*="menu-item" i],
+    [class*="menuitem" i],
+    [class*="menu__item" i]
+  ):not(input, textarea, [class*="items" i]):is(:hover, :active) {
+  box-shadow:
+    inset 3px 0 0 color-mix(in srgb, var(--mg-accent) 55%, transparent),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+}
+
+/* 5 · Клавиатурный фокус: кромка + одно кольцо (доступность сохраняется). */
+html[data-mg="on"] .menu.menu.menu :is(
+    button,
+    a,
+    [role="menuitem"],
+    [role="menuitemradio"],
+    [role="menuitemcheckbox"],
+    [role="option"],
+    [tabindex]:not([tabindex="-1"]):not([role="menu"]):not([role="listbox"]),
+    [class*="menu-item" i],
+    [class*="menuitem" i],
+    [class*="menu__item" i]
+  ):not(input, textarea, [class*="items" i]):focus-visible {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 60%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--mg-accent) 16%, transparent) !important;
+}
+
+/* 6 · Выбранный/отмеченный пункт: две кромки вместо трёх. */
+html[data-mg="on"] .menu.menu.menu :is(
+    [aria-checked="true"],
+    [aria-selected="true"],
+    [aria-pressed="true"],
+    [class*="checked" i],
+    [class*="selected" i]
+  ):not(.menu):not([role="menu"]) {
+  box-shadow:
+    inset 2px 0 0 color-mix(in srgb, var(--mg-accent) 70%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 38%, transparent) !important;
+}
+/* === OPT2-13 END === */
+
+/* ===== MERGED OPT2-14 ===== */
+
+/* === OPT2-14 START === */
+/* ОПТ2-14 · Модалки и диалоги.
+   Подложка (скрим) больше не размывает весь экран: остаётся только затемнение.
+   На самой панели диалога - лёгкое стекло не больше 12px вместо 14-48px.
+   Селекторы с :not(#…) дают специфичность выше глобального «глушителя»
+   из OPT-10, поэтому правило выигрывает у всех прежних слоёв (AGENT-14,
+   OPT-01, OPT-08, OPT-10) независимо от их порядка. */
+
+/* 1 · Скримы и подложки модалок: blur снят полностью. */
+html[data-mg="on"] :is(
+    .modal-backdrop,
+    .modal__backdrop,
+    .modal-overlay,
+    .modalOverlay,
+    .overlay,
+    .backdrop,
+    [class*="modalBackdrop" i],
+    [class*="modal-backdrop" i],
+    [class*="modalOverlay" i],
+    [class*="modal-overlay" i]
+  ),
+html[data-mg="on"] dialog::backdrop,
+html[data-mg="on"] .modal:is([class*="overlay" i], [class*="backdrop" i], [class*="scrim" i]) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 2 · Если .modal - это обёртка-оверлей с карточкой внутри, размытие с неё
+   снимаем: иначе размывается весь экран, а не панель. */
+html[data-mg="on"] .modal:has(
+    > :is(
+      .modal__content,
+      .modal-content,
+      .modalContent,
+      [class*="modal__content" i],
+      [class*="modal-content" i],
+      [class*="modalContent" i],
+      [role="document"],
+      dialog
+    )
+  ):not(#mg-opt2-14-none):not(#mg-opt2-14-none-b) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 3 · Панель диалога: одно лёгкое размытие ≤ 12px на все её слои.
+   Через переменную, чтобы «меньше прозрачности» из системы снова давало none. */
+html[data-mg="on"] {
+  --mg2-14-panel-blur: blur(12px) saturate(1.4);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-mg="on"] {
+    --mg2-14-panel-blur: none;
+  }
+}
+
+html[data-mg="on"] .modal:not(#mg-opt2-14-none):not(#mg-opt2-14-none-b),
+html[data-mg="on"] :is([role="dialog"], [role="alertdialog"], dialog[open]):not(#mg-opt2-14-none):not(#mg-opt2-14-none-b),
+html[data-mg="on"] :is(
+    .modal__content,
+    .modal-content,
+    .modalContent,
+    .dialog__content,
+    .dialog-content,
+    .dialogContent,
+    [class*="modal__content" i],
+    [class*="modal-content" i],
+    [class*="modalContent" i],
+    [class*="dialog__content" i],
+    [class*="dialog-content" i],
+    [class*="dialogContent" i]
+  ):not(#mg-opt2-14-none):not(#mg-opt2-14-none-b) {
+  -webkit-backdrop-filter: var(--mg2-14-panel-blur, blur(12px) saturate(1.4)) !important;
+  backdrop-filter: var(--mg2-14-panel-blur, blur(12px) saturate(1.4)) !important;
+}
+/* === OPT2-14 END === */
+
+/* ===== MERGED OPT2-15 ===== */
+
+/* === OPT2-15 START === */
+/* Тултипы и поповеры: без backdrop-filter, плотная подложка, одна тень.
+   Селекторы повторяют зону AGENT-15 и PROF-03 (6b), но идут последними и
+   несут усилитель специфичности :not(#…), поэтому перекрывают прежние
+   объявления размытия и многослойных теней. Только визуальные свойства. */
+
+/* 1 · Тултипы: плотный фон, одна мягкая тень. */
+html[data-mg="on"] :is(
+    [role="tooltip"],
+    .tooltip,
+    [data-tooltip-content],
+    [class*="tooltip" i][class*="content" i],
+    [class*="tooltip" i][class*="body" i],
+    [class*="tooltip" i][class*="bubble" i],
+    [class*="tooltip" i][class*="surface" i],
+    [class*="tooltip" i][class*="inner" i],
+    [class*="tooltip" i][class*="container" i]
+  ):not(#mg-opt-keep-blur) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: color-mix(in srgb, rgb(15 18 27) 97%, transparent) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 60%) !important;
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* 2 · Поповеры, дропдауны и поп-апы: та же плотность, одна тень.
+       Меню, эмодзи-пикер и стикеры не затрагиваются - у них свои блоки. */
+html[data-mg="on"] :is(
+    [popover],
+    [data-popover],
+    [data-popper-placement],
+    [role="listbox"],
+    [class*="popover" i],
+    [class*="popper" i],
+    [class*="popup" i]
+  ):not([role="tooltip"]):not([class*="tooltip" i]):not([class*="arrow" i]):not([class*="caret" i]):not([class*="text" i]):not([class*="label" i]):not([class*="title" i]):not([class*="icon" i]):not([class*="emoji" i]):not([class*="sticker" i]):not(.menu):not([role="menu"]):not(#mg-opt-keep-blur) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: color-mix(in srgb, rgb(19 23 33) 97%, transparent) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 60%) !important;
+  box-shadow: 0 16px 44px -16px rgba(0, 0, 0, 0.60) !important;
+}
+/* === OPT2-15 END === */
+
+/* ===== MERGED OPT2-16 ===== */
+
+/* === OPT2-16 START === */
+/* Шапка чата: убраны has-селекторы, размытие и фильтры на иконках.
+   Кнопки и кольца сведены к 1-2 слоям тени, переходы отключены.
+   Селекторы сужены до явных классов шапки: .chat-head / chatHead / dialogHead. */
+
+/* 1 · Полка шапки: полупрозрачный фон, один блик сверху, две кромки. */
+html[data-mg="on"] :is(.chat-head, [class*="chatHead" i], [class*="dialogHead" i]) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: var(--mg-header-surface, rgba(9, 12, 19, 0.42)) !important;
+  background-image: var(--mg-header-sheen, linear-gradient(180deg, rgba(255, 255, 255, 0.09), transparent 68%)) !important;
+  box-shadow:
+    inset 0 1px 0 var(--mg-header-edge-strong, rgba(255, 255, 255, 0.20)),
+    0 10px 24px -18px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* 2 · Имя и статус: читаемость тенями без свечения. */
+html[data-mg="on"] :is(.chat-head, [class*="chatHead" i], [class*="dialogHead" i]) .dialogName {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-mg="on"] :is(.chat-head, [class*="chatHead" i], [class*="dialogHead" i]) :is(.dialogStatus, [class*="dialogStatus" i], [class*="dialogSubtitle" i]) {
+  color: var(--mg-header-status, rgba(247, 249, 253, 0.66)) !important;
+}
+
+/* 3 · Кнопки: одно кольцо-обводка, без градиентов, переходов и scale. */
+html[data-mg="on"] :is(.chat-head, [class*="chatHead" i], [class*="dialogHead" i]) :is(button, [role="button"]):not([class*="avatar" i]):not(:is([class*="primary" i], [class*="accent" i], [class*="danger" i])) {
+  color: var(--icon-secondary) !important;
+  background-color: var(--mg-header-btn, rgba(255, 255, 255, 0.055)) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: inset 0 0 0 1px var(--mg-header-btn-ring, rgba(255, 255, 255, 0.10)) !important;
+  transition: none !important;
+}
+
+html[data-mg="on"] :is(.chat-head, [class*="chatHead" i], [class*="dialogHead" i]) :is(button, [role="button"]):not([class*="avatar" i]):not(:is([class*="primary" i], [class*="accent" i], [class*="danger" i])):hover {
+  color: #ffffff !important;
+  background-color: var(--mg-header-btn-hover, rgba(255, 255, 255, 0.125)) !important;
+  box-shadow: inset 0 0 0 1px var(--mg-header-btn-ring-hover, rgba(91, 157, 255, 0.44)) !important;
+}
+
+html[data-mg="on"] :is(.chat-head, [class*="chatHead" i], [class*="dialogHead" i]) :is(button, [role="button"]):not([class*="avatar" i]):not(:is([class*="primary" i], [class*="accent" i], [class*="danger" i])):active {
+  background-color: var(--mg-header-btn-pressed, rgba(255, 255, 255, 0.17)) !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.30) !important;
+}
+
+html[data-mg="on"] :is(.chat-head, [class*="chatHead" i], [class*="dialogHead" i]) :is(button, [role="button"]):not([class*="avatar" i]):not(:is([class*="primary" i], [class*="accent" i], [class*="danger" i])):is([aria-pressed="true"], [aria-expanded="true"], [data-active="true"], [class~="active"]) {
+  color: #dfeaff !important;
+  background-color: rgba(91, 157, 255, 0.16) !important;
+  box-shadow: inset 0 0 0 1px rgba(91, 157, 255, 0.46) !important;
+}
+
+html[data-mg="on"] :is(.chat-head, [class*="chatHead" i], [class*="dialogHead" i]) :is(button, [role="button"]):not([class*="avatar" i]):not(:is([class*="primary" i], [class*="accent" i], [class*="danger" i])):focus-visible {
+  box-shadow:
+    inset 0 0 0 1px rgba(91, 157, 255, 0.44),
+    0 0 0 2px rgba(91, 157, 255, 0.22) !important;
+}
+
+/* 4 · Аватар: одно светлое кольцо вместо пяти слоёв. */
+html[data-mg="on"] :is(.chat-head, [class*="chatHead" i], [class*="dialogHead" i]) .avatar {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.26),
+    0 0 0 1px rgba(255, 255, 255, 0.07) !important;
+}
+
+/* 5 · Поиск в шапке: утопленный фон без акцентных колец (правило «без рамок»). */
+html[data-mg="on"] :is(.chat-head, [class*="chatHead" i], [class*="dialogHead" i]) :is(.search, [class*="searchBar" i], [class*="searchField" i]):not(input, textarea) {
+  background-color: rgba(255, 255, 255, 0.045) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  transition: none !important;
+}
+
+html[data-mg="on"] :is(.chat-head, [class*="chatHead" i], [class*="dialogHead" i]) :is(.search, [class*="searchBar" i], [class*="searchField" i]):not(input, textarea):focus-within {
+  background-color: rgba(255, 255, 255, 0.065) !important;
+}
+
+/* 6 · Если размытие не поддерживается, шапка плотнее, чтобы текст не «плыл». */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-mg="on"] :is(.chat-head, [class*="chatHead" i], [class*="dialogHead" i]) {
+    background-color: var(--mg-header-surface-solid, rgba(10, 13, 20, 0.86)) !important;
+  }
+}
+/* === OPT2-16 END === */
+
+/* ===== MERGED OPT2-17 ===== */
+
+/* === OPT2-17 START === */
+/* Зона 17 · финальная тонкая настройка капель и закреплений.
+   Навигационные счётчики: кольцо-кромка и одна короткая тень вместо
+   многослойного свечения. Булавка: одна тень и одна тень текста. */
+html[data-mg="on"] .navigation :is([class*="counter"], [class*="badge"]) {
+  box-shadow:
+    inset 0 0 0 1px var(--mg-nav-counter-ring, rgba(255, 255, 255, 0.20)),
+    0 2px 6px -2px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-mg="on"] :is(.pin, [class*="pin-"], [class*="-pin"]):not(svg):not(path):not(use):not(img) {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 1px 3px -1px rgba(0, 0, 0, 0.45) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+/* === OPT2-17 END === */
+
+/* ===== MERGED OPT2-18 ===== */
+
+/* === OPT2-18 START === */
+/* Аватары: страховочный слой поверх всех состояний (база, hover, active,
+   выбранный чат, рейл, звонки, профиль). Убираем дорогие filter/drop-shadow
+   и outline-кольца; форма и читаемость не затрагиваются. */
+html[data-mg="on"] .avatar.avatar,
+html[data-mg="on"] .avatarImage.avatarImage {
+  filter: none !important;
+  outline: none !important;
+}
+
+html[data-mg="on"] .avatar.avatar :is(.avatarImage, img, svg) {
+  filter: none !important;
+  outline: none !important;
+}
+/* === OPT2-18 END === */
+
+/* ===== MERGED OPT2-24 ===== */
+
+/* === OPT2-24 START === */
+/* Декоративное свечение текста убрано: выделение читаемо за счёт фона. */
+html[data-mg="on"] ::selection {
+  background: color-mix(in srgb, var(--mg30-holo-2, #c4a5ff) 34%, color-mix(in srgb, var(--mg-accent) 22%, transparent));
+  color: #fff;
+  text-shadow: none;
+}
+/* === OPT2-24 END === */
+
+/* ===== MERGED OPT2-25 ===== */
+
+/* === OPT2-25 START === */
+/* --------------------------------------------------------------------------
+   OPT2-25 · фон и градиенты: минимум слоёв, без повторяющихся тайлов.
+   Было (после раунда 1): body 4 слоя + .mg-ambient 3 + ::before 3 + ::after 1
+   = 11 полноэкранных градиентов; тело ::before растянуто на inset:-30%
+   (2.56 площади экрана); в исходниках лежали звёздные repeat-тайлы и шумовые SVG.
+   Стало: body 2 слоя + .mg-ambient 4 + ::after 1 = 7 градиентов, все в
+   границах экрана; ::before пуст (его пятна пересчитаны из координат
+   160%-бокса в координаты вьюпорта и влиты в .mg-ambient); repeat-тайлов нет
+   ни в одном итоговом правиле; background-attachment только scroll.
+   -------------------------------------------------------------------------- */
+
+/* 1. Полотно: акцентное свечение сверху слева + чернильная база. */
+html[data-mg="on"] body {
+  background-color: #05060a !important;
+  background-image:
+    radial-gradient(1100px 760px at 8% -8%, color-mix(in srgb, var(--mg-accent) 16%, transparent), transparent 62%),
+    linear-gradient(180deg, #0a0d14 0%, #06080d 52%, #04050a 100%) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+
+/* 2. Сцена: четыре мягких пятна (холодное, две фиалки, мята) - все no-repeat. */
+html[data-mg="on"] .mg-ambient {
+  background:
+    radial-gradient(75% 62% at 10% 18%, rgba(126, 158, 210, 0.20), transparent 72%),
+    radial-gradient(62% 54% at 92% 4%, rgba(138, 122, 214, 0.13), transparent 72%),
+    radial-gradient(66% 55% at 88% 68%, rgba(130, 102, 188, 0.08), transparent 74%),
+    radial-gradient(80% 66% at 62% 98%, rgba(82, 140, 170, 0.12), transparent 76%) !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 3. Слой пятен больше не нужен: фон пуст, фильтров и will-change нет. */
+html[data-mg="on"] .mg-ambient::before {
+  background: none !important;
+  filter: none !important;
+  will-change: auto !important;
+}
+
+/* 4. Виньетка: один радиальный градиент, без шума и inset-теней. */
+html[data-mg="on"] .mg-ambient::after {
+  background-image:
+    radial-gradient(125% 100% at 50% 40%, transparent 46%, rgba(2, 3, 5, 0.32) 76%, rgba(0, 0, 0, 0.62) 100%) !important;
+  background-repeat: no-repeat !important;
+  box-shadow: none !important;
+}
+/* === OPT2-25 END === */
+
+/* ===== MERGED OPT2-10 ===== */
+
+/* === OPT2-10 START === */
+/* Удалено дублирующее правило AGENT-30 для поверхности композера: фокусная
+   тень (три слоя, до 90px) полностью перекрывается итоговым блоком OPT-10.
+   Гарантия «без рамки» остаётся в правилах AGENT-09 ниже. */
+/* === OPT2-10 END === */
+
+/* ===== MERGED OPT2-11 ===== */
+
+/* === OPT2-11 START === */
+/* --------------------------------------------------------------------------
+   OPT2-11 · Кнопки действий композера: скрепка, эмодзи, микрофон, отправка.
+   Было: 4–6 слоёв теней на каждое состояние, два градиента, drop-shadow на
+   каждом глифе, filter: brightness/saturate у отправки.
+   Стало: плоская поверхность, одна кромка-кольцо и максимум одна мягкая
+   тень; фильтры сняты. Размеры и лэйаут не тронуты.
+   -------------------------------------------------------------------------- */
+
+/* Базовая стеклянная «таблетка» кнопок действий. */
+html[data-mg="on"] :is(.composer.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])) {
+  color: var(--mg-composer-action-icon, rgba(240, 244, 250, 0.78)) !important;
+  background-color: var(--mg-composer-action-surface, rgba(255, 255, 255, 0.055)) !important;
+  background-image: none !important;
+  box-shadow:
+    inset 0 0 0 1px var(--mg-composer-action-edge, rgba(255, 255, 255, 0.10)),
+    0 1px 2px rgba(0, 0, 0, 0.22) !important;
+  text-shadow: none !important;
+}
+
+/* Иконочные действия (скрепка, эмодзи, микрофон): округлое стекло. */
+html[data-mg="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"]):is(
+  [aria-label*="рикреп" i],
+  [aria-label*="attach" i],
+  [aria-label*="файл" i],
+  [aria-label*="эмодзи" i],
+  [aria-label*="emoji" i],
+  [aria-label*="смайл" i],
+  [aria-label*="стикер" i],
+  [aria-label*="микро" i],
+  [aria-label*="mic" i],
+  [aria-label*="голос" i],
+  [aria-label*="voice" i],
+  [class*="attach" i],
+  [class*="clip" i],
+  [class*="emoji" i],
+  [class*="smile" i],
+  [class*="sticker" i],
+  [class*="mic" i],
+  [class*="voice" i],
+  [data-testid*="attach" i],
+  [data-testid*="emoji" i],
+  [data-testid*="mic" i]
+) {
+  border-radius: 999px !important;
+}
+
+/* Глифы внутри кнопок: без drop-shadow. */
+html[data-mg="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label) :is(svg, img) {
+  filter: none !important;
+}
+
+/* Ховер: только чуть более светлая поверхность и кромка. */
+html[data-mg="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])):not(:disabled):not([aria-disabled="true"]):hover {
+  color: var(--mg-composer-action-icon-hover, #fff) !important;
+  background-color: var(--mg-composer-action-surface-hover, rgba(255, 255, 255, 0.115)) !important;
+  background-image: none !important;
+  box-shadow:
+    inset 0 0 0 1px var(--mg-composer-action-edge-hover, rgba(255, 255, 255, 0.20)),
+    0 1px 3px rgba(0, 0, 0, 0.26) !important;
+}
+
+/* Нажатие: только кромка, без вдавленной тени. */
+html[data-mg="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])):not(:disabled):not([aria-disabled="true"]):active {
+  background-color: var(--mg-composer-action-surface-pressed, rgba(255, 255, 255, 0.16)) !important;
+  background-image: none !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Клавиатурный фокус: одно акцентное кольцо, без сдвига геометрии. */
+html[data-mg="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])):focus-visible {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--mg-accent) 30%, transparent) !important;
+}
+
+/* Открытая панель (скрепка/эмодзи): акцентный фон без блика и ореола. */
+html[data-mg="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"]):is(
+  [aria-expanded="true"],
+  [aria-pressed="true"],
+  [data-state="open"],
+  [data-active="true"]
+) {
+  color: #fff !important;
+  background-color: color-mix(in srgb, var(--mg-accent) 16%, rgba(255, 255, 255, 0.08)) !important;
+  background-image: none !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 52%, transparent) !important;
+}
+
+/* Микрофон в записи: красная поверхность и кромка, без радиального блика. */
+html[data-mg="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"]):is(
+  [class*="mic" i],
+  [class*="voice" i],
+  [aria-label*="микро" i],
+  [aria-label*="mic" i],
+  [aria-label*="голос" i]
+):is(
+  [class*="recording" i],
+  [data-recording="true"],
+  [data-state*="record" i],
+  [aria-pressed="true"]
+) {
+  color: #fff !important;
+  background-color: color-mix(in srgb, var(--mg-composer-rec, #ff5f7e) 26%, rgba(255, 255, 255, 0.06)) !important;
+  background-image: none !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-composer-rec, #ff5f7e) 65%, rgba(255, 255, 255, 0.25)) !important;
+}
+
+/* Отправка: акцентная капсула с кромкой и одной мягкой тенью. */
+html[data-mg="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"]):is(
+  [type="submit"],
+  [aria-label*="тправ" i],
+  [aria-label*="send" i],
+  [class*="send" i],
+  [class*="submit" i],
+  [data-testid*="send" i],
+  [data-testid*="submit" i]
+) {
+  color: #fff !important;
+  background-color: color-mix(in srgb, var(--mg-accent) 82%, #0a0f18) !important;
+  background-image: none !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 55%, white),
+    0 1px 3px rgba(0, 0, 0, 0.28) !important;
+  text-shadow: none !important;
+}
+
+/* Отправка при ховере: чуть светлее фон, без filter и второго ореола. */
+html[data-mg="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"]):is(
+  [type="submit"],
+  [aria-label*="тправ" i],
+  [aria-label*="send" i],
+  [class*="send" i],
+  [class*="submit" i],
+  [data-testid*="send" i],
+  [data-testid*="submit" i]
+):not(:disabled):not([aria-disabled="true"]):hover {
+  background-color: color-mix(in srgb, var(--mg-accent) 90%, #0a0f18) !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 65%, white),
+    0 2px 4px rgba(0, 0, 0, 0.30) !important;
+}
+
+/* Отправка при нажатии: темнее фон, без filter. */
+html[data-mg="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"]):is(
+  [type="submit"],
+  [aria-label*="тправ" i],
+  [aria-label*="send" i],
+  [class*="send" i],
+  [class*="submit" i],
+  [data-testid*="send" i],
+  [data-testid*="submit" i]
+):not(:disabled):not([aria-disabled="true"]):active {
+  background-color: color-mix(in srgb, var(--mg-accent) 72%, #0a0f18) !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 45%, rgba(255, 255, 255, 0.18)),
+    0 1px 2px rgba(0, 0, 0, 0.30) !important;
+}
+
+/* Отправка недоступна: только прозрачность, без filter. */
+html[data-mg="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"]):is(
+  [type="submit"],
+  [aria-label*="тправ" i],
+  [aria-label*="send" i],
+  [class*="send" i],
+  [class*="submit" i],
+  [data-testid*="send" i],
+  [data-testid*="submit" i]
+):is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.55 !important;
+  filter: none !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
+}
+/* === OPT2-11 END === */
+
+/* ===== MERGED OPT2-2 ===== */
+
+/* === OPT2-02 START === */
+/* --------------------------------------------------------------------------
+   OPT2-02 · финальный бюджет теней
+   Канон раунда 2: у повторяющихся и крупных элементов - не больше двух слоёв
+   box-shadow: кромка (inset) + посадка. Тяжёлые многослойные значения сняты
+   точечно по блокам выше; здесь закрыты хвосты:
+   1) крупные поверхности больше не анимируют box-shadow - ховер и фокус не
+      перерисовывают панель целиком;
+   2) тень инлайн-булавки в строке чата не читается, а повторяется в каждой
+      строке списка - снята.
+   -------------------------------------------------------------------------- */
+
+html[data-mg="on"] :is(.menu, .modal, .tabbar, .toolbar, .composer, .sidebar, .navigation) {
+  transition-property: background-color, color, opacity, filter, scale, translate !important;
+}
+
+html[data-mg="on"] span.pin {
+  box-shadow: none !important;
+}
+/* === OPT2-02 END === */
+
+/* ===== MERGED OPT2-4 ===== */
+
+/* === OPT2-04 START === */
+/* --------------------------------------------------------------------------
+   Фон и ambient: один дешёвый статичный градиент.
+   • дрейф снят (анимации на .mg-ambient::before больше нет);
+   • шумовые SVG-оверлеи убраны: зерно ambient и зерно пузырей;
+   • срезан background-attachment: fixed - фон не пересчитывается при скролле;
+   • многослойные градиенты body/ambient сведены к одному линейному.
+   Слой .mg-ambient остаётся в разметке (его создаёт content.js), но пуст.
+   -------------------------------------------------------------------------- */
+
+/* 1. Полотно: один статичный градиент, приклеенный к документу обычным скроллом. */
+html[data-mg="on"] body {
+  background: linear-gradient(180deg, #0a0d16 0%, #05070c 48%, #030408 100%) !important;
+  background-attachment: scroll !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 2. Сцена и оба её псевдоэлемента: без фонов, тени, фильтра и анимации. */
+html[data-mg="on"] .mg-ambient,
+html[data-mg="on"] .mg-ambient::before,
+html[data-mg="on"] .mg-ambient::after {
+  background: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  will-change: auto !important;
+  animation: none !important;
+}
+
+/* 3. Шумовое зерно в пузырях - переменная больше не несёт SVG-тайл. */
+html[data-mg="on"] {
+  --mg-bubble-grain: none;
+}
+/* === OPT2-04 END === */
+
+/* ===== MERGED OPT2-5 ===== */
+
+/* === OPT2-05 START === */
+/* --------------------------------------------------------------------------
+   OPT2-05 · сайдбар и навигационный рейл: финальная зачистка.
+   • рейл и колонна гарантированно без backdrop-filter;
+   • иконки рейла без filter (drop-shadow не тратит слой композитора);
+   • никакого will-change: элементы рейла не держат слои в памяти.
+   Все правила выше по файлу уже упрощены на месте: сняты мёртвые фильтры,
+   дублирующие тени, лишние градиентные слои и перекрытые правила.
+   -------------------------------------------------------------------------- */
+html[data-mg="on"] .sidebar,
+html[data-mg="on"] .navigation {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-mg="on"] .navigation :is(svg, img) {
+  filter: none !important;
+}
+
+/* Активный пункт рейла: одна пилюля вместо трёх конкурирующих правил.
+   Было 3 градиента + 5 теней (AGENT-30), стало 2 градиента + 2 тени. */
+html[data-mg="on"] .navigation.navigation :is(button, a, [role="button"], [role="tab"]):is(
+    [aria-current="page"],
+    [aria-current="true"],
+    [aria-selected="true"],
+    [data-active="true"],
+    [data-selected="true"],
+    .active,
+    [class*="-active"],
+    [class*="_active"]
+  ) {
+  background-color: color-mix(in srgb, var(--mg-accent) 16%, rgba(255, 255, 255, 0.05)) !important;
+  background-image:
+    radial-gradient(82% 120% at 50% 116%, color-mix(in srgb, var(--mg-accent) 38%, transparent), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02) 80%) !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 34%, transparent) !important;
+  color: #fff !important;
+  text-shadow: 0 0 14px color-mix(in srgb, var(--mg-accent) 45%, transparent);
+}
+
+html[data-mg="on"] .sidebar,
+html[data-mg="on"] .navigation,
+html[data-mg="on"] .navigation :is(button, a, [role="button"], [role="tab"]) {
+  will-change: auto !important;
+}
+/* === OPT2-05 END === */
+
+/* ===== MERGED OPT2-6 ===== */
+
+/* === OPT2-06 START === */
+/* Один дешёвый набор состояний строки вместо многократно перекрывающих
+   друг друга тяжёлых правил:
+   • в селекторах строк нет :has() и :is()-цепочек;
+   • у строки 1 градиент и 3 слоя тени (было до 10), у выбранной - 2 и 3;
+   • backdrop-filter на строке снят во всех состояниях;
+   • нет transition, translate и scale на строках;
+   • вид сохранён: стеклянная плитка, блик сверху, акцентная левая кромка
+     у выбранной строки; .mg-indicator не тронут. */
+
+/* База строки: стеклянная плитка со световой кромкой сверху. */
+html[data-mg="on"] .chatList .cell {
+  border-radius: var(--border-radius-local-cell-chat, 14px) !important;
+  background-color: var(--mg-row-surface, rgba(255, 255, 255, 0.034)) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 1px) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--mg-row-ring, rgba(255, 255, 255, 0.07)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 1px 2px rgba(0, 0, 0, 0.20) !important;
+}
+
+/* Никакого размытия подложки ни в одном состоянии строки. */
+html[data-mg="on"] .chatList .cell.cell.cell {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Ховер: светлее стекло и короткая тень; без сдвигов и переходов. */
+@media (hover: hover) {
+  html[data-mg="on"] .chatList .cell:hover {
+    background-color: var(--mg-row-surface-hover, rgba(255, 255, 255, 0.072)) !important;
+    background-image:
+      linear-gradient(90deg, var(--mg-row-rail, color-mix(in srgb, var(--mg-accent) 62%, transparent)), transparent 14%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 1px) !important;
+    box-shadow:
+      inset 0 0 0 1px var(--mg-row-ring-hover, rgba(255, 255, 255, 0.16)),
+      inset 2px 0 0 color-mix(in srgb, var(--mg-accent) 60%, transparent),
+      0 4px 14px -8px rgba(0, 0, 0, 0.45) !important;
+  }
+}
+
+/* Нажатие: строка «проседает» внутрь. */
+html[data-mg="on"] .chatList .cell:active {
+  background-color: var(--mg-row-surface-pressed, rgba(255, 255, 255, 0.048)) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.10),
+    inset 0 2px 8px rgba(0, 0, 0, 0.30) !important;
+}
+
+/* Выбранная строка: акцентная подложка, левая кромка и одна посадка.
+   .cell.cell поднимает специфичность выше старых правил без :is-цепочек. */
+html[data-mg="on"] .chatList .cell.cell.cell--selected,
+html[data-mg="on"] .chatList .cell.cell.selected,
+html[data-mg="on"] .chatList .cell.cell[aria-selected="true"],
+html[data-mg="on"] .chatList .cell.cell[data-selected="true"],
+html[data-mg="on"] .chatList .cell.cell[class*="selected"]:not([class*="unselected"]) {
+  background-color: color-mix(in srgb, var(--mg-accent) 14%, rgba(14, 17, 24, 0.74)) !important;
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--mg-accent) 24%, transparent), transparent 48%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01) 40%, transparent 78%) !important;
+  box-shadow:
+    inset 2px 0 0 var(--mg-accent),
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 40%, rgba(255, 255, 255, 0.12)),
+    0 6px 18px -12px rgba(0, 0, 0, 0.50) !important;
+}
+
+html[data-mg="on"] .chatList .cell.cell.cell--selected:hover,
+html[data-mg="on"] .chatList .cell.cell.selected:hover,
+html[data-mg="on"] .chatList .cell.cell[aria-selected="true"]:hover,
+html[data-mg="on"] .chatList .cell.cell[data-selected="true"]:hover,
+html[data-mg="on"] .chatList .cell.cell[class*="selected"]:not([class*="unselected"]):hover {
+  box-shadow:
+    inset 2px 0 0 var(--mg-accent),
+    inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 55%, rgba(255, 255, 255, 0.14)),
+    0 8px 22px -12px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Повышенный контраст: кромка заметнее, тень мягкая. */
+@media (prefers-contrast: more) {
+  html[data-mg="on"] .chatList .cell {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.30),
+      0 4px 14px -10px rgba(0, 0, 0, 0.60) !important;
+  }
+}
+
+/* Уменьшенная прозрачность: плотная поверхность вместо стекла. */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-mg="on"] .chatList .cell {
+    background-color: var(--mg-row-surface-solid, rgba(19, 23, 31, 0.92)) !important;
+  }
+}
+/* === OPT2-06 END === */
+
+/* ===== MERGED OPT2-7 ===== */
+
+/* === OPT2-07 START === */
+/* --------------------------------------------------------------------------
+   OPT2-07 · поиск и текстовые поля: без размытия, теней, фильтров и переходов.
+   Дорогие эффекты сняты, «без рамок» сохранено: у поля нет ни border, ни
+   outline, ни кольца из box-shadow. Размеры и раскладку не трогаем.
+   -------------------------------------------------------------------------- */
+
+/* 1 · Поиск и универсальные поля во всех состояниях: без blur, тени, фильтра
+   и перехода. Фон и скругления остаются, чтобы поле было видно. */
+html[data-mg="on"] .search.search,
+html[data-mg="on"] .search.search:is(:hover, :focus, :focus-within, :focus-visible, :active),
+html[data-mg="on"] .input.input,
+html[data-mg="on"] .input.input:is(:hover, :focus, :focus-within, :focus-visible, :active) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+/* 2 · Иконка и текст внутри поиска: без filter, text-shadow и перехода. */
+html[data-mg="on"] .search :is(svg, img),
+html[data-mg="on"] .search :is(input, .input),
+html[data-mg="on"] .search :is(input, .input):is(:hover, :focus, :focus-within, :focus-visible, :active),
+html[data-mg="on"] .search :is(input, .input)::placeholder,
+html[data-mg="on"] .input::placeholder {
+  filter: none !important;
+  text-shadow: none !important;
+  transition: none !important;
+}
+
+/* 3 · Поля ввода в композере, writebar и диалогах: без тени и перехода,
+   без рамки/кольца в любом состоянии. */
+html[data-mg="on"] :is(.composer, [class*="writebar" i], [class*="input" i]) :is(input, textarea, [contenteditable]),
+html[data-mg="on"] :is(.composer, [class*="writebar" i], [class*="input" i]) :is(input, textarea, [contenteditable]):is(:hover, :focus, :focus-within, :focus-visible, :active),
+html[data-mg="on"] :is(.modal, [role="dialog"], dialog[open]) :is(input, textarea, select, [contenteditable], .input):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+html[data-mg="on"] :is(.modal, [role="dialog"], dialog[open]) :is(input, textarea, select, [contenteditable], .input):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):is(:hover, :focus, :focus-within, :focus-visible, :active) {
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+  transition: none !important;
+  outline: none !important;
+  border-color: transparent !important;
+}
+
+/* 4 · Поверхность композера: фон остаётся, внешняя тень убрана. */
+html[data-mg="on"] .composer.composer.composer,
+html[data-mg="on"] .composer.composer.composer:is(:hover, :focus, :focus-within, :focus-visible, :active) {
+  box-shadow: none !important;
+  transition: none !important;
+}
+/* === OPT2-07 END === */
+
+/* ===== MERGED OPT2-8 ===== */
+
+/* === OPT2-08 START === */
+/* --------------------------------------------------------------------------
+   08 · Сообщения и пузыри: последний проход по остаткам.
+   • у пузырей снята внешняя тень и градиентное зерно: остаётся одна
+     световая кромка inset и полупрозрачная поверхность;
+   • у исходящих кромка остаётся акцентной;
+   • у содержимого пузыря больше нет filter и теней текста;
+   • реакция и медиа несут максимум одну кромку;
+   • системные капсулы и разделители дат - одна кромка без свечения.
+   Только визуальные свойства: геометрия и раскладка не тронуты.
+   -------------------------------------------------------------------------- */
+
+/* Пузырь: одна inset-кромка вместо стопки теней, без слоёв фона.
+   Тройной .bubble перекрывает все прежние !important-правила (OPT-10,
+   AGENT-30, AGENT-06 и базовый каркас) по специфичности и порядку. */
+html[data-mg="on"] .messages .bubble.bubble.bubble {
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09) !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Исходящие: та же одна кромка, но акцентная (классы MAX могут быть
+   захэшированы, поэтому набор маркеров тот же, что был в каскаде). */
+html[data-mg="on"] .messages .bubble.bubble.bubble:is(
+    .bubble--out, .bubble--own, .bubble--mine,
+    [class*="out" i], [class*="own" i], [class*="mine" i]
+  ) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mg-accent) 30%, rgba(255, 255, 255, 0.08)) !important;
+}
+
+/* Стикеры и эмодзи-пузыри остаются без плашки вовсе. */
+html[data-mg="on"] .messages .bubble.bubble.bubble:is(.bubble--sticker, .bubble--emoji) {
+  box-shadow: none !important;
+}
+
+/* Содержимое пузыря: медиа без фильтров, с одной световой кромкой. */
+html[data-mg="on"] .messages .bubble :is(img, video, canvas) {
+  filter: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Реакции внутри пузыря: одна кромка, без ореола и тени текста. */
+html[data-mg="on"] .messages .bubble :is([class*="reaction" i], [class*="chip" i]) {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
+  text-shadow: none !important;
+}
+
+/* Системные капсулы и разделители дат: одна кромка, без свечения. */
+html[data-mg="on"] .messages :is(.day, .date, .capsule, [class*="system" i]) {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07) !important;
+  text-shadow: none !important;
+}
+/* === OPT2-08 END === */
+
+/* ===== MERGED OPT2-9 ===== */
+
+/* === OPT2-09 START === */
+  /* Плоская панель: без размытия (его и так снимает OPT-10), без акцентного
+     свечения и многослойных теней - только кромка, блик и одна посадка. */
+  background-color: var(--mg-emoji-surface, rgba(17, 21, 30, 0.58)) !important;
+  background-image:
+    var(--mg-emoji-sheen, linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025) 28%, transparent 62%)),
+    radial-gradient(130% 90% at 50% -14%, rgba(255, 255, 255, 0.09), transparent 58%) !important;
+  border-radius: var(--mg-emoji-radius, 20px) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--mg-emoji-edge, rgba(255, 255, 255, 0.14)),
+    inset 0 1px 0 var(--mg-emoji-edge-strong, rgba(255, 255, 255, 0.24)),
+    0 2px 6px rgba(0, 0, 0, 0.32),
+    0 14px 34px -10px rgba(0, 0, 0, 0.52) !important;
+  /* === OPT2-09 END === */
+
+/* ===== MERGED OPT2-27 ===== */
+
+/* === OPT2-27 START === */
+/* Ховеры и нажатия: в переходе остаются только compositor-friendly
+   свойства (opacity, translate, scale). Анимации фона, тени, filter,
+   color и text-shadow у интерактивных поверхностей убраны; сами
+   состояния по-прежнему применяются мгновенно. */
+html[data-mg-anim="on"] :is(
+    .cell,
+    .bubble,
+    .chip,
+    .menu > *,
+    button,
+    a,
+    [role="button"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [class*="reaction" i],
+    [class*="contact" i],
+    [class*="call" i],
+    [class*="topic" i],
+    [class*="channel" i],
+    [class*="subscribe" i]
+  ):is(:hover, :active) {
+  transition-property: opacity, translate, scale !important;
+}
+/* === OPT2-27 END === */

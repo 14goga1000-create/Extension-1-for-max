@@ -1480,3 +1480,353 @@ footer .primary:hover::before {
   transform: translateX(450%) skewX(-18deg) !important;
 }
 /* === OPT-08 END === */
+
+/* ===== MERGED OPT2-29 ===== */
+
+/* === OPT2-29 START === */
+/* 29 · Попап: добираем оставшуюся дорогую графику прошлых раундов.
+   • полностью убраны filter и backdrop-filter (логотип, иконки, тумблеры,
+     свотчи, кнопки, стеклянные карточки) — элементы больше не создают
+     фильтрованных слоёв; «стекло» держится на полупрозрачных фонах и кромках;
+   • все бесконечные анимации декора выключены (сферы, кромки, точка версии,
+     подсказка), will-change снят;
+   • тени больших карточек и главной кнопки сведены к одной мягкой,
+     hover-переходы теней убраны;
+   • фон попапа без background-attachment: fixed (прокрутки нет). */
+
+/* 1. Остаточные фильтры и размытие ---------------------------------------- */
+
+.logo,
+.logo::before,
+.logo:hover,
+.row:hover .row-icon svg,
+.row:has(.switch:checked) .row-icon svg,
+footer .ghost:hover svg,
+footer .primary:hover,
+footer .primary:hover .arrow,
+.switch:hover,
+.switch:active,
+.switch:focus-visible,
+.swatch:hover,
+.swatch.active,
+input[type="range"].is-dragging::-webkit-slider-thumb {
+  filter: none !important;
+}
+
+.panel,
+.block,
+.panel:hover,
+.block:hover {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 2. Бесконечные анимации ------------------------------------------------ */
+
+.bg__orb,
+.panel::before,
+.block::before,
+.chip-dot,
+.hint::before {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+/* 3. Тяжёлые тени -------------------------------------------------------- */
+
+.panel,
+.block,
+.panel:hover,
+.panel:focus-within,
+.block:hover,
+.block:focus-within {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 18px -16px rgba(0, 0, 0, 0.65) !important;
+  transition: none !important;
+}
+
+footer .primary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 6px 14px -8px color-mix(in srgb, var(--accent) 50%, transparent) !important;
+}
+
+footer .primary:focus-visible {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 42%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+/* 4. Фон ----------------------------------------------------------------- */
+
+/* Прокрутки у попапа нет, поэтому fixed-привязка фона ничего не даёт, кроме
+   отдельного слоя; шумовая текстура и режимы наложения оставлены ради вида. */
+body {
+  background-attachment: scroll !important;
+}
+/* === OPT2-29 END === */
+
+/* ===== MERGED OPT2-20 ===== */
+
+/* === OPT2-20 START === */
+/* Экран настроек: стекло и эффекты строк/секций сведены к дешёвым слоям.
+   • у секций убран backdrop-filter (фон попапа тёмный и почти однотонный,
+     размытие под ним не читается) — плотность фона чуть поднята;
+   • строки: переход только по цвету фона, без box-shadow/filter-переходов;
+   • иконки строк без drop-shadow, заголовки без text-shadow;
+   • финальные состояния секций без многослойных акцентных теней. */
+
+/* Стекло секций: без размытия подложки, плотнее фон. */
+.panel,
+.block {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.panel {
+  background-color: rgba(15, 18, 25, 0.62);
+}
+
+.block {
+  background-color: rgba(15, 18, 25, 0.6);
+}
+
+/* Строки: единственный переход — цвет фона. */
+.row {
+  transition: background-color 0.18s ease;
+}
+
+.row:hover {
+  box-shadow: none;
+}
+
+/* Иконки строк: без размытия/свечения и без переходов фильтра. */
+.row-icon svg,
+.row:hover .row-icon svg {
+  filter: none;
+  transition: none;
+}
+
+.row-icon {
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+/* Текст строк: без свечения, переход только по цвету. */
+.row-text b,
+.row-text small {
+  text-shadow: none;
+  transition: color 0.18s ease;
+}
+
+.row:has(.switch:checked) .row-text b {
+  text-shadow: none;
+}
+
+/* Включённая строка: одна акцентная подложка, без hover-градиента. */
+.row:has(.switch:checked),
+.row:has(.switch:checked):hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.row:has(.switch:checked) .row-icon,
+.row:has(.switch:checked):hover .row-icon {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Секции: без переходов теней и без многослойного hover-ореола. */
+.panel,
+.block {
+  transition: none;
+}
+
+.panel::before,
+.block::before {
+  transition: none;
+}
+
+.panel:hover,
+.panel:focus-within,
+.block:hover,
+.block:focus-within {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 12px 26px -16px rgba(0, 0, 0, 0.72);
+}
+/* === OPT2-20 END === */
+
+/* ===== MERGED OPT2-24 ===== */
+
+/* === OPT2-24 START === */
+  /* Свечение текста убрано: белый цвет уже выделяет строку. */
+  text-shadow: none;
+  /* === OPT2-24 END === */
+
+/* ===== MERGED OPT2-25 ===== */
+
+/* === OPT2-25 START === */
+/* Фон попапа: два слоя вместо четырёх (фиалку и мяту по углам и так рисуют
+   .bg__orb), без fixed-attachment и без повторяющегося зерна-тайла. */
+body {
+  background:
+    radial-gradient(130% 90% at 50% -25%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 62%),
+    linear-gradient(180deg, #0b0f18 0%, #070a10 55%, #05070b 100%) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+
+.bg__grain {
+  background-image: none !important;
+}
+/* === OPT2-25 END === */
+
+/* ===== MERGED OPT2-2 ===== */
+
+/* === OPT2-02 START === */
+/* --------------------------------------------------------------------------
+   OPT2-02 · финальный бюджет теней попапа
+   У повторяющихся контролов (секции, строки, свотчи, бегунок) - не больше
+   двух слоёв: кромка + посадка. Переход тени у бегунка и вывода значения снят:
+   они меняются точечно, а не анимируются.
+   -------------------------------------------------------------------------- */
+
+input[type="range"]:hover::-webkit-slider-runnable-track,
+input[type="range"]:focus-visible::-webkit-slider-runnable-track {
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.55),
+    0 0 14px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+footer .ghost:focus-visible {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 32%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+footer .primary:focus-visible {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 42%, transparent),
+    0 10px 24px -8px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+input[type="range"]::-webkit-slider-runnable-track,
+output {
+  transition-property: background-color, color, opacity !important;
+}
+/* === OPT2-02 END === */
+
+/* ===== MERGED OPT2-3 ===== */
+
+/* === OPT2-03 START === */
+/* --------------------------------------------------------------------------
+   OPT2-03 · попап: остатки движения.
+   1) Потолок переходов: только opacity/translate/scale/rotate/transform,
+      120 мс; цвет, фон, тени, filter и ширина больше не анимируются.
+   2) Анимации короткие и одноразовые: «дыхания» и пульсации не крутятся.
+   3) Массовые строки, иконки, тумблеры и свотчи без переходов.
+   4) Точечно сохранены дешёвые отклики: ползунок тумблера, свотч,
+      стрелка главной кнопки и блик подвала.
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  transition-property: opacity, translate, scale, rotate, transform !important;
+  transition-duration: 120ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition-delay: 0s !important;
+  animation-duration: 160ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* Бесконечные «дыхания» выключены, подсказка не держит слой. */
+.bg__orb,
+.panel::before,
+.block::before,
+.chip-dot,
+.hint::before {
+  animation: none !important;
+}
+
+.bg__orb {
+  will-change: auto !important;
+}
+
+/* Массовые и декоративные элементы: смена состояния мгновенная. */
+.row,
+.row-icon,
+.row-text b,
+.row-text small,
+.chip,
+.chip-dot,
+.panel,
+.block,
+.panel::before,
+.block::before,
+footer .ghost,
+footer .ghost svg,
+footer .primary,
+.hint::before,
+input[type="range"]::-webkit-slider-runnable-track,
+output {
+  transition: none !important;
+}
+
+/* Короткие compositor-отклики, которые стоит оставить. */
+.switch::after {
+  transition: transform 120ms ease !important;
+}
+
+.swatch {
+  transition: transform 120ms ease !important;
+}
+
+footer .primary .arrow {
+  transition: transform 120ms ease !important;
+}
+
+footer .primary::before {
+  transition: transform 120ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+/* === OPT2-03 END === */
+
+/* ===== MERGED OPT2-4 ===== */
+
+/* === OPT2-04 START === */
+/* Фон попапа: один дешёвый статичный градиент.
+   • срезан background-attachment: fixed у body;
+   • убрано SVG-зерно (.bg__grain) и прочие декоративные слои .bg;
+   • сферы-«орбы» остаются пустыми узлами: их анимации уже погашены в OPT-08. */
+
+body {
+  background: linear-gradient(180deg, #0b0f18 0%, #070a10 55%, #05070b 100%) !important;
+  background-attachment: scroll !important;
+}
+
+.bg__grain,
+.bg::after,
+.bg__orb {
+  background: none !important;
+}
+
+.bg__orb {
+  mix-blend-mode: normal !important;
+  opacity: 0 !important;
+}
+/* === OPT2-04 END === */
