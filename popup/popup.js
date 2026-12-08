@@ -2,7 +2,7 @@
 
 const DEFAULTS = {
   mgEnabled: true,
-  mgAnimations: true,
+  mgAnimations: false,
   mgAccent: '#5b9dff',
   mgGlass: 45,
   mgCleanChat: true,

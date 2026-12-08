@@ -10609,3 +10609,10 @@ html[data-mg-anim="on"] :is(
   transition-property: opacity, translate, scale !important;
 }
 /* === OPT2-27 END === */
+
+/* v4.5: animations off by default - kill leftovers of our own motion */
+html[data-mg-anim="off"] .mg-ambient::before,
+html[data-mg-anim="off"] .mg-indicator {
+  animation: none !important;
+  transition: none !important;
+}

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MAX Glass Business",
-  "version": "4.4.0",
+  "version": "4.5.0",
   "description": "Стеклянная бизнес-тема и новые анимации для веб-мессенджера MAX (web.max.ru). Не меняет иконки и логику интерфейса.",
   "permissions": ["storage"],
   "host_permissions": ["https://web.max.ru/*", "https://max.ru/*"],
