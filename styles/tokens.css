@@ -260,3 +260,815 @@ html[data-mg="on"] {
   --mg-hairline: rgba(255, 255, 255, 0.10);
   --mg-avatar-ring: rgba(255, 255, 255, 0.16);
 }
+
+/* ================= ROUND2 · AGENT-25 ================= */
+
+/* === AGENT-25 START === */
+
+/* Сцена и глубина: палитра туманностей, звёздной пыли и виньетки.
+   Используется в glass.css через var(--…, fallback). */
+html[data-mg="on"] {
+  --mg25-sky-top: rgba(196, 216, 248, 0.07);
+  --mg25-nebula-cool: rgba(84, 128, 196, 0.10);
+  --mg25-nebula-violet: rgba(134, 100, 214, 0.08);
+  --mg25-nebula-teal: rgba(64, 176, 172, 0.07);
+  --mg25-ember: rgba(206, 158, 112, 0.045);
+  --mg25-abyss: rgba(2, 5, 10, 0.20);
+  --mg25-horizon: rgba(140, 170, 215, 0.03);
+  --mg25-star-cool: rgba(196, 218, 255, 0.30);
+  --mg25-star-warm: rgba(255, 240, 220, 0.26);
+  --mg25-vignette-mid: rgba(2, 3, 5, 0.30);
+  --mg25-vignette-edge: rgba(0, 0, 0, 0.64);
+}
+
+/* === AGENT-25 END === */
+
+/* ================= ROUND2 · AGENT-30 ================= */
+
+/* === AGENT-30 START === */
+/* 30 · «Призма»: палитра wildcard-прохода. Все переменные живут только
+   под html[data-mg="on"] и используются через var(--name, fallback). */
+html[data-mg="on"] {
+  /* Голографическая четвёрка: акцент пользователя, растворённый в
+     сапфире, аметисте, мяте и розовом кварце. */
+  --mg30-holo-1: color-mix(in srgb, var(--mg-accent) 82%, #9fc4ff);
+  --mg30-holo-2: color-mix(in srgb, var(--mg-accent) 34%, #c4a5ff);
+  --mg30-holo-3: color-mix(in srgb, var(--mg-accent) 26%, #7df5dd);
+  --mg30-holo-4: color-mix(in srgb, var(--mg-accent) 20%, #ffa8e8);
+
+  /* Хроматические кромки: тонкие цветные волоски вместо серых рамок. */
+  --mg30-edge-cyan: color-mix(in srgb, var(--mg30-holo-1) 30%, transparent);
+  --mg30-edge-magenta: color-mix(in srgb, var(--mg30-holo-4) 26%, transparent);
+  --mg30-edge-mint: color-mix(in srgb, var(--mg30-holo-3) 24%, transparent);
+
+  /* Ореолы и фокус. */
+  --mg30-halo: color-mix(in srgb, var(--mg-accent) 26%, #b79dff 14%);
+  --mg30-halo-soft: color-mix(in srgb, var(--mg30-halo) 34%, transparent);
+  --mg30-focus: color-mix(in srgb, #8ff5e4 52%, var(--mg-accent));
+
+  /* Готовые призматические слои. */
+  --mg30-prism-line: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--mg30-holo-1) 55%, transparent) 18%,
+    color-mix(in srgb, var(--mg30-holo-3) 52%, transparent) 42%,
+    color-mix(in srgb, var(--mg30-holo-2) 55%, transparent) 66%,
+    color-mix(in srgb, var(--mg30-holo-4) 45%, transparent) 84%,
+    transparent 100%);
+  --mg30-prism-sheen: linear-gradient(135deg,
+    color-mix(in srgb, var(--mg30-holo-1) 14%, transparent) 0%,
+    transparent 34%,
+    color-mix(in srgb, var(--mg30-holo-3) 9%, transparent) 58%,
+    color-mix(in srgb, var(--mg30-holo-2) 12%, transparent) 82%,
+    transparent 100%);
+
+  /* Тройная кромка «стекло + хроматика» для inset-теней. */
+  --mg30-ring-holo:
+    inset 1px 0 0 var(--mg30-edge-cyan),
+    inset -1px 0 0 var(--mg30-edge-magenta),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+/* === AGENT-30 END === */
+
+/* ================= ROUND2 · AGENT-24 ================= */
+
+/* === AGENT-24 START === */
+/* Типографика и читаемость: контраст вторичного текста и иконок над
+   стеклом. Только цвета и тени: размеры шрифтов не меняются. */
+html[data-mg="on"] {
+  --text-secondary: rgba(247, 249, 253, 0.80) !important;
+  --text-tertiary: rgba(247, 249, 253, 0.64) !important;
+  --text-mute: rgba(247, 249, 253, 0.46) !important;
+
+  --icon-secondary: rgba(242, 245, 250, 0.80) !important;
+  --icon-tertiary: rgba(242, 245, 250, 0.62) !important;
+  --icon-mute: rgba(242, 245, 250, 0.44) !important;
+
+  --tabbar-inactive: rgba(255, 255, 255, 0.56) !important;
+  --writebar-input-text: #f6f8fc !important;
+
+  /* Мягкая тень под текстом на морозном стекле: локальный контраст. */
+  --mg-text-shadow-soft: 0 1px 1px rgba(0, 0, 0, 0.32);
+}
+
+@media (prefers-contrast: more) {
+  html[data-mg="on"] {
+    --text-mute: rgba(247, 249, 253, 0.64) !important;
+    --icon-mute: rgba(242, 245, 250, 0.62) !important;
+  }
+}
+/* === AGENT-24 END === */
+
+/* ================= ROUND2 · AGENT-16 ================= */
+
+/* === AGENT-16 START === */
+/* Шапка чата: стеклянная полка, кромки и состояния кнопок. */
+html[data-mg="on"] {
+  --mg-header-surface: rgba(9, 12, 19, 0.42);
+  --mg-header-surface-solid: rgba(10, 13, 20, 0.86);
+  --mg-header-edge: rgba(255, 255, 255, 0.10);
+  --mg-header-edge-strong: rgba(255, 255, 255, 0.20);
+  --mg-header-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 34%, transparent 68%);
+  --mg-header-aurora: radial-gradient(140% 200% at 12% -80%, color-mix(in srgb, var(--mg-accent) 18%, transparent), transparent 60%);
+  --mg-header-btn: rgba(255, 255, 255, 0.055);
+  --mg-header-btn-hover: rgba(255, 255, 255, 0.125);
+  --mg-header-btn-pressed: rgba(255, 255, 255, 0.17);
+  --mg-header-btn-ring: rgba(255, 255, 255, 0.10);
+  --mg-header-btn-ring-hover: color-mix(in srgb, var(--mg-accent) 44%, rgba(255, 255, 255, 0.18));
+  --mg-header-glow: color-mix(in srgb, var(--mg-accent) 26%, transparent);
+  --mg-header-glow-strong: color-mix(in srgb, var(--mg-accent) 42%, transparent);
+  --mg-header-status: color-mix(in srgb, var(--text-secondary) 86%, var(--mg-accent));
+}
+/* === AGENT-16 END === */
+
+/* ================= ROUND2 · AGENT-19 ================= */
+
+/* === AGENT-19 START === */
+/* Таббар (нижняя навигация, мобильный вид): стеклянная пластина и индикаторы.
+   Переменные читаются в glass.css и motion.css с такими же фолбэками. */
+html[data-mg="on"] {
+  --mg-tabbar-surface: rgba(10, 13, 20, 0.56);
+  --mg-tabbar-edge: rgba(255, 255, 255, 0.12);
+  --mg-tabbar-edge-top: rgba(255, 255, 255, 0.20);
+  --mg-tabbar-glow: color-mix(in srgb, var(--mg-accent) 30%, transparent);
+  --mg-tabbar-glow-soft: color-mix(in srgb, var(--mg-accent) 13%, transparent);
+  --mg-tabbar-item-active: color-mix(in srgb, var(--mg-accent) 15%, rgba(255, 255, 255, 0.05));
+  --mg-tabbar-item-ring: color-mix(in srgb, var(--mg-accent) 40%, transparent);
+  --mg-tabbar-icon-idle: rgba(242, 245, 250, 0.46);
+
+  /* Неактивные иконки: холоднее и спокойнее, чтобы активный пункт читался. */
+  --tabbar-inactive: rgba(242, 245, 250, 0.46) !important;
+}
+/* === AGENT-19 END === */
+
+/* ================= ROUND2 · AGENT-21 ================= */
+
+/* === AGENT-21 START === */
+/* Экран контактов: локальные переменные (используются в glass.css и motion.css). */
+html[data-mg="on"] {
+  --mg-contacts-surface: rgba(255, 255, 255, 0.042);
+  --mg-contacts-surface-hover: rgba(255, 255, 255, 0.088);
+  --mg-contacts-surface-pressed: rgba(255, 255, 255, 0.058);
+  --mg-contacts-ring: rgba(255, 255, 255, 0.075);
+  --mg-contacts-ring-hover: color-mix(in srgb, var(--mg-accent) 42%, rgba(255, 255, 255, 0.14));
+  --mg-contacts-glow: color-mix(in srgb, var(--mg-accent) 18%, transparent);
+  --mg-contacts-glow-strong: color-mix(in srgb, var(--mg-accent) 34%, transparent);
+  --mg-contacts-letter: color-mix(in srgb, var(--mg-accent) 48%, rgba(255, 255, 255, 0.62));
+  --mg-contacts-online: #63f5c8;
+  --mg-contacts-online-glow: color-mix(in srgb, var(--mg-contacts-online) 48%, transparent);
+  --mg-contacts-offline: rgba(255, 255, 255, 0.30);
+}
+
+@media (prefers-contrast: more) {
+  html[data-mg="on"] {
+    --mg-contacts-surface: rgba(255, 255, 255, 0.07);
+    --mg-contacts-ring: rgba(255, 255, 255, 0.26);
+    --mg-contacts-ring-hover: color-mix(in srgb, var(--mg-accent) 60%, rgba(255, 255, 255, 0.34));
+  }
+}
+/* === AGENT-21 END === */
+
+/* ================= ROUND2 · AGENT-22 ================= */
+
+/* === AGENT-22 START === */
+/* Звонки: стеклянные поверхности, кромки и палитра состояний. */
+html[data-mg="on"] {
+  --mg-call-surface: rgba(17, 21, 30, 0.50);
+  --mg-call-surface-hover: rgba(27, 32, 44, 0.56);
+  --mg-call-surface-pressed: rgba(12, 15, 22, 0.60);
+  --mg-call-ring: rgba(255, 255, 255, 0.10);
+  --mg-call-ring-hover: rgba(255, 255, 255, 0.20);
+
+  --mg-call-incoming: #4ad598;
+  --mg-call-outgoing: var(--mg-accent);
+  --mg-call-missed: #ff6b81;
+  --mg-call-declined: #ff8f6b;
+  --mg-call-hold: #ffc861;
+
+  --mg-call-glow-incoming: color-mix(in srgb, var(--mg-call-incoming) 34%, transparent);
+  --mg-call-glow-missed: color-mix(in srgb, var(--mg-call-missed) 30%, transparent);
+  --mg-call-glow-accent: color-mix(in srgb, var(--mg-accent) 30%, transparent);
+
+  --mg-call-accept-1: color-mix(in srgb, var(--mg-call-incoming) 78%, #0d1a14);
+  --mg-call-accept-2: color-mix(in srgb, var(--mg-call-incoming) 62%, #07110c);
+  --mg-call-decline-1: color-mix(in srgb, var(--mg-call-missed) 82%, #1a0d10);
+  --mg-call-decline-2: color-mix(in srgb, var(--mg-call-missed) 64%, #100708);
+}
+/* === AGENT-22 END === */
+
+/* ================= ROUND2 · AGENT-23 ================= */
+
+/* === AGENT-23 START === */
+/* Экраны каналов и форума: общая стеклянная палитра новых поверхностей.
+   Только цвета и прозрачности, без размеров и раскладки. */
+html[data-mg="on"] {
+  /* Каналы */
+  --mg-channel-surface: rgba(255, 255, 255, 0.045);
+  --mg-channel-surface-strong: rgba(255, 255, 255, 0.075);
+  --mg-channel-ring: rgba(255, 255, 255, 0.10);
+  --mg-channel-ring-strong: rgba(255, 255, 255, 0.20);
+  --mg-channel-glow: color-mix(in srgb, var(--mg-accent) 26%, transparent);
+  --mg-channel-glow-strong: color-mix(in srgb, var(--mg-accent) 44%, transparent);
+  --mg-channel-cover-top: color-mix(in srgb, var(--mg-accent) 30%, transparent);
+  --mg-channel-cover-bottom: rgba(148, 116, 255, 0.30);
+
+  /* Форум и темы */
+  --mg-forum-surface: rgba(255, 255, 255, 0.04);
+  --mg-forum-surface-hover: rgba(255, 255, 255, 0.085);
+  --mg-forum-surface-active: color-mix(in srgb, var(--mg-accent) 14%, rgba(255, 255, 255, 0.05));
+  --mg-forum-ring: rgba(255, 255, 255, 0.09);
+  --mg-forum-ring-hover: rgba(255, 255, 255, 0.18);
+  --mg-forum-glow: color-mix(in srgb, var(--mg-accent) 22%, transparent);
+  --mg-forum-unread: color-mix(in srgb, var(--mg-accent) 85%, white);
+}
+/* === AGENT-23 END === */
+
+/* ================= ROUND2 · AGENT-17 ================= */
+
+/* === AGENT-17 START === */
+/* Счётчики непрочитанного и закрепления: стеклянная капля, блик, тени. */
+html[data-mg="on"] {
+  /* блик и «искра» на капле счётчика */
+  --mg-drop-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.10) 38%, rgba(255, 255, 255, 0.02) 62%, rgba(255, 255, 255, 0) 100%);
+  --mg-drop-spark: radial-gradient(90% 70% at 28% 12%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%);
+  --mg-drop-edge: rgba(255, 255, 255, 0.32);
+
+  /* цветные ореолы капли: внимание / акцент / приглушённый */
+  --mg-drop-glow-attention: color-mix(in srgb, var(--counter-attention, #ff5f7e) 58%, transparent);
+  --mg-drop-glow-themed: color-mix(in srgb, var(--counter-themed, var(--mg-accent)) 62%, transparent);
+  --mg-drop-glow-mute: rgba(255, 255, 255, 0.12);
+
+  /* закрепления: стеклянная булавка */
+  --mg-pin-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 54%, rgba(255, 255, 255, 0.01) 100%);
+  --mg-pin-glow: color-mix(in srgb, var(--mg-accent) 34%, transparent);
+  --mg-pin-ink: rgba(255, 255, 255, 0.86);
+}
+/* === AGENT-17 END === */
+
+/* ================= ROUND2 · AGENT-18 ================= */
+
+/* === AGENT-18 START === */
+/* Аватары: круглые световые оправы и мягкие ореолы (--mg-avatar-*). */
+html[data-mg="on"] {
+  --mg-avatar-edge: rgba(255, 255, 255, 0.26);
+  --mg-avatar-edge-hover: color-mix(in srgb, var(--mg-accent) 55%, rgba(255, 255, 255, 0.40));
+  --mg-avatar-edge-selected: color-mix(in srgb, var(--mg-accent) 70%, rgba(255, 255, 255, 0.30));
+  --mg-avatar-inner-hi: rgba(255, 255, 255, 0.32);
+  --mg-avatar-inner-shade: rgba(0, 0, 0, 0.26);
+  --mg-avatar-glow: color-mix(in srgb, var(--mg-accent) 30%, transparent);
+  --mg-avatar-glow-strong: color-mix(in srgb, var(--mg-accent) 52%, transparent);
+}
+/* === AGENT-18 END === */
+
+/* ================= ROUND2 · AGENT-15 ================= */
+
+/* === AGENT-15 START === */
+/* Тултипы и поповеры: переменные стекла и читаемого текста.
+   Только визуал: поверхности, кромки, блики, тени. */
+html[data-mg="on"] {
+  /* Тултип: компактная стеклянная плашка. */
+  --mg-tip-surface: rgba(15, 18, 27, 0.80);
+  --mg-tip-surface-solid: rgba(13, 16, 24, 0.94);
+  --mg-tip-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 34%, rgba(255, 255, 255, 0) 72%);
+  --mg-tip-ring: rgba(255, 255, 255, 0.16);
+  --mg-tip-text: #f6f9ff;
+  --mg-tip-text-soft: rgba(238, 244, 253, 0.80);
+  --mg-tip-text-mute: rgba(238, 244, 253, 0.60);
+  --mg-tip-glow: color-mix(in srgb, var(--mg-accent) 26%, transparent);
+
+  /* Поповер, дропдаун, контекстное меню: панель плотнее тултипа. */
+  --mg-pop-surface: rgba(19, 23, 33, 0.88);
+  --mg-pop-surface-solid: rgba(16, 19, 27, 0.97);
+  --mg-pop-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 30%, rgba(255, 255, 255, 0) 64%);
+  --mg-pop-ring: rgba(255, 255, 255, 0.13);
+}
+/* === AGENT-15 END === */
+
+/* ================= ROUND2 · AGENT-14 ================= */
+
+/* === AGENT-14 START === */
+/* Модалки и диалоги: токены стеклянной поверхности, кромок и глубины. */
+html[data-mg="on"] {
+  --mg-modal-surface: rgba(10, 14, 22, 0.56);
+  --mg-modal-surface-solid: rgba(14, 17, 24, 0.96);
+  --mg-modal-edge: rgba(255, 255, 255, 0.15);
+  --mg-modal-edge-accent: color-mix(in srgb, var(--mg-accent) 42%, rgba(255, 255, 255, 0.10));
+  --mg-modal-glow: color-mix(in srgb, var(--mg-accent) 15%, transparent);
+  --mg-modal-backdrop: rgba(3, 5, 9, 0.64);
+  --mg-modal-sheen:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.022) 30%, rgba(255, 255, 255, 0) 62%);
+  --mg-modal-shadow-deep:
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    0 26px 70px rgba(0, 0, 0, 0.52),
+    0 80px 160px rgba(0, 0, 0, 0.44);
+}
+/* === AGENT-14 END === */
+
+/* ================= ROUND2 · AGENT-13 ================= */
+
+/* === AGENT-13 START === */
+/* Контекстные меню: поверхность, кромки, ореол и состояния пунктов. */
+html[data-mg="on"] {
+  --mg-menu-surface: rgba(17, 21, 30, 0.62);
+  --mg-menu-surface-deep: rgba(11, 14, 21, 0.72);
+  --mg-menu-edge: rgba(255, 255, 255, 0.14);
+  --mg-menu-edge-strong: rgba(255, 255, 255, 0.24);
+  --mg-menu-item-hover: rgba(255, 255, 255, 0.09);
+  --mg-menu-item-ring: rgba(255, 255, 255, 0.12);
+  --mg-menu-item-active: color-mix(in srgb, var(--mg-accent) 20%, rgba(255, 255, 255, 0.06));
+  --mg-menu-glow: color-mix(in srgb, var(--mg-accent) 22%, transparent);
+  --mg-menu-danger: #ff7587;
+  --mg-menu-item-radius: 10px;
+}
+/* === AGENT-13 END === */
+
+/* ================= ROUND2 · AGENT-12 ================= */
+
+/* === AGENT-12 START === */
+/* --------------------------------------------------------------------------
+   Панель эмодзи и стикеров: примитивы стекла, кромок и акцентного свечения.
+   -------------------------------------------------------------------------- */
+html[data-mg="on"] {
+  --mg-emoji-surface: rgba(17, 21, 30, 0.58);
+  --mg-emoji-surface-deep: rgba(9, 12, 19, 0.88);
+  --mg-emoji-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025) 28%, transparent 62%);
+  --mg-emoji-edge: rgba(255, 255, 255, 0.14);
+  --mg-emoji-edge-strong: rgba(255, 255, 255, 0.24);
+  --mg-emoji-edge-soft: rgba(255, 255, 255, 0.06);
+  --mg-emoji-cell: rgba(255, 255, 255, 0.045);
+  --mg-emoji-cell-hover: rgba(255, 255, 255, 0.11);
+  --mg-emoji-cell-active: rgba(255, 255, 255, 0.16);
+  --mg-emoji-glow: color-mix(in srgb, var(--mg-accent) 36%, transparent);
+  --mg-emoji-glow-soft: color-mix(in srgb, var(--mg-accent) 15%, transparent);
+  --mg-emoji-tab: rgba(255, 255, 255, 0.05);
+  --mg-emoji-tab-active: color-mix(in srgb, var(--mg-accent) 26%, rgba(255, 255, 255, 0.08));
+  --mg-emoji-sticker: rgba(255, 255, 255, 0.035);
+  --mg-emoji-sticker-hover: rgba(255, 255, 255, 0.09);
+  --mg-emoji-radius: 20px;
+  --mg-emoji-radius-cell: 12px;
+
+  /* Родные токены MAX: область эмодзи в строке ввода и пустой стикер. */
+  --writebar-emoji-area: rgba(255, 255, 255, 0.055) !important;
+  --chat-sticker-blank: rgba(255, 255, 255, 0.055) !important;
+}
+/* === AGENT-12 END === */
+
+/* ================= ROUND2 · AGENT-11 ================= */
+
+/* === AGENT-11 START === */
+/* Кнопки действий композера: токены стеклянных состояний (только визуал). */
+html[data-mg="on"] {
+  --mg-composer-action-surface: rgba(255, 255, 255, 0.055);
+  --mg-composer-action-surface-hover: rgba(255, 255, 255, 0.115);
+  --mg-composer-action-surface-pressed: rgba(255, 255, 255, 0.16);
+  --mg-composer-action-edge: rgba(255, 255, 255, 0.10);
+  --mg-composer-action-edge-hover: rgba(255, 255, 255, 0.20);
+  --mg-composer-action-glow: color-mix(in srgb, var(--mg-accent) 32%, transparent);
+  --mg-composer-action-icon: rgba(240, 244, 250, 0.78);
+  --mg-composer-action-icon-hover: #ffffff;
+  --mg-composer-rec: color-mix(in srgb, var(--counter-attention) 72%, #ff9db0);
+  --mg-composer-rec-glow: color-mix(in srgb, var(--counter-attention) 45%, transparent);
+}
+/* === AGENT-11 END === */
+
+/* ================= ROUND2 · AGENT-10 ================= */
+
+/* === AGENT-10 START === */
+/* Композер и ввод: палитра стекла, плейсхолдера и каретки. */
+html[data-mg="on"] {
+  --mg-composer-tint: color-mix(in srgb, var(--mg-accent) 8%, transparent);
+  --mg-composer-tint-soft: color-mix(in srgb, var(--mg-accent) 4%, transparent);
+  --mg-composer-ring: color-mix(in srgb, var(--mg-accent) 20%, transparent);
+  --mg-composer-ring-soft: color-mix(in srgb, var(--mg-accent) 7%, transparent);
+  --mg-composer-halo: color-mix(in srgb, var(--mg-accent) 22%, transparent);
+  --mg-caret: color-mix(in srgb, var(--mg-accent) 70%, white);
+  --mg-placeholder: rgba(244, 247, 252, 0.46);
+}
+/* === AGENT-10 END === */
+
+/* ================= ROUND2 · AGENT-05 ================= */
+
+/* === AGENT-05 START === */
+/* Поиск в списке чатов: стекло пилюли, тон плейсхолдера, фокус-свечение. */
+html[data-mg="on"] {
+  --mg-search-glass-hi: rgba(255, 255, 255, 0.095);
+  --mg-search-glass-lo: rgba(255, 255, 255, 0.02);
+  --mg-search-placeholder: color-mix(in srgb, var(--mg-accent) 24%, rgba(255, 255, 255, 0.56));
+  --mg-search-placeholder-focus: color-mix(in srgb, var(--mg-accent) 50%, rgba(255, 255, 255, 0.60));
+  --mg-search-focus-glow: color-mix(in srgb, var(--mg-accent) 32%, transparent);
+}
+/* === AGENT-05 END === */
+
+/* ================= ROUND2 · AGENT-06 ================= */
+
+/* === AGENT-06 START === */
+/* Сообщения: палитра стекла для пузырей и системных капсул. */
+html[data-mg="on"] {
+  --mg-bubble-surface: rgba(26, 30, 38, 0.44);
+  --mg-bubble-edge: rgba(255, 255, 255, 0.115);
+  --mg-bubble-edge-top: rgba(255, 255, 255, 0.19);
+  --mg-bubble-edge-bottom: rgba(0, 0, 0, 0.20);
+  --mg-bubble-glow: color-mix(in srgb, var(--mg-accent) 14%, transparent);
+  --mg-bubble-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --mg-capsule-surface: rgba(38, 42, 52, 0.42);
+  --mg-capsule-edge: rgba(255, 255, 255, 0.09);
+}
+/* === AGENT-06 END === */
+
+/* ================= ROUND2 · AGENT-07 ================= */
+
+/* === AGENT-07 START === */
+/* Мета сообщений: время, даты-разделители, имя автора, закреплённые.
+   Только цвета и тени; размеры и раскладку не трогаем. */
+html[data-mg="on"] {
+  /* время сообщения */
+  --mg-meta-ink: rgba(231, 238, 248, 0.62);
+  --mg-meta-ink-strong: rgba(245, 249, 255, 0.84);
+  --mg-meta-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  --mg-meta-glow: color-mix(in srgb, var(--mg-accent) 20%, transparent);
+
+  /* имя автора */
+  --mg-author-ink: color-mix(in srgb, var(--mg-accent) 46%, #ffffff);
+  --mg-author-glow: color-mix(in srgb, var(--mg-accent) 34%, transparent);
+  --mg-author-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
+
+  /* даты-разделители */
+  --mg-day-surface: color-mix(in srgb, rgb(32 37 48) 58%, transparent);
+  --mg-day-ink: rgba(238, 243, 250, 0.74);
+  --mg-day-ring: rgba(255, 255, 255, 0.10);
+  --mg-day-glow: color-mix(in srgb, var(--mg-accent) 12%, transparent);
+  --mg-day-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.55);
+
+  /* закреплённые сообщения */
+  --mg-pin-ink: color-mix(in srgb, var(--mg-accent) 30%, #ffd9a0);
+  --mg-pin-surface: color-mix(in srgb, var(--mg-accent) 10%, rgba(28, 32, 42, 0.58));
+  --mg-pin-ring: color-mix(in srgb, var(--mg-accent) 28%, rgba(255, 255, 255, 0.10));
+  --mg-pin-glow: color-mix(in srgb, var(--mg-accent) 24%, transparent);
+  --mg-pin-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.60);
+}
+/* === AGENT-07 END === */
+
+/* ================= ROUND2 · AGENT-08 ================= */
+
+/* === AGENT-08 START === */
+/* Вложения в сообщениях: медиа, голосовые, файлы, стикеры-плейсхолдеры. */
+html[data-mg="on"] {
+  --mg-attach-ring: rgba(255, 255, 255, 0.13);
+  --mg-attach-ring-hover: color-mix(in srgb, var(--mg-accent) 42%, rgba(255, 255, 255, 0.18));
+  --mg-attach-glow: color-mix(in srgb, var(--mg-accent) 28%, transparent);
+  --mg-attach-glow-soft: color-mix(in srgb, var(--mg-accent) 14%, transparent);
+  --mg-media-ring: rgba(255, 255, 255, 0.16);
+  --mg-voice-surface: color-mix(in srgb, var(--mg-accent) 12%, rgba(255, 255, 255, 0.045));
+  --mg-voice-wave: color-mix(in srgb, var(--mg-accent) 58%, rgba(255, 255, 255, 0.62));
+  --mg-voice-wave-idle: rgba(255, 255, 255, 0.26);
+  --mg-file-surface: rgba(16, 20, 28, 0.52);
+  --mg-file-surface-hover: rgba(24, 29, 40, 0.62);
+}
+/* === AGENT-08 END === */
+
+/* ================= ROUND2 · AGENT-03 ================= */
+
+/* === AGENT-03 START === */
+/* Строки списка чатов: поверхность, кромки, тени и подсветка hover.
+   Все значения переопределяемы через var(--mg-row-*, fallback). */
+html[data-mg="on"] {
+  --mg-row-surface: rgba(255, 255, 255, 0.034);
+  --mg-row-surface-hover: rgba(255, 255, 255, 0.072);
+  --mg-row-surface-pressed: rgba(255, 255, 255, 0.048);
+  --mg-row-surface-solid: rgba(19, 23, 31, 0.92);
+  --mg-row-topline: rgba(255, 255, 255, 0.07);
+  --mg-row-tint: rgba(146, 174, 222, 0.035);
+  --mg-row-ring: rgba(255, 255, 255, 0.07);
+  --mg-row-ring-hover: rgba(255, 255, 255, 0.16);
+  --mg-row-rail: color-mix(in srgb, var(--mg-accent) 62%, transparent);
+  --mg-row-glow: color-mix(in srgb, var(--mg-accent) 24%, transparent);
+  --mg-row-dur: 150ms;
+  --mg-row-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* === AGENT-03 END === */
+
+/* ================= ROUND2 · AGENT-04 ================= */
+
+/* === AGENT-04 START === */
+/* Список чатов: палитра выбранной строки и левого индикатора. */
+html[data-mg="on"] {
+  --mg-chat-selected-fill: color-mix(in srgb, var(--mg-accent) 14%, rgba(14, 17, 24, 0.74));
+  --mg-chat-selected-fill-hover: color-mix(in srgb, var(--mg-accent) 19%, rgba(14, 17, 24, 0.74));
+  --mg-chat-selected-wash: color-mix(in srgb, var(--mg-accent) 26%, transparent);
+  --mg-chat-selected-edge: color-mix(in srgb, var(--mg-accent) 50%, rgba(255, 255, 255, 0.12));
+  --mg-chat-selected-glow: color-mix(in srgb, var(--mg-accent) 34%, transparent);
+  --mg-chat-selected-glow-strong: color-mix(in srgb, var(--mg-accent) 48%, transparent);
+
+  --mg-chat-indicator-top: color-mix(in srgb, var(--mg-accent) 32%, white);
+  --mg-chat-indicator-mid: var(--mg-accent);
+  --mg-chat-indicator-bottom: color-mix(in srgb, var(--mg-accent) 72%, #1b3fa8);
+  --mg-chat-indicator-halo: color-mix(in srgb, var(--mg-accent) 68%, transparent);
+  --mg-chat-indicator-halo-soft: color-mix(in srgb, var(--mg-accent) 34%, transparent);
+}
+/* === AGENT-04 END === */
+
+/* ================= ROUND2 · AGENT-02 ================= */
+
+/* === AGENT-02 START === */
+/* Навигация: иконки, счётчики и волосяные разделители рейла. */
+html[data-mg="on"] {
+  --mg-nav-icon-ink: rgba(242, 245, 250, 0.66);
+  --mg-nav-icon-ink-hover: rgba(247, 249, 253, 0.94);
+  --mg-nav-icon-glow: color-mix(in srgb, var(--mg-accent) 40%, transparent);
+  --mg-nav-icon-glow-strong: color-mix(in srgb, var(--mg-accent) 64%, transparent);
+  --mg-nav-hairline: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.10) 18%, rgba(255, 255, 255, 0.20) 50%, rgba(255, 255, 255, 0.10) 82%, transparent 100%);
+  --mg-nav-hairline-glow: 0 0 10px rgba(255, 255, 255, 0.06);
+  --mg-nav-counter-ring: rgba(255, 255, 255, 0.20);
+}
+/* === AGENT-02 END === */
+
+/* ================= ROUND2 · AGENT-01 ================= */
+
+/* === AGENT-01 START === */
+/* Раунд 2 · рейл: палитра стеклянных пилюль и световых кромок. */
+html[data-mg="on"] {
+  --mg-rail-pill-glow: color-mix(in srgb, var(--mg-accent) 34%, transparent);
+  --mg-rail-pill-glow-soft: color-mix(in srgb, var(--mg-accent) 14%, transparent);
+  --mg-rail-pill-ring: rgba(255, 255, 255, 0.09);
+  --mg-rail-edge: rgba(255, 255, 255, 0.08);
+  --mg-rail-well: rgba(0, 0, 0, 0.16);
+}
+/* === AGENT-01 END === */
+
+/* ================= ROUND2 · AGENT-26 ================= */
+
+/* === AGENT-26 START === */
+/* Входы (сообщения, списки, меню, модалки): общие длительности и кривые.
+   Используются в motion.css как var(--mg-enter-*, fallback). */
+html[data-mg="on"] {
+  --mg-enter-fast: 150ms;
+  --mg-enter-base: 200ms;
+  --mg-enter-slow: 260ms;
+  --mg-enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mg-enter-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --mg-enter-shift: 4px;
+}
+/* === AGENT-26 END === */
+
+/* ================= ROUND2 · AGENT-09 ================= */
+
+/* === AGENT-09 START === */
+/* Композер: штрих writebar-поля ввода больше не рисует рамку вокруг поля.
+   Переменная используется только полем ввода, поэтому гасим её глобально. */
+html[data-mg="on"] {
+  --writebar-input-stroke: transparent !important;
+}
+/* === AGENT-09 END === */
+
+/* ===== MERGED OPT-9 ===== */
+
+/* === OPT-09 START === */
+/* Дедупликация: 26 одинаковых правил html[data-mg="on"] из блоков AGENT-*
+   сведены в 3 (по непрерывным цепочкам, порядок объявлений сохранён), удалены
+   4 перекрытых объявления кастомных свойств. Итоговые значения не менялись. */
+/* === OPT-09 END === */
+
+/* ===== MERGED OPT-10 ===== */
+
+/* === OPT-10 START === */
+/* ==========================================================================
+   OPT-10 · аудит токенов.
+   tokens.css - только объявления custom properties: в рантайме они не стоят
+   ничего, пока не подставлены в реальное свойство. Единственная найденная
+   стоимость - дубли: одни и те же переменные объявлялись 2-3 раза разными
+   агентами, и все копии, кроме последней, были мёртвым грузом в наследуемом
+   наборе каждого элемента. Дубли сведены к одному определению.
+   ========================================================================== */
+
+html[data-mg="on"] {
+  /* Закреплённые сообщения: раньше объявлялись в AGENT-17 и AGENT-07,
+     побеждала последняя копия. Значения сохранены как были в силе. */
+  --mg-pin-ink: color-mix(in srgb, var(--mg-accent) 30%, #ffd9a0);
+  --mg-pin-surface: color-mix(in srgb, var(--mg-accent) 10%, rgba(28, 32, 42, 0.58));
+  --mg-pin-ring: color-mix(in srgb, var(--mg-accent) 28%, rgba(255, 255, 255, 0.10));
+  --mg-pin-glow: color-mix(in srgb, var(--mg-accent) 24%, transparent);
+  --mg-pin-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.60);
+}
+/* === OPT-10 END === */
+
+/* ===== MERGED PROF-1 ===== */
+
+/* === PROF-01 START === */
+/* Профиль («Инфо»): токен-подход.
+   Внутренние поверхности страницы профиля получают почти непрозрачные
+   значения MAX-токенов, а внешние слои приложения остаются стеклянными.
+   Селекторы опираются на три якоря: подстроки классов, aria/data-атрибуты
+   и структурные :has()-совпадения. */
+
+html[data-mg="on"] {
+  /* Почти непрозрачные, но всё ещё «стеклянные» поверхности профиля. */
+  --mg-prof-surface: rgba(8, 11, 18, 0.90);
+  --mg-prof-primary: rgba(12, 16, 24, 0.92);
+  --mg-prof-card: rgba(25, 30, 41, 0.92);
+  --mg-prof-float: rgba(18, 23, 33, 0.92);
+  --mg-prof-float-surface: rgba(10, 14, 22, 0.93);
+  --mg-prof-flat: rgba(14, 18, 27, 0.95);
+}
+
+/* Корни страницы профиля: панель «Инфо», карточка контакта/пользователя,
+   профиль организации. Внешние оверлеи и оболочка приложения не затрагиваются. */
+html[data-mg="on"] :is(
+    [class*="profile" i]:not(body),
+    [class*="chatInfo" i],
+    [class*="chat-info" i],
+    [class*="peerInfo" i],
+    [class*="peer-info" i],
+    [class*="userInfo" i],
+    [class*="user-info" i],
+    [class*="contactInfo" i],
+    [class*="contact-info" i],
+    [class*="infoPanel" i],
+    [class*="info-panel" i],
+    [class*="detailsPanel" i],
+    [class*="details-panel" i],
+    [class*="rightPanel" i],
+    [class*="right-panel" i],
+    [class*="sidePanel" i],
+    [class*="side-panel" i],
+    [class*="membersPanel" i],
+    [class*="memberList" i],
+    [class*="member-list" i],
+    [data-testid*="profile" i],
+    [data-testid*="chat-info" i],
+    [data-testid*="peer-info" i],
+    [data-testid*="user-info" i],
+    [data-component*="profile" i],
+    [data-view*="profile" i],
+    [data-page*="profile" i],
+    [data-screen*="profile" i],
+    [data-route*="profile" i]
+  ),
+html[data-mg="on"] :is(
+    [role="dialog"],
+    [role="complementary"],
+    [role="region"],
+    aside,
+    [class*="modal" i],
+    [class*="drawer" i],
+    [class*="sheet" i],
+    [class*="overlay" i],
+    [class*="panel" i]
+  ):is(
+    [aria-label*="профиль" i],
+    [aria-label*="profile" i],
+    [aria-label*="инфо" i],
+    [aria-label*="info" i],
+    [aria-labelledby*="profile" i],
+    [aria-labelledby*="info" i]
+  ),
+html[data-mg="on"] :is(
+    [role="dialog"],
+    [role="complementary"],
+    aside,
+    [class*="panel" i],
+    [class*="modal" i],
+    [class*="drawer" i],
+    [class*="sheet" i],
+    [class*="overlay" i],
+    [class*="popup" i],
+    [class*="column" i],
+    [data-drawer-portal]
+  ):has(> :is(
+    [class*="profile" i],
+    [class*="chatInfo" i],
+    [class*="chat-info" i],
+    [class*="peerInfo" i],
+    [class*="peer-info" i],
+    [class*="userInfo" i],
+    [class*="user-info" i],
+    [class*="members" i]
+  )),
+html[data-mg="on"] :is(
+    [role="dialog"],
+    [role="complementary"],
+    aside,
+    [class*="panel" i],
+    [class*="modal" i],
+    [class*="drawer" i],
+    [class*="sheet" i],
+    [class*="overlay" i]
+  ):has(> :is(.dialogName, [class*="dialogName" i])):has(> :is(.avatar, [class*="avatar" i])) {
+  --background-surface: var(--mg-prof-surface) !important;
+  --background-primary: var(--mg-prof-primary) !important;
+  --background-card: var(--mg-prof-card) !important;
+  --float-glass-primary: var(--mg-prof-float) !important;
+  --float-glass-primary-flat: var(--mg-prof-flat) !important;
+  --float-glass-surface: var(--mg-prof-float-surface) !important;
+  --float-glass-surface-flat: var(--mg-prof-flat) !important;
+  --float-primary-blur: var(--mg-prof-float) !important;
+  --float-primary-flat: var(--mg-prof-flat) !important;
+  --float-surface-blur: var(--mg-prof-float-surface) !important;
+  --float-surface-flat: var(--mg-prof-flat) !important;
+  --float-modal: var(--mg-prof-flat) !important;
+}
+
+/* Вложенные секции, списки, вкладки и карточки внутри профиля: ещё плотнее,
+   чтобы медиа, стикеры и текст чата не просвечивали сквозь содержимое.
+   Второй селектор закрывает вложенные носители темы: они объявляют токены
+   сами и иначе перебили бы унаследованные значения. */
+html[data-mg="on"] :is(
+    [class*="profile" i]:not(body),
+    [class*="chatInfo" i],
+    [class*="chat-info" i],
+    [class*="peerInfo" i],
+    [class*="peer-info" i],
+    [class*="userInfo" i],
+    [class*="user-info" i],
+    [class*="contactInfo" i],
+    [class*="contact-info" i],
+    [class*="infoPanel" i],
+    [class*="info-panel" i],
+    [class*="detailsPanel" i],
+    [class*="details-panel" i],
+    [class*="rightPanel" i],
+    [class*="right-panel" i],
+    [class*="sidePanel" i],
+    [class*="side-panel" i],
+    [class*="membersPanel" i],
+    [class*="memberList" i],
+    [class*="member-list" i],
+    [data-testid*="profile" i],
+    [data-testid*="chat-info" i],
+    [data-testid*="peer-info" i],
+    [data-testid*="user-info" i],
+    [data-component*="profile" i],
+    [data-view*="profile" i],
+    [data-page*="profile" i],
+    [data-screen*="profile" i],
+    [data-route*="profile" i],
+    [role="dialog"]:is([aria-label*="профиль" i], [aria-label*="profile" i], [aria-label*="инфо" i], [aria-label*="info" i]),
+    [role="complementary"]:is([aria-label*="профиль" i], [aria-label*="profile" i], [aria-label*="инфо" i], [aria-label*="info" i])
+  ) :is(
+    [class*="card" i],
+    [class*="section" i],
+    [class*="panel" i],
+    [class*="list" i],
+    [class*="body" i],
+    [class*="content" i],
+    [class*="scroll" i],
+    [class*="tabs" i],
+    [class*="tab" i],
+    [class*="media" i],
+    [class*="member" i],
+    [class*="row" i],
+    [class*="cell" i],
+    [class*="item" i],
+    [class*="block" i],
+    [class*="group" i],
+    [class*="about" i],
+    [role="tabpanel"],
+    [role="list"],
+    [role="table"],
+    [role="tablist"],
+    [role="group"]
+  ),
+html[data-mg="on"] :is(
+    [class*="profile" i]:not(body),
+    [class*="chatInfo" i],
+    [class*="chat-info" i],
+    [class*="peerInfo" i],
+    [class*="peer-info" i],
+    [class*="userInfo" i],
+    [class*="user-info" i],
+    [class*="contactInfo" i],
+    [class*="contact-info" i],
+    [class*="infoPanel" i],
+    [class*="info-panel" i],
+    [class*="detailsPanel" i],
+    [class*="details-panel" i],
+    [class*="rightPanel" i],
+    [class*="right-panel" i],
+    [class*="sidePanel" i],
+    [class*="side-panel" i],
+    [class*="membersPanel" i],
+    [class*="memberList" i],
+    [class*="member-list" i],
+    [data-testid*="profile" i],
+    [data-testid*="chat-info" i],
+    [data-testid*="peer-info" i],
+    [data-testid*="user-info" i],
+    [data-component*="profile" i],
+    [data-view*="profile" i],
+    [data-page*="profile" i],
+    [data-screen*="profile" i],
+    [data-route*="profile" i],
+    [role="dialog"]:is([aria-label*="профиль" i], [aria-label*="profile" i], [aria-label*="инфо" i], [aria-label*="info" i]),
+    [role="complementary"]:is([aria-label*="профиль" i], [aria-label*="profile" i], [aria-label*="инфо" i], [aria-label*="info" i])
+  ) :is([data-color-theme], [data-color-scheme]) {
+  --background-surface: var(--mg-prof-float-surface) !important;
+  --background-primary: var(--mg-prof-primary) !important;
+  --background-card: var(--mg-prof-flat) !important;
+  --float-glass-primary: var(--mg-prof-float) !important;
+  --float-glass-primary-flat: var(--mg-prof-flat) !important;
+  --float-glass-surface: var(--mg-prof-float-surface) !important;
+  --float-glass-surface-flat: var(--mg-prof-flat) !important;
+  --float-primary-blur: var(--mg-prof-float) !important;
+  --float-primary-flat: var(--mg-prof-flat) !important;
+  --float-surface-blur: var(--mg-prof-float-surface) !important;
+  --float-surface-flat: var(--mg-prof-flat) !important;
+}
+/* === PROF-01 END === */

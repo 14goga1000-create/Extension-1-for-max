@@ -912,3 +912,571 @@ footer .primary:hover .arrow {
     transition-duration: 0.001s !important;
   }
 }
+
+/* ================= ROUND2 · AGENT-20 ================= */
+
+/* === AGENT-20 START === */
+/* --------------------------------------------------------------------------
+   Зона 20 · экран настроек: строки и секции в едином стеклянном стиле.
+   Только визуальные свойства: фоны, кромки, свечения, переходы.
+   -------------------------------------------------------------------------- */
+
+/* Секции: общая посадка, световая кромка и акцентный ореол. */
+.panel,
+.block {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 14px 30px -14px rgba(0, 0, 0, 0.72),
+    0 0 30px -16px color-mix(in srgb, var(--accent) 42%, transparent);
+  transition:
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* Наведение на блок и фокус внутри панели: ореол теплеет, кромка ярче. */
+.block:hover,
+.block:focus-within,
+.panel:hover,
+.panel:focus-within {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.17),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 16px 34px -14px rgba(0, 0, 0, 0.74),
+    0 0 36px -14px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Верхний блик секций: чуть живее при взаимодействии. */
+.panel::before,
+.block::before {
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.panel:hover::before,
+.panel:focus-within::before,
+.block:hover::before,
+.block:focus-within::before {
+  opacity: 1;
+}
+
+/* Строки настроек: стеклянная плитка внутри секции. */
+.row {
+  border-radius: 12px;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.row:hover {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 9%, rgba(255, 255, 255, 0.05)), rgba(255, 255, 255, 0.02) 62%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.row:active {
+  background-color: rgba(255, 255, 255, 0.02);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+/* Клавиатурный фокус внутри строки: акцентное кольцо и мягкий ореол. */
+.row:focus-within {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 8%, rgba(255, 255, 255, 0.04)), rgba(255, 255, 255, 0.015) 62%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 0 18px -8px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Включённая строка: акцентная подсветка слева, свежая иконка и заголовок. */
+.row:has(.switch:checked) {
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 11%, transparent), transparent 58%);
+}
+
+.row:has(.switch:checked):hover {
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, rgba(255, 255, 255, 0.02)), transparent 64%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 20%, rgba(255, 255, 255, 0.05)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 20px -10px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.row:has(.switch:checked) .row-icon {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 14px -4px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.row:has(.switch:checked) .row-icon svg {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+.row:has(.switch:checked) .row-text b {
+  text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.row:has(.switch:checked) .row-text small {
+  color: color-mix(in srgb, var(--muted) 78%, white);
+}
+
+/* Разделители строк: растворяющаяся световая линия вместо жёсткой черты. */
+.row + .row::before {
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09) 24%, rgba(255, 255, 255, 0.055) 72%, transparent);
+  opacity: 0.9;
+}
+
+/* Заголовки секций: объём и акцентная искра. */
+.block-head h2 {
+  color: color-mix(in srgb, var(--muted) 82%, white);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.06);
+}
+
+.block-note {
+  text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Без backdrop-filter секции остаются плотными, но читаемыми. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel,
+  .block {
+    background-color: rgba(15, 18, 25, 0.92);
+  }
+}
+
+/* Повышенный контраст: кромки и вторичный текст заметнее. */
+@media (prefers-contrast: more) {
+  .panel,
+  .block {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 14px 30px -14px rgba(0, 0, 0, 0.72);
+  }
+
+  .row-text small {
+    color: rgba(242, 246, 252, 0.78);
+  }
+
+  .row + .row::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    opacity: 1;
+  }
+}
+
+/* Дыхание световой кромки секций — только когда движение не ограничено. */
+@keyframes mg20-edge-breathe {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel::before,
+  .block::before {
+    animation: mg20-edge-breathe 5.5s ease-in-out infinite alternate;
+  }
+}
+
+html[data-mg-anim="off"] .panel::before,
+html[data-mg-anim="off"] .block::before {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel::before,
+  .block::before {
+    animation: none;
+  }
+}
+/* === AGENT-20 END === */
+
+/* ================= ROUND2 · AGENT-29 ================= */
+
+/* === AGENT-29 START === */
+/* Полировка попапа: живые акценты, мягкие ореолы, состояния фокуса и нажатия.
+   Только визуальные свойства; логика popup.js не затрагивается. */
+
+/* Шапка ------------------------------------------------------------------ */
+
+.logo {
+  transition:
+    filter 0.25s ease,
+    rotate 0.3s cubic-bezier(0.34, 1.4, 0.64, 1),
+    scale 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.logo:hover {
+  rotate: -5deg;
+  scale: 1.05;
+  filter: drop-shadow(0 10px 26px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+.chip {
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.25s ease,
+    color 0.2s ease;
+}
+
+.chip:hover {
+  color: rgba(242, 246, 252, 0.82);
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 14px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.chip-dot {
+  transition: box-shadow 0.25s ease;
+}
+
+/* Строки настроек -------------------------------------------------------- */
+
+.row {
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.row:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.row:focus-within {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+.row:has(.switch:checked) {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.row:has(.switch:checked):hover {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.row:has(.switch:checked) .row-text b {
+  color: #fff;
+  text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.row-text b,
+.row-text small {
+  transition:
+    color 0.18s ease,
+    text-shadow 0.2s ease;
+}
+
+.row:hover .row-text small {
+  color: rgba(242, 246, 252, 0.72);
+}
+
+.row-icon svg {
+  transition: filter 0.18s ease;
+}
+
+.row:hover .row-icon svg {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+.row:has(.switch:checked) .row-icon {
+  background-color: color-mix(in srgb, var(--accent) 13%, rgba(255, 255, 255, 0.03));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 16px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.row:has(.switch:checked):hover .row-icon {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 20px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+/* Тумблер ---------------------------------------------------------------- */
+
+.switch {
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.2s ease;
+}
+
+.switch:hover {
+  filter: brightness(1.1);
+}
+
+.switch:active {
+  filter: brightness(0.96);
+}
+
+.switch:checked:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 58%, transparent),
+    0 0 20px color-mix(in srgb, var(--accent) 52%, transparent);
+}
+
+.switch:focus-visible {
+  filter: brightness(1.06);
+}
+
+/* Стеклянные карточки ---------------------------------------------------- */
+
+.panel,
+.block {
+  transition: box-shadow 0.25s ease;
+}
+
+.panel::before,
+.block::before {
+  opacity: 0.7;
+  transition: opacity 0.25s ease;
+}
+
+.panel:hover::before,
+.block:hover::before {
+  opacity: 1;
+}
+
+.panel:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 14px 30px -14px rgba(0, 0, 0, 0.72),
+    0 0 26px -8px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.block:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 26px -15px rgba(0, 0, 0, 0.68),
+    0 0 24px -8px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+/* Палитра ---------------------------------------------------------------- */
+
+.swatch {
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.swatch:hover {
+  filter: saturate(1.12) brightness(1.05);
+}
+
+.swatch:not(.active):hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.25),
+    0 3px 10px rgba(0, 0, 0, 0.4),
+    0 0 14px color-mix(in srgb, var(--c, var(--accent)) 45%, transparent);
+}
+
+.swatch.active {
+  filter: saturate(1.15) brightness(1.06);
+}
+
+.swatch--custom::before {
+  transition: background-color 0.25s ease;
+}
+
+.swatch.swatch--custom:hover::before {
+  background-color: color-mix(in srgb, var(--c, #5b9dff) 14%, #0c0f16);
+}
+
+.swatch.swatch--custom:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 0 0 2px #0a0d14,
+    0 0 0 4px color-mix(in srgb, var(--c, #5b9dff) 70%, white),
+    0 0 18px color-mix(in srgb, var(--c, #5b9dff) 50%, transparent);
+}
+
+/* Слайдер ---------------------------------------------------------------- */
+
+input[type="range"]::-webkit-slider-runnable-track {
+  transition: box-shadow 0.2s ease;
+}
+
+input[type="range"]:hover::-webkit-slider-runnable-track,
+input[type="range"]:focus-visible::-webkit-slider-runnable-track {
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 0 14px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+input[type="range"].is-dragging::-webkit-slider-thumb {
+  filter: brightness(1.07);
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.6),
+    0 0 22px color-mix(in srgb, var(--accent) 85%, transparent);
+}
+
+output {
+  transition: box-shadow 0.2s ease;
+}
+
+@keyframes mg-output-tick {
+  0% {
+    scale: 1;
+  }
+  45% {
+    scale: 1.1;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+output.is-tick {
+  animation: mg-output-tick 0.3s cubic-bezier(0.34, 1.5, 0.64, 1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 12px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+/* Подвал ----------------------------------------------------------------- */
+
+footer .ghost svg {
+  transition:
+    opacity 0.18s ease,
+    filter 0.18s ease;
+}
+
+footer .ghost:hover svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 45%, transparent));
+}
+
+footer .primary .arrow {
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+footer .primary:hover .arrow {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
+}
+
+footer .ghost:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 32%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 18px -12px rgba(0, 0, 0, 0.8);
+}
+
+footer .primary:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 42%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 24px -8px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* Подсказка -------------------------------------------------------------- */
+
+.hint::before {
+  transition: box-shadow 0.25s ease;
+}
+
+.hint:hover::before {
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* Дыхание акцентов ------------------------------------------------------- */
+
+@keyframes mg-chip-breathe {
+  0%,
+  100% {
+    opacity: 0.9;
+    box-shadow: 0 0 7px var(--accent);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 80%, white);
+  }
+}
+
+@keyframes mg-hint-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    box-shadow: 0 0 5px var(--accent);
+  }
+  50% {
+    opacity: 0.95;
+    box-shadow: 0 0 9px var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip-dot {
+    animation: mg-chip-breathe 3.4s ease-in-out infinite;
+  }
+
+  .hint::before {
+    animation: mg-hint-pulse 2.8s ease-in-out infinite;
+  }
+}
+
+html[data-mg-anim="off"] .chip-dot,
+html[data-mg-anim="off"] .hint::before {
+  animation: none;
+}
+/* === AGENT-29 END === */
+
+/* ================= OPT-08 · попап расширения ================= */
+
+/* === OPT-08 START === */
+/* 08 · Попап: дешёвые эффекты при том же стеклянном виде.
+   • фоновые сферы без filter: blur (радиальный градиент уже мягкий), без
+     бесконечных анимаций и will-change;
+   • зерно без режима наложения - обычная полупрозрачная текстура;
+   • размытие панелей 18px → 12px;
+   • бесконечные пульсации кромок, точки версии и подсказки отключены;
+   • блик главной кнопки едет transform'ом, а не свойством left. */
+
+.bg__orb {
+  filter: none !important;
+  will-change: auto !important;
+  animation: none !important;
+}
+
+.bg__grain {
+  mix-blend-mode: normal !important;
+}
+
+.panel,
+.block {
+  -webkit-backdrop-filter: blur(12px) saturate(1.3) !important;
+  backdrop-filter: blur(12px) saturate(1.3) !important;
+}
+
+.panel::before,
+.block::before,
+.chip-dot,
+.hint::before {
+  animation: none !important;
+}
+
+footer .primary::before {
+  left: -60% !important;
+  transition: transform 0.4s ease !important;
+}
+
+footer .primary:hover::before {
+  left: -60% !important;
+  transform: translateX(450%) skewX(-18deg) !important;
+}
+/* === OPT-08 END === */

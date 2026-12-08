@@ -310,3 +310,1937 @@ html[data-mg-anim="off"] .mg-ambient::before {
     animation: none !important;
   }
 }
+
+/* ================= ROUND2 · AGENT-25 ================= */
+
+/* === AGENT-25 START === */
+
+/* Сцена: длинный органический дрейф ТОЛЬКО через translate.
+   Фон, фильтры и тени не анимируются — слой уже растеризован,
+   поэтому каждый кадр остаётся композиторным. */
+@keyframes mg25-scene-drift {
+  0% {
+    translate: -1.6% -1.2%;
+  }
+  35% {
+    translate: 0.4% 0.8%;
+  }
+  70% {
+    translate: 1.8% 0.2%;
+  }
+  100% {
+    translate: 0.2% 1.6%;
+  }
+}
+
+html[data-mg-anim="on"] .mg-ambient::before {
+  animation: mg25-scene-drift 110s ease-in-out infinite alternate;
+}
+
+/* Выключенные анимации и «уменьшить движение» гасят сцену полностью. */
+html[data-mg-anim="off"] .mg-ambient::before {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-ambient::before {
+    animation: none !important;
+  }
+}
+
+/* === AGENT-25 END === */
+
+/* ================= ROUND2 · AGENT-30 ================= */
+
+/* === AGENT-30 START === */
+/* 30 · движение: только под html[data-mg-anim="on"], с уважением к reduce. */
+
+/* Живая аврора: медленный поворот поверх дрейфа. Индивидуальное свойство
+   rotate не конфликтует с transform-анимацией mg-drift и остаётся
+   compositor-friendly. */
+@keyframes mg30-aurora-turn {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 2.5deg;
+  }
+}
+
+/* Перелив призматической полоски у индикатора выбранного чата. */
+@keyframes mg30-indicator-flow {
+  from {
+    background-position: 50% 0%;
+  }
+  to {
+    background-position: 50% 300%;
+  }
+}
+
+html[data-mg-anim="on"] .mg-ambient::before {
+  animation:
+    mg-drift 72s ease-in-out infinite alternate,
+    mg30-aurora-turn 46s ease-in-out infinite alternate;
+}
+
+html[data-mg-anim="on"] .mg-indicator {
+  animation: mg30-indicator-flow 9s linear infinite;
+}
+
+/* Тактильный отклик: строки и пузыри чуть приподнимаются. */
+html[data-mg-anim="on"] .chatList > .cell {
+  transition:
+    opacity var(--mg-dur-fast) var(--mg-ease-out),
+    translate var(--mg-dur-fast) var(--mg-ease-out),
+    scale var(--mg-dur-fast) var(--mg-ease-out);
+}
+
+html[data-mg-anim="on"] .chatList > .cell:hover {
+  translate: 0 -1px;
+}
+
+html[data-mg-anim="on"] .chatList > .cell:active {
+  translate: 0 1px;
+  scale: 0.995;
+}
+
+html[data-mg-anim="on"] .bubble:hover {
+  translate: 0 -1px;
+}
+
+html[data-mg-anim="on"] :is(.badge, .counter):hover {
+  scale: 1.08;
+}
+
+/* Скелетоны: деликатное дыхание вместо статичных заглушек. */
+html[data-mg-anim="on"] [class*="skeleton"] {
+  animation: mg-skeleton-breathe 1.8s ease-in-out infinite alternate;
+}
+
+/* Композер: мягкий переход свечения при фокусе. */
+html[data-mg-anim="on"] .composer {
+  transition:
+    box-shadow var(--mg-dur-slow) var(--mg-ease-out),
+    background-color var(--mg-dur-slow) var(--mg-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] .mg-ambient::before,
+  html[data-mg-anim="on"] .mg-indicator,
+  html[data-mg-anim="on"] [class*="skeleton"] {
+    animation: none !important;
+  }
+
+  html[data-mg-anim="on"] .chatList > .cell:hover,
+  html[data-mg-anim="on"] .chatList > .cell:active,
+  html[data-mg-anim="on"] .bubble:hover,
+  html[data-mg-anim="on"] :is(.badge, .counter):hover {
+    translate: none;
+    scale: none;
+  }
+}
+/* === AGENT-30 END === */
+
+/* ================= ROUND2 · AGENT-19 ================= */
+
+/* === AGENT-19 START === */
+/* Таббар: пружинистый отклик на нажатие и «зажигание» активного пункта.
+   Только compositor-friendly свойства: scale и opacity. */
+@keyframes mg-tab-pop {
+  from {
+    scale: 0.8;
+    opacity: 0.35;
+  }
+  62% {
+    scale: 1.07;
+    opacity: 1;
+  }
+}
+
+html[data-mg-anim="on"] :is(.tabbar, [class~="tabbar"], [class~="tab-bar"], [class~="bottom-nav"], [role="tablist"]) :is(button, a, [role="tab"], [role="button"]),
+html[data-mg-anim="on"] [role="tab"] {
+  transition:
+    color var(--mg-dur-base, 180ms) var(--mg-ease-out, ease),
+    background-color var(--mg-dur-base, 180ms) var(--mg-ease-out, ease),
+    opacity var(--mg-dur-base, 180ms) var(--mg-ease-out, ease),
+    scale var(--mg-dur-base, 180ms) var(--mg-ease-spring, ease);
+}
+
+/* Нажатие: пункт слегка «проседает» под пальцем. */
+html[data-mg-anim="on"] :is(.tabbar, [class~="tabbar"], [class~="tab-bar"], [class~="bottom-nav"], [role="tablist"]) :is(button, a, [role="tab"], [role="button"]):active,
+html[data-mg-anim="on"] [role="tab"]:active {
+  scale: 0.94;
+}
+
+html[data-mg-anim="on"] :is(.tabbar, [class~="tabbar"], [class~="tab-bar"], [class~="bottom-nav"], [role="tablist"]) :is(button, a, [role="tab"], [role="button"]) :is(svg, img),
+html[data-mg-anim="on"] [role="tab"] :is(svg, img) {
+  transition:
+    scale var(--mg-dur-base, 180ms) var(--mg-ease-spring, ease),
+    opacity var(--mg-dur-base, 180ms) var(--mg-ease-out, ease);
+}
+
+/* Ховер: иконка чуть приподнимается. */
+html[data-mg-anim="on"] :is(.tabbar, [class~="tabbar"], [class~="tab-bar"], [class~="bottom-nav"], [role="tablist"]) :is(button, a, [role="tab"], [role="button"]):hover :is(svg, img),
+html[data-mg-anim="on"] [role="tab"]:hover :is(svg, img) {
+  scale: 1.1;
+}
+
+/* Активация: иконка «вспыхивает» пружиной один раз. */
+html[data-mg-anim="on"] :is(.tabbar, [class~="tabbar"], [class~="tab-bar"], [class~="bottom-nav"], [role="tablist"]) :is(button, a, [role="tab"], [role="button"]):is([aria-selected="true"], [aria-current="page"], [aria-current="true"], .active, [class*="-active"], [class*="_active"]) :is(svg, img),
+html[data-mg-anim="on"] [role="tab"]:is([aria-selected="true"], [aria-current="page"], [aria-current="true"], .active, [class*="-active"], [class*="_active"]) :is(svg, img) {
+  animation: mg-tab-pop var(--mg-dur-slow, 240ms) var(--mg-ease-spring, ease) backwards;
+}
+
+/* Индикатор активного пункта: мягкое проявление с пружиной масштаба. */
+html[data-mg-anim="on"] :is(.tabbar, [class~="tabbar"], [class~="tab-bar"], [class~="bottom-nav"], [role="tablist"]) :is([class*="indicator" i], [class*="Indicator"]) {
+  transition:
+    opacity var(--mg-dur-base, 180ms) var(--mg-ease-out, ease),
+    scale var(--mg-dur-base, 180ms) var(--mg-ease-spring, ease);
+}
+
+/* Выключенные анимации: отклик таббара не остаётся «полуживым». */
+html[data-mg-anim="off"] :is(.tabbar, [class~="tabbar"], [class~="tab-bar"], [class~="bottom-nav"], [role="tablist"]) :is(button, a, [role="tab"], [role="button"], svg, img),
+html[data-mg-anim="off"] [role="tab"] :is(svg, img) {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* «Уменьшить движение»: никаких пружин и вспышек. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] :is(.tabbar, [class~="tabbar"], [class~="tab-bar"], [class~="bottom-nav"], [role="tablist"]) :is(button, a, [role="tab"], [role="button"], svg, img),
+  html[data-mg-anim="on"] [role="tab"] :is(svg, img) {
+    animation: none !important;
+    transition: none !important;
+    scale: 1 !important;
+  }
+}
+/* === AGENT-19 END === */
+
+/* ================= ROUND2 · AGENT-21 ================= */
+
+/* === AGENT-21 START === */
+/* Контакты: мягкий вход строк списка и «пружина» аватарки при наведении.
+   Всё включается только вместе с анимациями расширения; глобальный блок
+   prefers-reduced-motion выше уже гасит движение у таких пользователей. */
+
+html[data-mg-anim="on"] :is(
+    .contactList,
+    .contactsList,
+    .addressBook,
+    [class*="contact-list" i]:not([class*="item" i]),
+    [class*="contacts-list" i]:not([class*="item" i])
+  ) > * {
+  transition:
+    opacity var(--mg-dur-fast, 140ms) var(--mg-ease-out, ease-out),
+    translate var(--mg-dur-fast, 140ms) var(--mg-ease-out, ease-out);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+html[data-mg-anim="on"] :is(
+    .contact,
+    .contactRow,
+    .contact-row,
+    .contactItem,
+    .contact-item,
+    [class*="contact-cell" i],
+    [class*="contactCell"]
+  ) :is(.avatarImage, .avatar img) {
+  transition: scale var(--mg-dur-base, 180ms) var(--mg-ease-spring, ease);
+}
+
+html[data-mg-anim="on"] :is(
+    .contact,
+    .contactRow,
+    .contact-row,
+    .contactItem,
+    .contact-item,
+    [class*="contact-cell" i],
+    [class*="contactCell"]
+  ):hover :is(.avatarImage, .avatar img) {
+  scale: 1.06;
+}
+
+html[data-mg-anim="on"] :is(
+    .contact,
+    .contactRow,
+    .contact-row,
+    .contactItem,
+    .contact-item,
+    [class*="contact-cell" i],
+    [class*="contactCell"]
+  ):active :is(.avatarImage, .avatar img) {
+  scale: 0.94;
+}
+/* === AGENT-21 END === */
+
+/* ================= ROUND2 · AGENT-22 ================= */
+
+/* === AGENT-22 START === */
+/* ============================================================================
+   Звонки: вход экрана, появление истории, «дыхание» входящего и тактильность.
+   Только opacity/scale/translate; всё включается лишь под data-mg-anim="on".
+   ============================================================================ */
+
+/* --- Вход экрана / оверлея звонка --- */
+@keyframes mg-call-screen-in {
+  from {
+    opacity: 0;
+    scale: 0.985;
+  }
+}
+
+html[data-mg-anim="on"] :is(
+    [class*="callScreen" i],
+    [class*="callOverlay" i],
+    [class*="callModal" i],
+    [class*="incomingCall" i],
+    [class*="callIncoming" i]
+  ) {
+  animation: mg-call-screen-in var(--mg-dur-slow) var(--mg-ease-out) backwards;
+}
+
+/* --- История звонков: вход строк один раз, без «волны» --- */
+html[data-mg-anim="on"] :is(
+    [class*="callItem" i],
+    [class*="callRow" i],
+    [class*="callCell" i],
+    [class*="callCard" i],
+    [class*="callEntry" i]
+  ) {
+  transition:
+    opacity var(--mg-dur-fast) var(--mg-ease-out),
+    translate var(--mg-dur-fast) var(--mg-ease-out);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+/* --- Входящий звонок: мягкое «дыхание» аватара --- */
+@keyframes mg-call-breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.045;
+  }
+}
+
+html[data-mg-anim="on"] :is(
+    [class*="incomingCall" i],
+    [class*="callIncoming" i],
+    [class*="callRinging" i],
+    [class*="ringing" i][class*="call" i]
+  ) .avatar {
+  animation: mg-call-breathe 2.6s ease-in-out infinite;
+}
+
+/* --- Кнопки: пружинистые иконки --- */
+html[data-mg-anim="on"] :is(button, a, [role="button"]):is(
+    [class*="callButton" i],
+    [class*="callAction" i],
+    [class*="callControl" i],
+    [class*="callMute" i],
+    [class*="callCamera" i],
+    [class*="callSpeaker" i]
+  ) :is(svg, img),
+html[data-mg-anim="on"] :is(
+    [class*="callControls" i],
+    [class*="callControlBar" i],
+    [class*="callToolbar" i]
+  ) :is(button, a, [role="button"]) :is(svg, img) {
+  transition: scale var(--mg-dur-base) var(--mg-ease-spring);
+}
+
+html[data-mg-anim="on"] :is(button, a, [role="button"]):is(
+    [class*="callButton" i],
+    [class*="callAction" i],
+    [class*="callControl" i],
+    [class*="callMute" i],
+    [class*="callCamera" i],
+    [class*="callSpeaker" i]
+  ):hover :is(svg, img),
+html[data-mg-anim="on"] :is(
+    [class*="callControls" i],
+    [class*="callControlBar" i],
+    [class*="callToolbar" i]
+  ) :is(button, a, [role="button"]):hover :is(svg, img) {
+  scale: 1.08;
+}
+
+html[data-mg-anim="on"] :is(button, a, [role="button"]):is(
+    [class*="callButton" i],
+    [class*="callAction" i],
+    [class*="callControl" i],
+    [class*="callMute" i],
+    [class*="callCamera" i],
+    [class*="callSpeaker" i]
+  ):active :is(svg, img),
+html[data-mg-anim="on"] :is(
+    [class*="callControls" i],
+    [class*="callControlBar" i],
+    [class*="callToolbar" i]
+  ) :is(button, a, [role="button"]):active :is(svg, img) {
+  scale: 0.92;
+}
+
+/* --- Явное отключение движения --- */
+html[data-mg-anim="off"] :is(
+    [class*="callScreen" i],
+    [class*="callOverlay" i],
+    [class*="callModal" i],
+    [class*="incomingCall" i],
+    [class*="callIncoming" i]
+  ),
+html[data-mg-anim="off"] :is(
+    [class*="incomingCall" i],
+    [class*="callIncoming" i],
+    [class*="callRinging" i],
+    [class*="ringing" i][class*="call" i]
+  ) .avatar {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] :is(
+      [class*="callScreen" i],
+      [class*="callOverlay" i],
+      [class*="callModal" i],
+      [class*="incomingCall" i],
+      [class*="callIncoming" i]
+    ),
+  html[data-mg-anim="on"] :is(
+      [class*="incomingCall" i],
+      [class*="callIncoming" i],
+      [class*="callRinging" i],
+      [class*="ringing" i][class*="call" i]
+    ) .avatar {
+    animation: none !important;
+  }
+}
+/* === AGENT-22 END === */
+
+/* ================= ROUND2 · AGENT-23 ================= */
+
+/* === AGENT-23 START === */
+/* ==========================================================================
+   AGENT-23 · движение на экранах каналов и форума
+   Спокойные одноразовые входы и микро-отклики. Только opacity, translate и
+   scale; всё включается под html[data-mg-anim="on"] и глохнет при
+   prefers-reduced-motion или выключенных анимациях.
+   ========================================================================== */
+
+@keyframes mg-reaction-pop {
+  0% {
+    scale: 0.85;
+  }
+  60% {
+    scale: 1.06;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+/* Шапка канала и форума: мягкое проявление без сдвига раскладки. */
+html[data-mg-anim="on"] :is(
+    [class*="channel" i][class*="header" i],
+    [class*="forum" i][class*="header" i],
+    [class*="channelHeader" i]
+  ) {
+  transition:
+    opacity var(--mg-dur-base, 180ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    translate var(--mg-dur-base, 180ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+/* Список тем: карточки входят один раз, без каскадной «волны». */
+html[data-mg-anim="on"] :is(
+    [class*="topic" i][class*="item" i],
+    [class*="topic" i][class*="row" i],
+    [class*="topic" i][class*="card" i]
+  ) {
+  transition:
+    opacity var(--mg-dur-fast, 140ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    translate var(--mg-dur-fast, 140ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+/* Аватар канала: единственный hover-эффект шапки — масштаб картинки. */
+html[data-mg-anim="on"] :is([class*="channel" i]) :is(.avatarImage, [class*="avatar" i] img) {
+  transition: scale var(--mg-dur-base, 180ms) var(--mg-ease-spring, cubic-bezier(0.34, 1.3, 0.64, 1));
+}
+
+html[data-mg-anim="on"] :is([class*="channel" i]) :is(
+    [class*="header" i],
+    [class*="topbar" i]
+  ):hover :is(.avatarImage, [class*="avatar" i] img) {
+  scale: 1.04;
+}
+
+/* Реакции: пружинистый отклик при выборе. */
+html[data-mg-anim="on"] :is([class*="reaction" i]) {
+  transition: scale var(--mg-dur-fast, 140ms) var(--mg-ease-spring, cubic-bezier(0.34, 1.3, 0.64, 1));
+}
+
+html[data-mg-anim="on"] :is([class*="reaction" i]):active {
+  scale: 0.92;
+}
+
+html[data-mg-anim="on"] :is([class*="reaction" i]):is(
+    [aria-pressed="true"],
+    [aria-checked="true"],
+    [class*="active" i]
+  ) {
+  animation: mg-reaction-pop var(--mg-dur-base, 180ms) var(--mg-ease-spring, cubic-bezier(0.34, 1.3, 0.64, 1));
+}
+
+/* Кнопки подписки и создания темы: лёгкая пружина. */
+html[data-mg-anim="on"] :is(
+    [class*="subscribe" i],
+    [class*="newTopic" i],
+    [class*="topic" i][class*="create" i]
+  ) {
+  transition:
+    scale var(--mg-dur-base, 180ms) var(--mg-ease-spring, cubic-bezier(0.34, 1.3, 0.64, 1)),
+    filter var(--mg-dur-base, 180ms) ease;
+}
+
+html[data-mg-anim="on"] :is(
+    [class*="subscribe" i],
+    [class*="newTopic" i],
+    [class*="topic" i][class*="create" i]
+  ):active {
+  scale: 0.96;
+}
+
+/* Заливка результатов опроса: мягкое появление слева. */
+html[data-mg-anim="on"] :is([class*="poll" i]) :is(
+    [class*="bar" i],
+    [class*="progress" i],
+    [class*="fill" i]
+  ) {
+  transition:
+    opacity var(--mg-dur-base, 180ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    translate var(--mg-dur-base, 180ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+
+  @starting-style {
+    opacity: 0;
+    translate: -4px 0;
+  }
+}
+
+/* Анимации выключены тумблером: гасим только наши эффекты. */
+html[data-mg-anim="off"] :is(
+    [class*="channel" i][class*="header" i],
+    [class*="forum" i][class*="header" i],
+    [class*="topic" i][class*="item" i],
+    [class*="reaction" i]
+  ) {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Уважение к «уменьшить движение»: наши входы и пружины глохнут. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] :is(
+      [class*="channel" i][class*="header" i],
+      [class*="forum" i][class*="header" i],
+      [class*="topic" i][class*="item" i],
+      [class*="topic" i][class*="row" i],
+      [class*="reaction" i],
+      [class*="poll" i] :is([class*="bar" i], [class*="progress" i], [class*="fill" i])
+    ) {
+    animation: none !important;
+    transition: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+}
+/* === AGENT-23 END === */
+
+/* ================= ROUND2 · AGENT-17 ================= */
+
+/* === AGENT-17 START === */
+/* Зона 17 · счётчики и бейджи: та же гигиена движения, но для всех
+   классов-капель (counter/badge любого вида). Одноразовый вход через
+   @starting-style и короткая пружина при ховере строки чата. */
+html[data-mg-anim="on"] :is([class*="counter"], [class*="badge"]) {
+  transition:
+    opacity var(--mg-dur-fast) ease-out,
+    scale var(--mg-dur-fast) var(--mg-ease-spring);
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.72;
+  }
+}
+
+html[data-mg-anim="on"] .cell:hover :is(.badge, .counter) {
+  scale: 1.06;
+}
+
+html[data-mg-anim="on"] .cell:active :is(.badge, .counter) {
+  scale: 0.97;
+}
+/* === AGENT-17 END === */
+
+/* ================= ROUND2 · AGENT-15 ================= */
+
+/* === AGENT-15 START === */
+/* Тултипы и поповеры: короткое появление без перелёта.
+   Только opacity/translate/scale; включается вместе с анимациями
+   и уважает системное «уменьшить движение». */
+
+@keyframes mg-tip-in {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+    scale: 0.97;
+  }
+}
+
+@keyframes mg-pop-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+    scale: 0.985;
+  }
+}
+
+html[data-mg-anim="on"] :is(
+    [role="tooltip"],
+    .tooltip,
+    [data-tooltip-content],
+    [class*="tooltip" i][class*="content" i],
+    [class*="tooltip" i][class*="bubble" i],
+    [class*="tooltip" i][class*="surface" i]
+  ) {
+  animation: mg-tip-in 150ms var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+}
+
+html[data-mg-anim="on"] :is(
+    [popover],
+    [data-popper-placement]:not([role="tooltip"]):not([class*="tooltip" i]),
+    [role="listbox"],
+    [role="menu"]:not(.menu),
+    [class*="popover" i]:not([class*="tooltip" i]):not([class*="arrow" i]):not([class*="caret" i]):not([class*="text" i]):not([class*="label" i]):not([class*="title" i]):not([class*="icon" i]),
+    [class*="popper" i]:not([class*="tooltip" i]):not([class*="arrow" i]):not([class*="caret" i]):not([class*="text" i]):not([class*="label" i]):not([class*="title" i]):not([class*="icon" i]),
+    [class*="popup" i]:not(.menu):not([class*="overlay" i]):not([class*="backdrop" i]):not([class*="arrow" i]):not([class*="caret" i]):not([class*="text" i]):not([class*="label" i]):not([class*="title" i]):not([class*="icon" i])
+  ) {
+  animation: mg-pop-in 180ms var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] :is(
+      [role="tooltip"],
+      .tooltip,
+      [data-tooltip-content],
+      [popover],
+      [data-popper-placement],
+      [role="listbox"],
+      [role="menu"]:not(.menu),
+      [class*="tooltip" i],
+      [class*="popover" i],
+      [class*="popper" i],
+      [class*="popup" i]
+    ) {
+    animation: none !important;
+  }
+}
+/* === AGENT-15 END === */
+
+/* ================= ROUND2 · AGENT-14 ================= */
+
+/* === AGENT-14 START === */
+/* Модалки и диалоги: мягкое «оседание» содержимого и отклик кнопок. */
+
+@keyframes mg-dialog-settle {
+  from {
+    opacity: 0;
+    scale: 0.972;
+    translate: 0 10px;
+  }
+}
+
+@keyframes mg-dialog-actions-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+/* Внутренняя карточка/контент диалога появляется глубже, чем сам оверлей. */
+html[data-mg-anim="on"] :is(.modal, [role="dialog"], dialog[open]) > :is(
+    [class*="content" i],
+    [class*="dialog" i],
+    [role="document"]
+  ) {
+  animation: mg-dialog-settle var(--mg-dur-slow, 240ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+}
+
+/* Подвал и действия догоняют контент коротким каскадом. */
+html[data-mg-anim="on"] :is(.modal, [role="dialog"], dialog[open]) :is(
+    [class*="footer" i],
+    [class*="actions" i]
+  ) {
+  animation: mg-dialog-actions-in var(--mg-dur-base, 180ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) 60ms backwards;
+}
+
+/* Кнопки диалога: микроподъём при ховере и мягкое нажатие. */
+html[data-mg-anim="on"] :is(.modal, [role="dialog"], dialog[open]) :is(button, [role="button"]) {
+  transition:
+    translate var(--mg-dur-fast, 140ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    scale var(--mg-dur-fast, 140ms) var(--mg-ease-spring, cubic-bezier(0.34, 1.3, 0.64, 1));
+}
+
+html[data-mg-anim="on"] :is(.modal, [role="dialog"], dialog[open]) :is(button, [role="button"]):hover {
+  translate: 0 -1px;
+}
+
+html[data-mg-anim="on"] :is(.modal, [role="dialog"], dialog[open]) :is(button, [role="button"]):active {
+  translate: 0 0;
+  scale: 0.98;
+}
+
+/* Анимации выключены тумблером: гасим только свои появления. */
+html[data-mg-anim="off"] :is(.modal, [role="dialog"], dialog[open]) > :is(
+    [class*="content" i],
+    [class*="dialog" i],
+    [role="document"]
+  ),
+html[data-mg-anim="off"] :is(.modal, [role="dialog"], dialog[open]) :is(
+    [class*="footer" i],
+    [class*="actions" i]
+  ) {
+  animation: none !important;
+}
+
+/* Система просит меньше движения: без сдвигов кнопок. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] :is(.modal, [role="dialog"], dialog[open]) :is(button, [role="button"]):hover,
+  html[data-mg-anim="on"] :is(.modal, [role="dialog"], dialog[open]) :is(button, [role="button"]):active {
+    translate: none;
+    scale: none;
+  }
+}
+/* === AGENT-14 END === */
+
+/* ================= ROUND2 · AGENT-13 ================= */
+
+/* === AGENT-13 START === */
+/* Пункты контекстного меню: мягкий переход подсветки при ховере и фокусе.
+   Работает только при включённых анимациях; reduced-motion гасится
+   глобальным блоком выше (html[data-mg-anim="on"] *). */
+html[data-mg-anim="on"] .menu :is(
+  button,
+  a,
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [role="menuitemcheckbox"],
+  [role="option"],
+  [tabindex]:not([tabindex="-1"]):not([role="menu"]):not([role="listbox"]),
+  [class*="menu-item" i],
+  [class*="menuitem" i],
+  [class*="menu__item" i]
+):not(input, textarea, [class*="items" i]) {
+  transition:
+    background-color 140ms var(--mg-ease-out, ease),
+    box-shadow 140ms var(--mg-ease-out, ease),
+    color 140ms var(--mg-ease-out, ease),
+    text-shadow 140ms var(--mg-ease-out, ease);
+}
+
+/* Смена состава меню (пункты появляются/пропадают): только проявление,
+   без сдвига и без перезапуска каскада при обновлении текста. */
+html[data-mg-anim="on"] .menu :is(
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [role="menuitemcheckbox"],
+  [role="option"]
+) {
+  transition:
+    opacity var(--mg-dur-fast, 140ms) var(--mg-ease-out, ease),
+    background-color 140ms var(--mg-ease-out, ease),
+    box-shadow 140ms var(--mg-ease-out, ease),
+    color 140ms var(--mg-ease-out, ease),
+    text-shadow 140ms var(--mg-ease-out, ease);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+/* === AGENT-13 END === */
+
+/* ================= ROUND2 · AGENT-12 ================= */
+
+/* === AGENT-12 START === */
+/* ==========================================================================
+   Панель эмодзи и стикеров · движение
+   Только compositor-friendly свойства: opacity, translate, scale.
+   ========================================================================== */
+
+@keyframes mg-emoji-panel-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+    scale: 0.985;
+  }
+}
+
+/* Панель появляется мягко, как поповер из-под композера. */
+html[data-mg-anim="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+):not(:is(button, [role="button"], [class*="item" i], [class*="button" i], img, svg)) {
+  animation: mg-emoji-panel-in var(--mg-dur-base, 180ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+}
+
+/* Ячейки эмодзи и стикеров: тактильный отклик без перерисовки. */
+html[data-mg-anim="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+) :is(
+  button,
+  [role="button"],
+  [role="option"],
+  [role="tab"],
+  [role="menuitem"],
+  [class*="emoji" i][class*="item" i],
+  [class*="sticker" i][class*="item" i],
+  .emoji,
+  .sticker
+) {
+  transition:
+    scale var(--mg-dur-fast, 140ms) var(--mg-ease-spring, cubic-bezier(0.34, 1.3, 0.64, 1)),
+    opacity var(--mg-dur-fast, 140ms) ease-out;
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+html[data-mg-anim="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+) :is(
+  button,
+  [role="button"],
+  [role="option"],
+  [role="tab"],
+  [role="menuitem"],
+  [class*="emoji" i][class*="item" i],
+  [class*="sticker" i][class*="item" i],
+  .emoji,
+  .sticker
+):hover {
+  scale: 1.06;
+}
+
+html[data-mg-anim="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+) :is(
+  button,
+  [role="button"],
+  [role="option"],
+  [role="tab"],
+  [role="menuitem"],
+  [class*="emoji" i][class*="item" i],
+  [class*="sticker" i][class*="item" i],
+  .emoji,
+  .sticker
+):active {
+  scale: 0.92;
+}
+
+/* Вкладки категорий: более сдержанный масштаб, чем у ячеек. */
+html[data-mg-anim="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+) :is(
+  [role="tab"],
+  [class*="emoji" i][class*="tab" i],
+  [class*="sticker" i][class*="tab" i]
+):hover {
+  scale: 1.04;
+}
+
+html[data-mg-anim="on"] :is(
+  [class*="emoji" i][class*="panel" i],
+  [class*="emoji" i][class*="picker" i],
+  [class*="emoji" i][class*="popup" i],
+  [class*="sticker" i][class*="panel" i],
+  [class*="sticker" i][class*="picker" i],
+  [class*="sticker" i][class*="popup" i]
+) :is(
+  [role="tab"],
+  [class*="emoji" i][class*="tab" i],
+  [class*="sticker" i][class*="tab" i]
+):active {
+  scale: 0.94;
+}
+
+/* Уважение к «уменьшить движение». */
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] :is(
+    [class*="emoji" i][class*="panel" i],
+    [class*="emoji" i][class*="picker" i],
+    [class*="emoji" i][class*="popup" i],
+    [class*="sticker" i][class*="panel" i],
+    [class*="sticker" i][class*="picker" i],
+    [class*="sticker" i][class*="popup" i]
+  ) {
+    animation: none !important;
+  }
+
+  html[data-mg-anim="on"] :is(
+    [class*="emoji" i][class*="panel" i],
+    [class*="emoji" i][class*="picker" i],
+    [class*="emoji" i][class*="popup" i],
+    [class*="sticker" i][class*="panel" i],
+    [class*="sticker" i][class*="picker" i],
+    [class*="sticker" i][class*="popup" i]
+  ) :is(
+    button,
+    [role="button"],
+    [role="option"],
+    [role="tab"],
+    [role="menuitem"],
+    [class*="emoji" i][class*="item" i],
+    [class*="sticker" i][class*="item" i],
+    .emoji,
+    .sticker
+  ) {
+    transition: none !important;
+    scale: none !important;
+  }
+}
+/* === AGENT-12 END === */
+
+/* ================= ROUND2 · AGENT-11 ================= */
+
+/* === AGENT-11 START === */
+/* --------------------------------------------------------------------------
+   agent-11 · Кнопки действий композера: тактильный отклик.
+   Только scale/color/opacity: ничего не переставляет и не меняет размеров.
+   -------------------------------------------------------------------------- */
+
+html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])) {
+  transition:
+    color 160ms ease,
+    opacity 160ms ease,
+    scale 120ms cubic-bezier(0.34, 1.3, 0.64, 1) !important;
+}
+
+/* Нажатие: кнопка мягко «продавливается» без изменения лэйаута. */
+html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])):active {
+  scale: 0.92;
+}
+
+/* Иконка: отклик на ховер и нажатие внутри кнопки. */
+html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"]):hover :is(svg, img) {
+  scale: 1.08;
+}
+
+html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"]):active :is(svg, img) {
+  scale: 0.88;
+}
+
+/* Микрофон в записи: спокойная пульсация масштаба. */
+@keyframes mg-composer-rec-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.06;
+  }
+}
+
+html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"]):is(
+  [class*="mic" i],
+  [class*="voice" i],
+  [aria-label*="микро" i],
+  [aria-label*="mic" i],
+  [aria-label*="голос" i]
+):is(
+  [class*="recording" i],
+  [data-recording="true"],
+  [data-state*="record" i],
+  [aria-pressed="true"]
+) {
+  animation: mg-composer-rec-pulse 1.6s ease-in-out infinite;
+}
+
+/* Выключенные анимации: никаких переходов и пульса. */
+html[data-mg-anim="off"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])) {
+  animation: none;
+  transition: none;
+}
+
+/* Уважение к «уменьшить движение». */
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* === AGENT-11 END === */
+
+/* ================= ROUND2 · AGENT-10 ================= */
+
+/* === AGENT-10 START === */
+/* Композер: мягкое отступание плейсхолдера при фокусе ввода. */
+html[data-mg-anim="on"] .composer :is(input, textarea)::placeholder {
+  transition: opacity 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] .composer :is(input, textarea)::placeholder {
+    transition: none !important;
+  }
+}
+/* === AGENT-10 END === */
+
+/* ================= ROUND2 · AGENT-05 ================= */
+
+/* === AGENT-05 START === */
+/* Поиск: иконка мягко доворачивается при фокусе (scale уже анимируется выше). */
+html[data-mg-anim="on"] .search > :is(svg, img) {
+  transition:
+    scale var(--mg-dur-base) var(--mg-ease-spring),
+    rotate var(--mg-dur-base) var(--mg-ease-out);
+}
+
+html[data-mg-anim="on"] .search:focus-within > :is(svg, img) {
+  rotate: -8deg;
+}
+
+html[data-mg-anim="off"] .search > :is(svg, img) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] .search:focus-within > :is(svg, img) {
+    rotate: 0deg;
+  }
+}
+/* === AGENT-05 END === */
+
+/* ================= ROUND2 · AGENT-06 ================= */
+
+/* === AGENT-06 START === */
+/* Сообщения: направленный вход пузырей и мягкое появление капсул.
+   Только opacity/translate; отключается вместе с анимациями, а
+   prefers-reduced-motion гасит длительности глобальным правилом выше. */
+html[data-mg-anim="on"] .bubble:is(
+    .bubble--out, .bubble--own, .bubble--mine,
+    [class*="out" i], [class*="own" i], [class*="mine" i]
+  ) {
+  @starting-style {
+    translate: 6px 6px;
+  }
+}
+
+html[data-mg-anim="on"] .messages :is(
+    .day, .date, .system-message, .systemMessage,
+    .bubble--system, .bubble-system, .capsule
+  ) {
+  transition:
+    opacity var(--mg-dur-base, 180ms) var(--mg-ease-out, ease-out),
+    translate var(--mg-dur-base, 180ms) var(--mg-ease-out, ease-out);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+
+html[data-mg-anim="off"] .messages :is(
+    .day, .date, .system-message, .systemMessage,
+    .bubble--system, .bubble-system, .capsule
+  ) {
+  transition: none;
+}
+/* === AGENT-06 END === */
+
+/* ================= ROUND2 · AGENT-08 ================= */
+
+/* === AGENT-08 START === */
+/* --------------------------------------------------------------------------
+   Вложения: мягкое появление, тактильный ховер медиа, «поп» стикера и
+   пульс волны только у играющего голосового. Всё под data-mg-anim="on".
+   -------------------------------------------------------------------------- */
+
+@keyframes mg-attach-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+    scale: 0.985;
+  }
+}
+
+@keyframes mg-sticker-pop {
+  from {
+    opacity: 0;
+    scale: 0.84;
+  }
+  70% {
+    scale: 1.035;
+  }
+}
+
+@keyframes mg-voice-level {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Появление вложений в ленте: один короткий вход без «волны». */
+html[data-mg-anim="on"] .messages :is([class*="attach" i], [class*="media" i], [class*="gallery" i], [class*="file" i], [class*="document" i]) {
+  animation: mg-attach-in var(--mg-dur-base) var(--mg-ease-out) backwards;
+}
+
+/* Медиа: тактильный масштаб при наведении и нажатии. */
+html[data-mg-anim="on"] .messages :is([class*="media" i], [class*="image" i], [class*="photo" i], [class*="video" i], [class*="attach" i]) :is(img, video) {
+  transition:
+    scale var(--mg-dur-base) var(--mg-ease-spring),
+    opacity var(--mg-dur-fast) var(--mg-ease-out);
+}
+
+html[data-mg-anim="on"] .messages :is([class*="media" i], [class*="image" i], [class*="photo" i], [class*="video" i], [class*="attach" i]) :is(img, video):hover {
+  scale: 1.02;
+}
+
+html[data-mg-anim="on"] .messages :is([class*="media" i], [class*="image" i], [class*="photo" i], [class*="video" i], [class*="attach" i]) :is(img, video):active {
+  scale: 0.985;
+}
+
+/* Стикер: короткий «поп» при появлении и отклик на ховер. */
+html[data-mg-anim="on"] .messages :is([class*="sticker" i]) :is(img, video),
+html[data-mg-anim="on"] .messages :is(img, video)[class*="sticker" i] {
+  transition: scale var(--mg-dur-base) var(--mg-ease-spring);
+  animation: mg-sticker-pop var(--mg-dur-slow) var(--mg-ease-spring) backwards;
+}
+
+html[data-mg-anim="on"] .messages :is([class*="sticker" i]):hover :is(img, video) {
+  scale: 1.04;
+}
+
+/* Волна голосового пульсирует только во время проигрывания. */
+html[data-mg-anim="on"] .messages :is([class*="voice" i], [class*="audio" i]):is([class*="playing" i], [class*="active" i], [data-playing="true"]) :is([class*="wave" i], [class*="bar" i]) > :is(span, i, b) {
+  animation: mg-voice-level 0.9s ease-in-out infinite alternate;
+}
+
+/* Анимации выключены тумблером: никакого движения у вложений. */
+html[data-mg-anim="off"] .messages :is([class*="attach" i], [class*="media" i], [class*="sticker" i], [class*="voice" i], [class*="file" i]),
+html[data-mg-anim="off"] .messages :is([class*="attach" i], [class*="media" i], [class*="sticker" i], [class*="voice" i], [class*="file" i]) * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .messages :is([class*="attach" i], [class*="media" i], [class*="sticker" i], [class*="voice" i], [class*="file" i]),
+  .messages :is([class*="attach" i], [class*="media" i], [class*="sticker" i], [class*="voice" i], [class*="file" i]) * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* === AGENT-08 END === */
+
+/* ================= ROUND2 · AGENT-03 ================= */
+
+/* === AGENT-03 START === */
+/* Hover строки списка: плавно меняется только цвет поверхности.
+   Тени и размытие не анимируются - состояние меняется за один кадр, поэтому
+   при движении курсора по списку нет непрерывной перерисовки.
+   Вход строки (opacity/translate из @starting-style) сохранён. */
+html[data-mg-anim="on"] .chatList > .cell {
+  transition:
+    opacity var(--mg-dur-fast, 140ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    translate var(--mg-dur-fast, 140ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--mg-row-dur, 150ms) var(--mg-row-ease, ease);
+}
+
+/* Тач-экраны: hover не залипает - оставляем только вход строки. */
+@media (hover: none) {
+  html[data-mg-anim="on"] .chatList > .cell {
+    transition:
+      opacity var(--mg-dur-fast, 140ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+      translate var(--mg-dur-fast, 140ms) var(--mg-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+}
+/* === AGENT-03 END === */
+
+/* ================= ROUND2 · AGENT-02 ================= */
+
+/* === AGENT-02 START === */
+/* Навигация: деликатный отклик иконок. Только compositor-friendly свойства. */
+html[data-mg-anim="on"] .navigation :is(svg, img) {
+  transition:
+    opacity 140ms ease-out,
+    scale 180ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] .navigation :is(svg, img) {
+    transition: none !important;
+  }
+}
+/* === AGENT-02 END === */
+
+/* ================= ROUND2 · AGENT-01 ================= */
+
+/* === AGENT-01 START === */
+/* Раунд 2 · рейл: мягкие переходы состояний-пилюль и лёгкая тактильность. */
+
+html[data-mg-anim="on"] .navigation :is(button, a, [role="button"], [role="tab"]) {
+  transition:
+    background-color 180ms ease,
+    color 160ms ease,
+    box-shadow 220ms ease,
+    translate 160ms ease,
+    scale 160ms ease;
+}
+
+html[data-mg-anim="on"] .navigation :is(button, a, [role="button"], [role="tab"]):not(:disabled):hover {
+  translate: 0 -1px;
+  scale: 1.02;
+}
+
+html[data-mg-anim="on"] .navigation :is(button, a, [role="button"], [role="tab"]):not(:disabled):active {
+  translate: 0 0;
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] .navigation :is(button, a, [role="button"], [role="tab"]):not(:disabled):hover,
+  html[data-mg-anim="on"] .navigation :is(button, a, [role="button"], [role="tab"]):not(:disabled):active {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+/* === AGENT-01 END === */
+
+/* ================= ROUND2 · AGENT-26 ================= */
+
+/* === AGENT-26 START === */
+
+/* --------------------------------------------------------------------------
+   Входы v2: replay-safe через @starting-style + transition.
+   Никаких новых @keyframes: @starting-style применяется только при первом
+   появлении узла (или смене display), а не при обновлении текста, класса
+   или пересортировке. Анимируются только opacity / translate / scale.
+   Правила ниже сознательно перекрывают прежние keyframe-входы меню и
+   модалки: те же эффекты, но без перезапуска анимации.
+   -------------------------------------------------------------------------- */
+
+/* ---------- меню: вход контейнера ---------- */
+
+html[data-mg-anim="on"] .menu,
+html[data-mg-anim="on"] [role="menu"] {
+  animation: none;
+  transition:
+    opacity var(--mg-enter-fast, 150ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    translate var(--mg-enter-fast, 150ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    scale var(--mg-enter-fast, 150ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1));
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--mg-enter-shift, 4px));
+    scale: 0.985;
+  }
+}
+
+/* Пункты меню больше не несут собственных keyframes: каскад заменён
+   единым входом контейнера, hover-переходы приложения не перетираются. */
+html[data-mg-anim="on"] .menu > * {
+  animation: none;
+}
+
+/* ---------- модалки и диалоги ---------- */
+
+html[data-mg-anim="on"] .modal,
+html[data-mg-anim="on"] :is([role="dialog"], [role="alertdialog"]) {
+  animation: none;
+  transition:
+    opacity var(--mg-enter-slow, 260ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    translate var(--mg-enter-slow, 260ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    scale var(--mg-enter-slow, 260ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1));
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 var(--mg-enter-shift, 4px);
+    scale: 0.99;
+  }
+}
+
+/* ---------- попики, дропдауны, поповеры ---------- */
+
+html[data-mg-anim="on"] :is(.popup, .dropdown, .contextMenu, [popover]) {
+  transition:
+    opacity var(--mg-enter-fast, 150ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    translate var(--mg-enter-fast, 150ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    scale var(--mg-enter-fast, 150ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1));
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 -3px;
+    scale: 0.985;
+  }
+}
+
+/* ---------- тултипы ---------- */
+
+html[data-mg-anim="on"] :is(.tooltip, [role="tooltip"]) {
+  transition:
+    opacity var(--mg-enter-fast, 150ms) var(--mg-enter-ease-soft, cubic-bezier(0.4, 0, 0.2, 1)),
+    translate var(--mg-enter-fast, 150ms) var(--mg-enter-ease-soft, cubic-bezier(0.4, 0, 0.2, 1)),
+    scale var(--mg-enter-fast, 150ms) var(--mg-enter-ease-soft, cubic-bezier(0.4, 0, 0.2, 1));
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 2px;
+    scale: 0.98;
+  }
+}
+
+/* ---------- тосты и снекбары ---------- */
+
+html[data-mg-anim="on"] :is(.toast, .snackbar, [class*="toast"], [class*="snackbar"]) {
+  transition:
+    opacity var(--mg-enter-base, 200ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    translate var(--mg-enter-base, 200ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    scale var(--mg-enter-base, 200ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1));
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 6px;
+    scale: 0.985;
+  }
+}
+
+/* ---------- подложки оверлеев: только мягкое проявление ---------- */
+
+html[data-mg-anim="on"] :is(.overlay, .backdrop, .modal-overlay, .modal-backdrop) {
+  transition:
+    opacity var(--mg-enter-base, 200ms) var(--mg-enter-ease-soft, cubic-bezier(0.4, 0, 0.2, 1));
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* ---------- системные сообщения и разделители дат ---------- */
+
+html[data-mg-anim="on"] .messages :is(.day, .date, .system-message, .systemMessage, .bubble--system, .bubble-system) {
+  transition:
+    opacity var(--mg-enter-base, 200ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    translate var(--mg-enter-base, 200ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1));
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 2px;
+  }
+}
+
+/* ---------- чипсы и капсулы фильтров ---------- */
+
+html[data-mg-anim="on"] .chips > * {
+  transition:
+    opacity var(--mg-enter-fast, 150ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    scale var(--mg-enter-fast, 150ms) var(--mg-enter-ease, cubic-bezier(0.22, 1, 0.36, 1));
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* ---------- анимации выключены тумблером: входы мгновенные ---------- */
+
+html[data-mg-anim="off"] :is(
+    .menu,
+    [role="menu"],
+    .modal,
+    [role="dialog"],
+    [role="alertdialog"],
+    .popup,
+    .dropdown,
+    .contextMenu,
+    [popover],
+    .tooltip,
+    [role="tooltip"],
+    .toast,
+    .snackbar,
+    .overlay,
+    .backdrop,
+    .modal-overlay,
+    .modal-backdrop
+  ) {
+  transition: none !important;
+}
+
+html[data-mg-anim="off"] .chips > * {
+  transition: none !important;
+}
+
+/* prefers-reduced-motion: общее правило выше (§9) уже гасит длительности
+   для всего поддерева html[data-mg-anim="on"]; здесь дополнительно
+   фиксируем нулевые задержки для новых входов. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-mg-anim="on"] :is(
+      .menu,
+      [role="menu"],
+      .modal,
+      [role="dialog"],
+      [role="alertdialog"],
+      .popup,
+      .dropdown,
+      .contextMenu,
+      [popover],
+      .tooltip,
+      [role="tooltip"],
+      .toast,
+      .snackbar,
+      .overlay,
+      .backdrop,
+      .modal-overlay,
+      .modal-backdrop
+    ),
+  html[data-mg-anim="on"] .messages :is(.day, .date, .system-message, .systemMessage, .bubble--system, .bubble-system),
+  html[data-mg-anim="on"] .chips > * {
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* === AGENT-26 END === */
+
+/* ================= ROUND2 · AGENT-27 ================= */
+
+/* === AGENT-27 START === */
+
+/* ==========================================================================
+   Микро-движение: ховеры, нажатия и отклик (agent-27)
+   Один язык движения для интерактивных элементов:
+   • hover приподнимает цель на 1–2px или пружинит иконку;
+   • press мягко «сплющивает» её через scale;
+   • активные и фокусные состояния получают тот же пружинный отклик.
+   Только compositor-friendly свойства: translate, scale, rotate, opacity.
+   Всё выключено при data-mg-anim="off"; prefers-reduced-motion гасит
+   длительности глобальным правилом выше.
+   ========================================================================== */
+
+/* ---------- строки чатов: подъём на ховере и мягкое сжатие при нажатии ---------- */
+
+html[data-mg-anim="on"] .chatList > .cell {
+  transition:
+    opacity var(--mg-dur-fast) var(--mg-ease-out),
+    translate var(--mg-dur-base) var(--mg-ease-out),
+    scale var(--mg-dur-fast) var(--mg-ease-out);
+}
+
+@media (hover: hover) {
+  html[data-mg-anim="on"] .chatList > .cell:hover {
+    translate: 0 -1px;
+  }
+}
+
+html[data-mg-anim="on"] .chatList > .cell:active {
+  translate: 0 0;
+  scale: 0.985;
+}
+
+/* счётчик на строке отвечает на ховер и нажатие вместе со строкой */
+html[data-mg-anim="on"] .cell:hover :is(.badge, .counter) {
+  scale: 1.08;
+}
+
+html[data-mg-anim="on"] .cell:active :is(.badge, .counter) {
+  scale: 0.9;
+}
+
+/* ---------- меню: пункт выезжает на ховере и пружинит при нажатии ---------- */
+
+html[data-mg-anim="on"] .menu > * {
+  transition:
+    translate var(--mg-dur-fast) var(--mg-ease-out),
+    scale var(--mg-dur-fast) var(--mg-ease-out);
+}
+
+@media (hover: hover) {
+  html[data-mg-anim="on"] .menu > *:hover {
+    translate: 2px 0;
+  }
+}
+
+html[data-mg-anim="on"] .menu > *:active {
+  translate: 1px 0;
+  scale: 0.99;
+}
+
+/* ---------- чипсы и капсулы фильтров ---------- */
+
+html[data-mg-anim="on"] :is(.chip, .chips > :is(button, a, [role="button"], [role="option"], [role="checkbox"])) {
+  transition:
+    translate var(--mg-dur-fast) var(--mg-ease-out),
+    scale var(--mg-dur-fast) var(--mg-ease-spring);
+}
+
+@media (hover: hover) {
+  html[data-mg-anim="on"] :is(.chip, .chips > :is(button, a, [role="button"], [role="option"], [role="checkbox"])):hover {
+    translate: 0 -1px;
+  }
+}
+
+html[data-mg-anim="on"] :is(.chip, .chips > :is(button, a, [role="button"], [role="option"], [role="checkbox"])):active {
+  translate: 0 0;
+  scale: 0.95;
+}
+
+/* ---------- иконки в кнопках: пружина на ховере ---------- */
+
+@media (hover: hover) {
+  html[data-mg-anim="on"] button:hover :is(svg, img) {
+    scale: 1.06;
+  }
+}
+
+/* нажатие важнее ховера: иконка сжимается */
+html[data-mg-anim="on"] button:active :is(svg, img) {
+  scale: 0.9;
+}
+
+/* ---------- рейл: ссылки получают тот же отклик, что и кнопки ---------- */
+
+html[data-mg-anim="on"] .navigation a :is(svg, img) {
+  transition: scale var(--mg-dur-base) var(--mg-ease-spring);
+}
+
+@media (hover: hover) {
+  html[data-mg-anim="on"] .navigation a:hover :is(svg, img) {
+    scale: 1.08;
+  }
+}
+
+/* активный пункт рейла «оседает» чуть крупнее */
+html[data-mg-anim="on"] .navigation :is(button, a):is([aria-current], [aria-selected="true"], .active) :is(svg, img) {
+  scale: 1.06;
+}
+
+/* нажатие в рейле важнее ховера и активного состояния */
+html[data-mg-anim="on"] .navigation :is(button, a):active :is(svg, img) {
+  scale: 0.9;
+}
+
+/* ---------- таббар: пружина иконок и «осевшая» активная вкладка ---------- */
+
+html[data-mg-anim="on"] :is(.tabbar, [role="tablist"]) [role="tab"] :is(svg, img) {
+  transition: scale var(--mg-dur-base) var(--mg-ease-spring);
+}
+
+html[data-mg-anim="on"] :is(.tabbar, [role="tablist"]) :is([aria-selected="true"], .active) :is(svg, img) {
+  scale: 1.08;
+}
+
+@media (hover: hover) {
+  html[data-mg-anim="on"] :is(.tabbar, [role="tablist"]) :is(button, a, [role="tab"]):not(:active):hover :is(svg, img) {
+    scale: 1.12;
+  }
+}
+
+html[data-mg-anim="on"] :is(.tabbar, [role="tablist"]) :is(button, a, [role="tab"]):active :is(svg, img) {
+  scale: 0.88;
+}
+
+/* ---------- пузыри: деликатный отклик и пружина реакций ---------- */
+
+html[data-mg-anim="on"] .bubble {
+  transition:
+    opacity var(--mg-dur-base) var(--mg-ease-out),
+    translate var(--mg-dur-base) var(--mg-ease-out),
+    scale var(--mg-dur-fast) var(--mg-ease-out);
+}
+
+html[data-mg-anim="on"] .bubble:active {
+  scale: 0.997;
+}
+
+html[data-mg-anim="on"] .bubble [class*="reaction" i] {
+  transition: scale var(--mg-dur-fast) var(--mg-ease-spring);
+}
+
+@media (hover: hover) {
+  html[data-mg-anim="on"] .bubble [class*="reaction" i]:hover {
+    scale: 1.08;
+  }
+}
+
+html[data-mg-anim="on"] .bubble [class*="reaction" i]:active {
+  scale: 0.9;
+}
+
+/* ---------- композер: [role="button"] без нативного button ---------- */
+
+html[data-mg-anim="on"] .composer [role="button"] :is(svg, img) {
+  transition: scale var(--mg-dur-base) var(--mg-ease-spring);
+}
+
+@media (hover: hover) {
+  html[data-mg-anim="on"] .composer [role="button"]:not(:active):hover :is(svg, img) {
+    scale: 1.08;
+  }
+}
+
+html[data-mg-anim="on"] .composer [role="button"]:active :is(svg, img) {
+  scale: 0.88;
+}
+
+/* ---------- фокус с клавиатуры: тот же пружинный отклик ---------- */
+
+html[data-mg-anim="on"] :is(button, a, [role="button"]):not(:active):focus-visible :is(svg, img) {
+  scale: 1.08;
+}
+
+/* ---------- тумблеры, чекбоксы и радио: щелчок с отдачей ---------- */
+
+@keyframes mg-tap-squash {
+  0% {
+    scale: 1;
+  }
+  45% {
+    scale: 0.93;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+html[data-mg-anim="on"] :is(input[type="checkbox"], input[type="radio"], [role="switch"], [role="checkbox"]):active {
+  animation: mg-tap-squash 200ms var(--mg-ease-out);
+}
+
+/* ---------- слайдер: ползунок «хватается» при перетаскивании ---------- */
+
+html[data-mg-anim="on"] input[type="range"]::-webkit-slider-thumb {
+  transition: scale var(--mg-dur-fast) var(--mg-ease-spring);
+}
+
+html[data-mg-anim="on"] input[type="range"]:active::-webkit-slider-thumb {
+  scale: 1.15;
+}
+
+/* === AGENT-27 END === */
+
+/* ===== MERGED OPT-4 ===== */
+
+/* === OPT-04 START === */
+/* Фон и ambient: дрейф отключён полностью. Слой статичен, поэтому в простое
+   не остаётся ни одной бесконечной анимации и лишних композитных кадров.
+   Визуальная потеря мала: дрейф двигал пятна на 1.5–2.5% за 46–110 секунд. */
+html[data-mg-anim="on"] .mg-ambient::before {
+  animation: none !important;
+}
+/* === OPT-04 END === */
+
+/* ===== MERGED OPT-3 ===== */
+
+/* === OPT-03 START === */
+/* --------------------------------------------------------------------------
+   OPT-03 · гигиена движения.
+   1) Убраны все бесконечные анимации: дрейф фона и авроры, перелив
+      индикатора, «дыхание» скелетонов, аватара звонка, пульс записи и волны
+      голосового. Они крутились постоянно и жгли кадры без паузы.
+   2) @starting-style и transition сняты с массовых элементов: строки чатов,
+      пузыри, лента, счётчики, контакты, вложения, ячейки эмодзи, чипсы.
+      Вход сотен узлов больше не запускает каскад переходов.
+   3) В оставшихся переходах только opacity / translate / scale: цвет, фон,
+      тени, filter и rotate не анимируются.
+   -------------------------------------------------------------------------- */
+
+/* ---------- 1. бесконечные анимации → статичная картинка ---------- */
+
+html[data-mg-anim="on"] .mg-ambient::before,
+html[data-mg-anim="on"] .mg-indicator,
+html[data-mg-anim="on"] [class*="skeleton"],
+html[data-mg-anim="on"] :is(
+    [class*="incomingCall" i],
+    [class*="callIncoming" i],
+    [class*="callRinging" i],
+    [class*="ringing" i][class*="call" i]
+  ) .avatar,
+html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"]):is(
+    [class*="recording" i],
+    [data-recording="true"],
+    [data-state*="record" i],
+    [aria-pressed="true"]
+  ),
+html[data-mg-anim="on"] .messages :is([class*="voice" i], [class*="audio" i]):is(
+    [class*="playing" i],
+    [class*="active" i],
+    [data-playing="true"]
+  ) :is([class*="wave" i], [class*="bar" i]) > :is(span, i, b) {
+  animation: none !important;
+}
+
+/* ---------- 2. массовые элементы: без входных переходов ---------- */
+
+html[data-mg-anim="on"] .chatList > *:not(.mg-indicator),
+html[data-mg-anim="on"] .bubble,
+html[data-mg-anim="on"] .messages,
+html[data-mg-anim="on"] :is(.badge, .counter, [class*="counter"], [class*="badge"]),
+html[data-mg-anim="on"] .messages :is(
+    .day, .date, .system-message, .systemMessage,
+    .bubble--system, .bubble-system, .capsule
+  ),
+html[data-mg-anim="on"] :is(
+    .contactList, .contactsList, .addressBook,
+    [class*="contact-list" i], [class*="contacts-list" i]
+  ) > *,
+html[data-mg-anim="on"] :is(
+    [class*="callItem" i], [class*="callRow" i], [class*="callCell" i],
+    [class*="callCard" i], [class*="callEntry" i]
+  ),
+html[data-mg-anim="on"] :is(
+    [class*="topic" i][class*="item" i],
+    [class*="topic" i][class*="row" i],
+    [class*="topic" i][class*="card" i]
+  ),
+html[data-mg-anim="on"] .chips > *,
+html[data-mg-anim="on"] :is(
+    [class*="emoji" i][class*="panel" i],
+    [class*="emoji" i][class*="picker" i],
+    [class*="emoji" i][class*="popup" i],
+    [class*="sticker" i][class*="panel" i],
+    [class*="sticker" i][class*="picker" i],
+    [class*="sticker" i][class*="popup" i]
+  ) :is(button, [role="button"], [role="option"], [role="tab"], [role="menuitem"], [class*="item" i], .emoji, .sticker) {
+  transition: none !important;
+}
+
+/* Индикатор выбранного чата остаётся, но переезжает без анимации
+   transform/height: только мягкое появление/исчезновение. */
+html[data-mg="on"] .mg-indicator,
+html[data-mg="on"][data-mg-anim="on"] .chatList > .mg-indicator {
+  transition: opacity 0.2s ease !important;
+  will-change: auto !important;
+}
+
+/* ---------- 3. интерактив: только opacity / translate / scale ---------- */
+
+/* Рейл: подъём и пружина, без анимации фона, цвета и тени. */
+html[data-mg-anim="on"] .navigation :is(button, a, [role="button"], [role="tab"]) {
+  transition:
+    translate 160ms ease,
+    scale 160ms ease !important;
+}
+
+/* Таббар: проявление и масштаб, без цвета и фона. */
+html[data-mg-anim="on"] :is(.tabbar, [class~="tabbar"], [class~="tab-bar"], [class~="bottom-nav"], [role="tablist"]) :is(button, a, [role="tab"], [role="button"]),
+html[data-mg-anim="on"] [role="tab"] {
+  transition:
+    opacity var(--mg-dur-base, 180ms) var(--mg-ease-out, ease),
+    scale var(--mg-dur-base, 180ms) var(--mg-ease-spring, ease) !important;
+}
+
+/* Композер: кнопки отвечают только прозрачностью и масштабом. */
+html[data-mg-anim="on"] :is(.composer, [class*="writebar"]) :is(button, [role="button"], label:has(> input[type="file"])) {
+  transition:
+    opacity 160ms ease,
+    scale 120ms cubic-bezier(0.34, 1.3, 0.64, 1) !important;
+}
+
+/* Сама поверхность композера не анимирует фон и тень. */
+html[data-mg-anim="on"] .composer {
+  transition: none !important;
+}
+
+/* Меню: только проявление; подсветка пункта меняется мгновенно. */
+html[data-mg-anim="on"] .menu :is(
+    button, a, [role="menuitem"], [role="menuitemradio"],
+    [role="menuitemcheckbox"], [role="option"], [tabindex],
+    [class*="menu-item" i], [class*="menuitem" i], [class*="menu__item" i]
+  ):not(input, textarea, [class*="items" i]) {
+  transition: opacity 140ms ease !important;
+}
+
+/* Кнопки подписки/создания темы: без filter. */
+html[data-mg-anim="on"] :is([class*="subscribe" i], [class*="newTopic" i], [class*="topic" i][class*="create" i]) {
+  transition: scale var(--mg-dur-base, 180ms) var(--mg-ease-spring, cubic-bezier(0.34, 1.3, 0.64, 1)) !important;
+}
+
+/* Поиск: иконка только масштабируется, доворот убран. */
+html[data-mg-anim="on"] .search > :is(svg, img),
+html[data-mg-anim="on"] .search:focus-within > :is(svg, img) {
+  transition: scale var(--mg-dur-base) var(--mg-ease-spring) !important;
+  rotate: 0deg !important;
+}
+/* === OPT-03 END === */
+
+/* ===== MERGED OPT-6 ===== */
+
+/* === OPT-06 START === */
+/* Финал каскада: базовые правила motion.css (вне блоков AGENT-*) больше
+   не анимируют вставку пузырей. transition: none отключает и эффект
+   @starting-style, поэтому новые сообщения появляются мгновенно. */
+html[data-mg-anim="on"] .bubble,
+html[data-mg-anim="on"] .messages :is(
+    .day, .date, .system-message, .systemMessage,
+    .bubble--system, .bubble-system, .capsule
+  ) {
+  transition: none !important;
+  animation: none !important;
+}
+/* === OPT-06 END === */
+
+/* ===== MERGED OPT-8 ===== */
+
+/* === OPT-08 START === */
+/* 08 · Движение временных поверхностей: анимируются только компоновочные
+   свойства. Тени, text-shadow и фон у пунктов меню и таббара меняются
+   мгновенно, каскад подвала диалога убран - входы от этого не страдают. */
+
+/* Пункты меню: плавно только фон, цвет и компоновочные translate/scale. */
+html[data-mg-anim="on"] .menu.menu :is(
+  button,
+  a,
+  [role="menuitem"],
+  [role="menuitemradio"],
+  [role="menuitemcheckbox"],
+  [role="option"],
+  [tabindex]:not([tabindex="-1"]):not([role="menu"]):not([role="listbox"]),
+  [class*="menu-item" i],
+  [class*="menuitem" i],
+  [class*="menu__item" i]
+):not(input, textarea, [class*="items" i]) {
+  transition:
+    background-color 120ms var(--mg-ease-out, ease),
+    color 120ms var(--mg-ease-out, ease),
+    translate 120ms var(--mg-ease-out, ease),
+    scale 120ms var(--mg-ease-out, ease) !important;
+}
+
+/* Таббар: отклик пункта - только scale и opacity. */
+html[data-mg-anim="on"] :is(.tabbar.tabbar, [role="tablist"][role="tablist"]) :is(button, a, [role="tab"], [role="button"]),
+html[data-mg-anim="on"] [role="tab"][role="tab"] {
+  transition:
+    scale 140ms var(--mg-ease-spring, ease),
+    opacity 140ms var(--mg-ease-out, ease) !important;
+}
+
+/* Подвал диалога не догоняет контент отдельной анимацией. */
+html[data-mg-anim="on"] :is(.modal, [role="dialog"], dialog[open]) :is([class*="footer" i], [class*="actions" i]) {
+  animation: none !important;
+}
+/* === OPT-08 END === */
+
+/* ===== MERGED OPT-9 ===== */
+
+/* === OPT-09 START === */
+/* Дедупликация: подсуммарные записи в :is()-списках селекторов удалены,
+   соседние правила с одинаковыми объявлениями слиты, повтор базового
+   правила .mg-ambient::before (anim="off") убран. Значения не менялись. */
+/* === OPT-09 END === */
+
+/* ===== MERGED OPT-10 ===== */
+
+/* === OPT-10 START === */
+/* ==========================================================================
+   OPT-10 · движение без постоянной работы.
+   Убираем бесконечные анимации и переходы на массовых элементах: остаются
+   только одноразовые входы оверлеев и отклики на действия пользователя.
+   ========================================================================== */
+
+/* --- A. Бесконечные анимации: фон, индикатор, скелетоны, звонок, волна ----- */
+html[data-mg-anim="on"] .mg-ambient::before,
+html[data-mg-anim="on"] .mg-indicator,
+html[data-mg-anim="on"] [class*="skeleton"],
+html[data-mg-anim="on"] :is(
+    [class*="incomingCall" i],
+    [class*="callIncoming" i],
+    [class*="callRinging" i],
+    [class*="ringing" i][class*="call" i]
+  ) .avatar,
+html[data-mg-anim="on"] .messages :is(
+    [class*="voice" i],
+    [class*="audio" i]
+  ):is([class*="playing" i], [class*="active" i], [data-playing="true"]) :is(
+    [class*="wave" i],
+    [class*="bar" i]
+  ) > :is(span, i, b) {
+  animation: none !important;
+}
+
+/* --- B. Массовые элементы без transition: вход @starting-style больше
+   не запускается, обновление списка и текста не создаёт анимаций. -------- */
+html[data-mg="on"] .bubble,
+html[data-mg="on"] .chatList > *,
+html[data-mg="on"] .chip,
+html[data-mg="on"] .chips > *,
+html[data-mg="on"] .messages :is(.day, .date, .system-message, .systemMessage, .bubble--system, .bubble-system, .capsule) {
+  transition: none !important;
+}
+
+/* --- C. Композер: смена фокуса без анимации box-shadow/фона -------------- */
+html[data-mg="on"] .composer,
+html[data-mg="on"] .composer:focus-within {
+  transition: none !important;
+}
+
+/* --- D. Ховеры строк и пузырей: без translate/scale на каждый кадр ------- */
+html[data-mg-anim="on"] .chatList > .cell:hover,
+html[data-mg-anim="on"] .chatList > .cell:active,
+html[data-mg-anim="on"] .bubble:hover,
+html[data-mg-anim="on"] .bubble:active {
+  translate: none !important;
+  scale: none !important;
+}
+
+/* --- E. Длительности у оставшихся входов - короткие, без каскадов -------- */
+html[data-mg-anim="on"] {
+  --mg-dur-slow: 200ms;
+  --mg-enter-slow: 200ms;
+}
+/* === OPT-10 END === */

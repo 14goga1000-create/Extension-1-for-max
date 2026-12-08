@@ -28,3 +28,48 @@
     });
   }
 })();
+
+/* === AGENT-29 START === */
+/* Полировка: живой отклик значения, состояние перетаскивания и акцентная
+   подсветка кастомного свотча. Только оформление, логика не затрагивается. */
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const slider = document.getElementById('mgGlass');
+  const glassOut = document.getElementById('glassOut');
+  const customSwatch = document.querySelector('.swatch--custom');
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (customSwatch) {
+    const paintAccent = () => {
+      const accent = getComputedStyle(root).getPropertyValue('--accent').trim() || '#5b9dff';
+      customSwatch.style.setProperty('--c', accent);
+    };
+
+    paintAccent();
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(paintAccent).observe(root, { attributes: true, attributeFilter: ['style'] });
+    }
+  }
+
+  if (slider && glassOut && !calm) {
+    let tick = 0;
+    slider.addEventListener('input', () => {
+      glassOut.classList.remove('is-tick');
+      void glassOut.offsetWidth;
+      glassOut.classList.add('is-tick');
+      window.clearTimeout(tick);
+      tick = window.setTimeout(() => glassOut.classList.remove('is-tick'), 340);
+    });
+  }
+
+  if (slider) {
+    const release = () => slider.classList.remove('is-dragging');
+    slider.addEventListener('pointerdown', () => slider.classList.add('is-dragging'));
+    slider.addEventListener('pointerup', release);
+    slider.addEventListener('pointercancel', release);
+    slider.addEventListener('blur', release);
+  }
+})();
+/* === AGENT-29 END === */
